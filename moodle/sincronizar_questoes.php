@@ -32,8 +32,12 @@ $problemas = [];
 foreach ($arquivos as $arquivo) {
     $formato = new qformat_gift();
     $formato->set_display_progress(false);
-    foreach ($formato->readquestions(file($arquivo)) as $novo) {
-        if (($novo->qtype ?? '') !== 'multichoice') {
+    // Blocos separados por linha em branco, sem comentários nem categorias.
+    $linhas = preg_grep('~^\s*(//|\$CATEGORY)~', file($arquivo, FILE_IGNORE_NEW_LINES), PREG_GREP_INVERT);
+    $blocos = preg_split('/\n\s*\n/', preg_replace('/^\xEF\xBB\xBF/', '', implode("\n", $linhas)));
+    foreach (array_filter($blocos, 'trim') as $bloco) {
+        $novo = $formato->readquestion(explode("\n", trim($bloco)));
+        if (!$novo || ($novo->qtype ?? '') !== 'multichoice') {
             continue;
         }
         $achadas = $existentes[$novo->name] ?? [];
