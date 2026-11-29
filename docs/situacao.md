@@ -30,3 +30,10 @@
 | Roteiros de sessão | 300 | 300 | 0 | 300 | 0 |
 
 D01 e D02 foram liberadas, sem revisão clínica, somente para a conta de estudo do autor. Os demais cursos seguem ocultos.
+
+## Curso por módulos (AULAS-120)
+- 14 módulos, 120 aulas e 120 questionários com 401 questões, visíveis à conta de estudo do autor.
+- Pacote de conteúdo mantido fora do Git, na pasta `conteudo/importado-120-aulas`.
+- Revisão parcial com IA: estrutura das 120 aulas, identificadores do PubMed, frases com doses e limites, e gabarito das 401 questões. O texto integral e a aderência a documentos da ABP não foram conferidos.
+- Páginas corrigidas: aulas 4, 9, 12, 25, 37, 51 e 59.
+- Sem revisão clínica humana.
