@@ -23,3 +23,7 @@ Arquivo em `/etc/cron.d/` com caminho absoluto: `scripts/cron.sh` a cada minuto 
 1. Remover apenas o arquivo de rota da Academia no proxy e o registro DNS do subdomínio.
 2. Remover o arquivo de agendamento da Academia.
 3. `docker compose -f deploy/compose.yaml stop`. Não usar `down -v`.
+
+## Material de estudo
+- `php /opt/academia/cli/liberar_estudo.php usuario D01,D02` (senha pelo stdin) libera o material e matricula. Não usar com terceiros antes da revisão clínica.
+- `python scripts/gerar-apostila.py saida.html` junta o material em um único arquivo.

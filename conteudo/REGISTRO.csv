@@ -1,16 +1,25 @@
 item;tipo;disciplina;semana;versao;autoria;revisor_clinico;data_revisao;estado;referencia
-D01-01-Q01..Q10;10 questões;D01;1;0.1;rascunho com IA;;;importado oculto, aguardando revisão;doi:10.1176/appi.ajp.2015.1720501 (contexto); Res. CFM 2.217/2018 (Q03)
-D01-01-C01;1 caso fictício;D01;1;0.1;rascunho com IA;;;importado oculto, aguardando revisão;doi:10.1176/appi.ajp.2015.1720501 (contexto)
-D02-05-Q01..Q10;10 questões;D02;5;0.1;rascunho com IA;;;importado oculto, aguardando revisão;Dalgalarrondo 3a ed. 2019 e DSM-5-TR (a conferir)
-D02-05-C01;1 caso fictício;D02;5;0.1;rascunho com IA;;;importado oculto, aguardando revisão;Dalgalarrondo 3a ed. 2019 e DSM-5-TR (a conferir)
-D01-02-Q01..Q10;10 questões;D01;2;0.1;rascunho com IA;;;importado oculto, aguardando revisão;ver comentários das questões
-D01-C02;1 caso fictício;D01;2;0.1;rascunho com IA;;;importado oculto, aguardando revisão;ver resumo da semana
-D01-03-Q01..Q10;10 questões;D01;3;0.1;rascunho com IA;;;importado oculto, aguardando revisão;ver comentários das questões
-D01-C03;1 caso fictício;D01;3;0.1;rascunho com IA;;;importado oculto, aguardando revisão;ver resumo da semana
-D01-04-Q01..Q10;10 questões;D01;4;0.1;rascunho com IA;;;importado oculto, aguardando revisão;ver comentários das questões
-D01-C04;1 caso fictício;D01;4;0.1;rascunho com IA;;;importado oculto, aguardando revisão;ver resumo da semana
-D01-R01;resumo de estudo;D01;1;0.1;rascunho com IA;;;importado oculto, aguardando revisão;ver fontes no resumo
-D01-R02;resumo de estudo;D01;2;0.1;rascunho com IA;;;importado oculto, aguardando revisão;ver fontes no resumo
-D01-R03;resumo de estudo;D01;3;0.1;rascunho com IA;;;importado oculto, aguardando revisão;ver fontes no resumo
-D01-R04;resumo de estudo;D01;4;0.1;rascunho com IA;;;importado oculto, aguardando revisão;ver fontes no resumo
-D02-R05;resumo de estudo;D02;5;0.1;rascunho com IA;;;importado oculto, aguardando revisão;ver fontes no resumo
+D01-01-Q01..Q10;10 questões;D01;1;0.1;rascunho com IA;;;liberado para estudo, sem revisão;doi:10.1176/appi.ajp.2015.1720501 (contexto); Res. CFM 2.217/2018 (Q03)
+D01-01-C01;1 caso fictício;D01;1;0.1;rascunho com IA;;;liberado para estudo, sem revisão;doi:10.1176/appi.ajp.2015.1720501 (contexto)
+D02-05-Q01..Q10;10 questões;D02;5;0.1;rascunho com IA;;;liberado para estudo, sem revisão;Dalgalarrondo 3a ed. 2019 e DSM-5-TR (a conferir)
+D02-05-C01;1 caso fictício;D02;5;0.1;rascunho com IA;;;liberado para estudo, sem revisão;Dalgalarrondo 3a ed. 2019 e DSM-5-TR (a conferir)
+D01-02-Q01..Q10;10 questões;D01;2;0.1;rascunho com IA;;;liberado para estudo, sem revisão;ver comentários das questões
+D01-C02;1 caso fictício;D01;2;0.1;rascunho com IA;;;liberado para estudo, sem revisão;ver resumo da semana
+D01-03-Q01..Q10;10 questões;D01;3;0.1;rascunho com IA;;;liberado para estudo, sem revisão;ver comentários das questões
+D01-C03;1 caso fictício;D01;3;0.1;rascunho com IA;;;liberado para estudo, sem revisão;ver resumo da semana
+D01-04-Q01..Q10;10 questões;D01;4;0.1;rascunho com IA;;;liberado para estudo, sem revisão;ver comentários das questões
+D01-C04;1 caso fictício;D01;4;0.1;rascunho com IA;;;liberado para estudo, sem revisão;ver resumo da semana
+D01-R01;resumo de estudo;D01;1;0.1;rascunho com IA;;;liberado para estudo, sem revisão;ver fontes no resumo
+D01-R02;resumo de estudo;D01;2;0.1;rascunho com IA;;;liberado para estudo, sem revisão;ver fontes no resumo
+D01-R03;resumo de estudo;D01;3;0.1;rascunho com IA;;;liberado para estudo, sem revisão;ver fontes no resumo
+D01-R04;resumo de estudo;D01;4;0.1;rascunho com IA;;;liberado para estudo, sem revisão;ver fontes no resumo
+D02-R05;resumo de estudo;D02;5;0.1;rascunho com IA;;;liberado para estudo, sem revisão;ver fontes no resumo
+D02-06-Q01..Q10;10 questões;D02;6;0.1;rascunho com IA;;;liberado para estudo, sem revisão;ver resumo
+D02-C06;1 caso fictício;D02;6;0.1;rascunho com IA;;;liberado para estudo, sem revisão;ver resumo
+D02-R06;resumo de estudo;D02;6;0.1;rascunho com IA;;;liberado para estudo, sem revisão;ver fontes no resumo
+D02-07-Q01..Q10;10 questões;D02;7;0.1;rascunho com IA;;;liberado para estudo, sem revisão;ver resumo
+D02-C07;1 caso fictício;D02;7;0.1;rascunho com IA;;;liberado para estudo, sem revisão;ver resumo
+D02-R07;resumo de estudo;D02;7;0.1;rascunho com IA;;;liberado para estudo, sem revisão;ver fontes no resumo
+D02-08-Q01..Q10;10 questões;D02;8;0.1;rascunho com IA;;;liberado para estudo, sem revisão;ver resumo
+D02-C08;1 caso fictício;D02;8;0.1;rascunho com IA;;;liberado para estudo, sem revisão;ver resumo
+D02-R08;resumo de estudo;D02;8;0.1;rascunho com IA;;;liberado para estudo, sem revisão;ver fontes no resumo

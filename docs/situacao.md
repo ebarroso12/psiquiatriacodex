@@ -21,12 +21,12 @@
 
 | Item | Meta | Produzido | Revisado | Importado | Publicado |
 | --- | --- | --- | --- | --- | --- |
-| Questões comentadas | 3.000 | 50 | 0 | 50 (ocultas) | 0 |
-| Casos fictícios | 200 | 5 | 0 | 5 (ocultos) | 0 |
-| Resumos de estudo | 100 semanas | 5 | 0 | 5 (ocultos) | 0 |
+| Questões comentadas | 3.000 | 80 | 0 | 80 | 80 (só ao autor) |
+| Casos fictícios | 200 | 8 | 0 | 8 | 8 (só ao autor) |
+| Resumos de estudo | 100 semanas | 8 | 0 | 8 | 8 (só ao autor) |
 | Apostilas | 28 cursos | 0 | 0 | modelo vazio | 0 |
 | Videoaulas | a definir | 0 | 0 | modelo | 0 |
 | Fichas da farmacoteca | a definir | 0 | 0 | glossário vazio | 0 |
 | Roteiros de sessão | 300 | 300 | 0 | 300 | 0 |
 
-Os cursos estão ocultos aos alunos até a revisão clínica.
+D01 e D02 foram liberadas, sem revisão clínica, somente para a conta de estudo do autor. Os demais cursos seguem ocultos.

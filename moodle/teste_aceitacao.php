@@ -63,7 +63,8 @@ try {
         get_fast_modinfo($curso, $usuarios['professor']->id)->get_cm($oculta)->uservisible);
 
     // Os cursos reais permanecem ocultos para o aluno.
-    $real = $DB->get_record('course', ['idnumber' => 'ACAD-D01'], '*', MUST_EXIST);
+    $real = $DB->get_record_select('course', $DB->sql_like('idnumber', '?') . ' AND visible = 0', ['ACAD-%'],
+        '*', IGNORE_MULTIPLE);
     conferir('curso em revisão oculto ao aluno', !core_course_category::can_view_course_info($real, $usuarios['aluno']));
 
     $conclusao = new completion_info($curso);
