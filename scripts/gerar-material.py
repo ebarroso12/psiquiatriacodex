@@ -1,6 +1,6 @@
 """Gera apostilas em PDF, caderno de questões, revisão rápida, guia de estudo e flashcards.
 
-uso: python scripts/gerar-material.py caminho/das/aulas pasta/de/saida
+uso: python scripts/gerar-material.py caminho/das/aulas pasta/de/saida [pasta/do/banco]
 
 As aulas ficam fora do repositório público. Requer o pacote playwright com o Chromium instalado.
 """
@@ -156,8 +156,10 @@ documentos.append(("Apostila-completa", "Apostila completa de Psiquiatria",
 
 ineditas = [(f"Questões inéditas, lote {f.stem[-2:]}", questoes(f))
             for f in sorted((REPO / "conteudo" / "tep").glob("lote-*.gift"))]
+BANCO = Path(sys.argv[3]) if len(sys.argv) > 3 else None
+novas = [(f"Banco TEP, módulo {f.stem[1:]}", questoes(f)) for f in sorted(BANCO.glob("M*.gift"))] if BANCO else []
 grupos = [(f"Módulo {m:02d}: {next(a['modulo'] for a in aulas if a['m'] == m)}",
-           [q for a in aulas if a["m"] == m for q in a["q"]]) for m in modulos] + ineditas
+           [q for a in aulas if a["m"] == m for q in a["q"]]) for m in modulos] + ineditas + novas
 total = sum(len(q) for _, q in grupos)
 corpo = "".join(f"<section class='aula'><h2>{html.escape(t)}</h2>{''.join(map(html_questao, q))}</section>"
                 for t, q in grupos if q)

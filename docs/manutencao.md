@@ -34,5 +34,7 @@ Arquivo em `/etc/cron.d/` com caminho absoluto: `scripts/cron.sh` a cada minuto 
 - `python scripts/buscar-videos.py AULAS videos.json` e `python scripts/inserir-videos.py AULAS videos.json` escolhem e inserem vídeos.
 - `python scripts/juntar-completas.py AULAS PASTA` insere o aprofundamento de cada aula (arquivos no repositório privado).
 
+- Banco de questões: `scripts/banco-questoes.py` (validar, cegar, comparar), arquivos em `conteudo/banco/` no servidor e `php /opt/academia/cli/importar_banco.php`.
+
 ## Identidade visual
 `php /opt/academia/cli/aplicar_tema.php` aplica `moodle/tema.scss` e reverte se não compilar. Com o argumento `remover`, volta ao tema padrão.

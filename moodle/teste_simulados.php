@@ -31,14 +31,16 @@ foreach ($cms as $cm) {
     $objeto->process_grade_submission(time());
     $final = $DB->get_record('quiz_attempts', ['id' => $tentativa->id], '*', MUST_EXIST);
     $esperado = ['A120-S-GERAL' => 50, 'A120-S-TEP' => 100, 'A120-S-INEDITAS-01' => 30,
-        'A120-S-INEDITAS-02' => 20][$cm->idnumber] ?? 10;
+        'A120-S-INEDITAS-02' => 20][$cm->idnumber] ?? (str_starts_with($cm->idnumber, 'A120-S-BANCO-')
+        ? $DB->count_records('quiz_slots', ['quizid' => $cm->instance]) : 10);
     $ok = count($ids) === $esperado && count(array_unique($ids)) === $esperado
         && abs((float)$final->sumgrades - $esperado) < 0.001;
     $falhas += (int)!$ok;
     mtrace(($ok ? 'OK     ' : 'FALHA  ') . "$cm->idnumber questoes=" . count($ids) . ' distintas=' .
         count(array_unique($ids)) . ' acertos=' . round((float)$final->sumgrades));
 }
-if ($falhas || count($cms) !== 18) {
+$novos = count(array_filter($cms, fn($c) => str_starts_with($c->idnumber, 'A120-S-BANCO-')));
+if ($falhas || count($cms) - $novos !== 18) {
     cli_error('Simulados com problema. Total encontrado: ' . count($cms));
 }
 mtrace('SIMULADOS_OK');
