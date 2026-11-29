@@ -54,3 +54,5 @@ D01 e D02 foram liberadas, sem revisão clínica, somente para a conta de estudo
 - Tratado da ABP (2022): conferida só a faixa de litemia, compatível. Não houve comparação ampla com as aulas.
 - As 451 questões foram relidas (com IA); corrigidos os enunciados A026-Q3 e A079-Q2. Doses das aulas de psicofarmacologia comparadas com o guia de prescrição de Stahl (6ª ed.), sem divergência que exigisse correção.
 - Material gerado: 14 apostilas por módulo, apostila completa, caderno de questões, gabarito, revisão rápida, guia de estudo e flashcards.
+- Vídeos selecionados automaticamente nas 120 aulas (título, canal e duração; não assistidos).
+- Aprofundamento ("aula completa") escrito para as 120 aulas, com IA, a partir dos capítulos do Tratado da ABP, de trechos de outros livros e de conhecimento do modelo; cerca de 190 mil palavras. Não houve revisão independente nem médica do texto novo. Os erros das aulas antigas apontados nesse processo foram corrigidos em parte, com nota no rodapé de cada aula.

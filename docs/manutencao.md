@@ -31,5 +31,8 @@ Arquivo em `/etc/cron.d/` com caminho absoluto: `scripts/cron.sh` a cada minuto 
 - `python scripts/gerar-material.py conteudo/importado-120-aulas PASTA` gera apostilas em PDF, caderno de questões, gabarito, revisão rápida, guia de estudo e flashcards (requer playwright com Chromium). A correspondência aula e capítulo fica em `conteudo/leitura-tratado.csv`.
 - Copiar a saída para `conteudo/material/` no servidor e rodar `php /opt/academia/cli/publicar_material.php`.
 
+- `python scripts/buscar-videos.py AULAS videos.json` e `python scripts/inserir-videos.py AULAS videos.json` escolhem e inserem vídeos.
+- `python scripts/juntar-completas.py AULAS PASTA` insere o aprofundamento de cada aula (arquivos no repositório privado).
+
 ## Identidade visual
 `php /opt/academia/cli/aplicar_tema.php` aplica `moodle/tema.scss` e reverte se não compilar. Com o argumento `remover`, volta ao tema padrão.
