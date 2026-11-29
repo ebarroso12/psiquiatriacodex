@@ -38,6 +38,7 @@ services:
       - ../moodle:/opt/academia/cli:ro
       - ../Academia_Digital_Psiquiatria_Projeto/academia:/opt/academia/curriculo:ro
       - ../conteudo:/opt/academia/conteudo:ro
+      - ../moodle/local_academia:/opt/moodle/public/local/academia:ro
     networks: [interna, borda]
     mem_limit: 1200m
     logging: *log

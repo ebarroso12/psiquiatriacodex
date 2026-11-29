@@ -64,6 +64,24 @@ body.path-mod-page #region-main .generalbox {
     tbody tr:nth-child(even) { background: $nevoa; }
 }
 
+// Painel de desempenho: resumo em linhas, depois os gráficos.
+.local-academia-painel {
+    .academia-resumo {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+        column-gap: 2rem;
+        margin-bottom: 2rem;
+        font-variant-numeric: tabular-nums;
+
+        > div { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid $linha; }
+        dt { font-weight: 400; }
+        dd { margin: 0; font-weight: 700; color: $petroleo-escuro; text-align: right; }
+    }
+    #region-main h3 { font-size: 1.25rem; margin-top: 2.5rem; color: $petroleo-escuro; }
+    .academia-explica { max-width: 70ch; }
+    .academia-alto .chart-image { min-height: 30rem; }
+}
+
 // Questionários.
 body.path-mod-quiz .que .formulation { background: $nevoa; border-color: $linha; color: $tinta; line-height: 1.6; }
 body.path-mod-quiz .que .answer > div { padding-block: .3rem; }

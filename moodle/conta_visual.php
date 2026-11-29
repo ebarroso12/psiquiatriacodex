@@ -28,6 +28,8 @@ if ($acao === 'criar') {
 } else if ($acao === 'remover') {
     if ($u = $DB->get_record('user', ['username' => $nome, 'deleted' => 0])) {
         delete_user($u);
+        // Remove os registros de demonstração gerados para o painel.
+        $DB->delete_records('logstore_standard_log', ['userid' => $u->id]);
     }
     mtrace('removida');
 } else {
