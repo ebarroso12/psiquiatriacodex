@@ -25,4 +25,5 @@ php_ /opt/academia/cli/configurar.php
 php_ /opt/academia/cli/importar_curriculo.php
 php_ /opt/academia/cli/importar_piloto.php
 php_ /opt/academia/cli/importar_estrutura.php
+php_ /opt/academia/cli/publicar_bibliografia.php
 php_ admin/cli/purge_caches.php
