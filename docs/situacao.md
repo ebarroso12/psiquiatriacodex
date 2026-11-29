@@ -49,3 +49,4 @@ D01 e D02 foram liberadas, sem revisão clínica, somente para a conta de estudo
 - Lote 2 de questões inéditas (20).
 - Uso da plataforma: somente o autor.
 - M09, M10 e M11 lidos (com IA). Corrigidas as aulas 30, 96 e 102 e o comentário A076-Q3. Texto integral lido: M03 a M11.
+- Texto das 120 aulas lido (com IA). Corrigidos nesta etapa: norma de atestados (CFM 2.381/2024), brexanolona, formato da prova prática e dados da revisão Cochrane sobre sintomas de primeira ordem. Não houve revisão médica humana.
