@@ -59,7 +59,7 @@ foreach (array_keys($itens) as $arquivo) {
     $cmid = $DB->get_field('course_modules', 'id', ['course' => $curso->id, 'idnumber' => 'A120-MAT-' . $arquivo]);
     $arquivos = $fs->get_area_files(context_module::instance($cmid)->id, 'mod_resource', 'content', 0, 'id', false);
     $unico = reset($arquivos);
-    $prontos += (int)(count($arquivos) === 1 && $unico->get_filesize() === filesize("$pasta/$arquivo"));
+    $prontos += (int)(count($arquivos) === 1 && (int)$unico->get_filesize() === filesize("$pasta/$arquivo"));
 }
 if ($prontos !== count($itens)) {
     cli_error("Conferência falhou: $prontos de " . count($itens));
