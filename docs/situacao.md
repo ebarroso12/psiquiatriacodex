@@ -1,18 +1,16 @@
 # Situação em 29/11/2026
 
-Moodle 5.3.1 no servidor autorizado, acessível apenas ao proxy reverso. Sem rota pública e sem DNS.
-Com o DNS criado: `bash scripts/publicar.sh IPV4_DO_SERVIDOR`, que recusa a publicação se o DNS não conferir.
+**Publicado** em https://psiquiatria.edsonbarrosojr.com.br (Moodle 5.3.1), com HTTPS e redirecionamento verificados externamente.
 
 ## Verificado
 - Importação: 28 cursos, 100 semanas e 300 sessões. Reexecução criou zero itens.
 - `teste_aceitacao.php`: 13 de 13 (ensaio local e servidor).
-- `teste-http.sh`: 17 de 17 (ensaio local e servidor, antes da publicação).
+- `teste-http.sh`: 17 de 17, também pelo endereço público.
 - Estrutura do banco conferida. pt_br, America/Sao_Paulo, cadastro público desativado, matrícula manual e por coorte.
 - Cron a cada minuto e backup diário agendados. Um backup restaurado em banco isolado.
 - Serviços anteriores comparados com a linha de base: rotas do proxy sem alteração.
 
 ## Pendente
-- DNS do subdomínio, rota no proxy, certificado TLS e verificação externa.
 - Navegação em celular real (verificada apenas a marcação `viewport`).
 - SMTP (envio de e-mail desligado) e e-mail real do administrador.
 - Cópia externa cifrada e recorrente dos backups. Há uma cópia manual fora do servidor.
