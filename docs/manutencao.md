@@ -7,6 +7,9 @@ Todos os comandos rodam no servidor, na raiz do projeto.
 2. `bash scripts/instalar.sh`. A senha inicial do administrador fica em `/root/academia/admin-credenciais.txt`.
 3. Antes de atualizar a versão do Moodle: backup, restauração testada e ensaio em ambiente restrito.
 
+## Publicar
+`bash scripts/publicar.sh IPV4_DO_SERVIDOR` confere o DNS, cria a rota, exige certificado válido e redirecionamento, e remove a rota se falhar. Depois, rodar `scripts/teste-http.sh` contra o endereço público.
+
 ## Agendamento
 Arquivo em `/etc/cron.d/` com caminho absoluto: `scripts/cron.sh` a cada minuto e `scripts/backup.sh` diariamente, em horário sem conflito com outras rotinas.
 

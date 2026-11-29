@@ -1,6 +1,7 @@
 # Situação em 29/11/2026
 
-Instalação **restrita** no servidor autorizado, sem rota pública e sem DNS. Moodle 5.3.1.
+Moodle 5.3.1 no servidor autorizado, acessível apenas ao proxy reverso. Sem rota pública e sem DNS.
+Com o DNS criado: `bash scripts/publicar.sh IPV4_DO_SERVIDOR`, que recusa a publicação se o DNS não conferir.
 
 ## Verificado
 - Importação: 28 cursos, 100 semanas e 300 sessões. Reexecução criou zero itens.
