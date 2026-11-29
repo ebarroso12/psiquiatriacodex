@@ -23,8 +23,9 @@ Com o DNS criado: `bash scripts/publicar.sh IPV4_DO_SERVIDOR`, que recusa a publ
 
 | Item | Meta | Produzido | Revisado | Importado | Publicado |
 | --- | --- | --- | --- | --- | --- |
-| Questões comentadas | 3.000 | 20 | 0 | 10 (ocultas) | 0 |
-| Casos fictícios | 200 | 2 | 0 | 1 (oculto) | 0 |
+| Questões comentadas | 3.000 | 50 | 0 | 50 (ocultas) | 0 |
+| Casos fictícios | 200 | 5 | 0 | 5 (ocultos) | 0 |
+| Resumos de estudo | 100 semanas | 5 | 0 | 5 (ocultos) | 0 |
 | Apostilas | 28 cursos | 0 | 0 | modelo vazio | 0 |
 | Videoaulas | a definir | 0 | 0 | modelo | 0 |
 | Fichas da farmacoteca | a definir | 0 | 0 | glossário vazio | 0 |
