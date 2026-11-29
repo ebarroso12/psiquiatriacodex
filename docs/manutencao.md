@@ -27,3 +27,6 @@ Arquivo em `/etc/cron.d/` com caminho absoluto: `scripts/cron.sh` a cada minuto 
 ## Material de estudo
 - `php /opt/academia/cli/liberar_estudo.php usuario D01,D02` (senha pelo stdin) libera o material e matricula. Não usar com terceiros antes da revisão clínica.
 - `python scripts/gerar-apostila.py saida.html` junta o material em um único arquivo.
+
+## Identidade visual
+`php /opt/academia/cli/aplicar_tema.php` aplica `moodle/tema.scss` e reverte se não compilar. Com o argumento `remover`, volta ao tema padrão.

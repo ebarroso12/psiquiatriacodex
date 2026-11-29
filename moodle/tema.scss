@@ -80,7 +80,7 @@ body.path-course-view .course-section.section-summary:hover { background: $nevoa
         table { font-size: .86rem; border-collapse: separate; border-spacing: 0; }
         th, td { min-width: 7.5rem; padding: .45rem .55rem; }
         // A primeira coluna fica fixa ao deslizar, para não perder a que linha o dado pertence.
-        tr > :first-child { position: sticky; left: 0; z-index: 1; min-width: 6.5rem; max-width: 8rem; overflow-wrap: anywhere; box-shadow: 6px 0 8px -6px rgba(12, 61, 79, .35); }
+        tr > :first-child { position: sticky; left: 0; z-index: 1; min-width: 8rem; max-width: 9.5rem; overflow-wrap: break-word;box-shadow: 6px 0 8px -6px rgba(12, 61, 79, .35); }
         tbody tr > :first-child { background: #fff; font-weight: 700; }
         tbody tr:nth-child(even) > :first-child { background: $nevoa; }
         thead tr > :first-child { background: $petroleo-escuro; }

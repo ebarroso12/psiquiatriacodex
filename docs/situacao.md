@@ -35,7 +35,7 @@ D01 e D02 foram liberadas, sem revisão clínica, somente para a conta de estudo
 - 14 módulos, 120 aulas e 120 questionários com 401 questões, visíveis à conta de estudo do autor.
 - Pacote de conteúdo mantido fora do Git, na pasta `conteudo/importado-120-aulas`.
 - Revisão parcial com IA: estrutura das 120 aulas, identificadores do PubMed, frases com doses e limites, e gabarito das 401 questões. O restante do texto e a aderência a documentos da ABP não foram conferidos.
-- Páginas corrigidas: aulas 4, 9, 12, 25, 28, 33, 37, 51 e 59.
-- Texto integral lido (com IA) apenas no módulo M03.
+- Páginas corrigidas: aulas 4, 9, 12, 25, 28, 33, 37, 51, 59 e 60.
+- Texto integral lido (com IA) nos módulos M03 e M06.
 - Layout: um módulo por página e página "Comece aqui"; conferido no computador e em emulação de celular.
 - Sem revisão clínica humana.
