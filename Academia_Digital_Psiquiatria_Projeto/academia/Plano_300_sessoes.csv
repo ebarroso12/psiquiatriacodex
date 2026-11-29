@@ -1,0 +1,301 @@
+Sessão;Semana;Código;Tema;Modalidade;Objetivo da sessão;Duração minutos
+1;1;D01;Vínculo e coleta da história;Fundamentos;Explicar princípios e termos;120
+2;1;D01;Vínculo e coleta da história;Aplicação;Aplicar critérios a duas vinhetas;120
+3;1;D01;Vínculo e coleta da história;Avaliação;Justificar decisões e revisar erros;120
+4;2;D01;História longitudinal e fontes colaterais;Fundamentos;Explicar princípios e termos;120
+5;2;D01;História longitudinal e fontes colaterais;Aplicação;Aplicar critérios a duas vinhetas;120
+6;2;D01;História longitudinal e fontes colaterais;Avaliação;Justificar decisões e revisar erros;120
+7;3;D01;Entrevista em populações diversas;Fundamentos;Explicar princípios e termos;120
+8;3;D01;Entrevista em populações diversas;Aplicação;Aplicar critérios a duas vinhetas;120
+9;3;D01;Entrevista em populações diversas;Avaliação;Justificar decisões e revisar erros;120
+10;4;D01;Formulação biopsicossocial;Fundamentos;Explicar princípios e termos;120
+11;4;D01;Formulação biopsicossocial;Aplicação;Aplicar critérios a duas vinhetas;120
+12;4;D01;Formulação biopsicossocial;Avaliação;Justificar decisões e revisar erros;120
+13;5;D02;Consciência, atenção e orientação;Fundamentos;Explicar princípios e termos;120
+14;5;D02;Consciência, atenção e orientação;Aplicação;Aplicar critérios a duas vinhetas;120
+15;5;D02;Consciência, atenção e orientação;Avaliação;Justificar decisões e revisar erros;120
+16;6;D02;Pensamento, linguagem e percepção;Fundamentos;Explicar princípios e termos;120
+17;6;D02;Pensamento, linguagem e percepção;Aplicação;Aplicar critérios a duas vinhetas;120
+18;6;D02;Pensamento, linguagem e percepção;Avaliação;Justificar decisões e revisar erros;120
+19;7;D02;Humor, afeto e psicomotricidade;Fundamentos;Explicar princípios e termos;120
+20;7;D02;Humor, afeto e psicomotricidade;Aplicação;Aplicar critérios a duas vinhetas;120
+21;7;D02;Humor, afeto e psicomotricidade;Avaliação;Justificar decisões e revisar erros;120
+22;8;D02;Exame do estado mental e registro;Fundamentos;Explicar princípios e termos;120
+23;8;D02;Exame do estado mental e registro;Aplicação;Aplicar critérios a duas vinhetas;120
+24;8;D02;Exame do estado mental e registro;Avaliação;Justificar decisões e revisar erros;120
+25;9;D03;Classificações e diagnóstico diferencial;Fundamentos;Explicar princípios e termos;120
+26;9;D03;Classificações e diagnóstico diferencial;Aplicação;Aplicar critérios a duas vinhetas;120
+27;9;D03;Classificações e diagnóstico diferencial;Avaliação;Justificar decisões e revisar erros;120
+28;10;D03;Escalas, rastreio e limites diagnósticos;Fundamentos;Explicar princípios e termos;120
+29;10;D03;Escalas, rastreio e limites diagnósticos;Aplicação;Aplicar critérios a duas vinhetas;120
+30;10;D03;Escalas, rastreio e limites diagnósticos;Avaliação;Justificar decisões e revisar erros;120
+31;11;D03;Causas clínicas e farmacológicas;Fundamentos;Explicar princípios e termos;120
+32;11;D03;Causas clínicas e farmacológicas;Aplicação;Aplicar critérios a duas vinhetas;120
+33;11;D03;Causas clínicas e farmacológicas;Avaliação;Justificar decisões e revisar erros;120
+34;12;D03;Investigação proporcional e reavaliação;Fundamentos;Explicar princípios e termos;120
+35;12;D03;Investigação proporcional e reavaliação;Aplicação;Aplicar critérios a duas vinhetas;120
+36;12;D03;Investigação proporcional e reavaliação;Avaliação;Justificar decisões e revisar erros;120
+37;13;D04;Perguntas clínicas e busca;Fundamentos;Explicar princípios e termos;120
+38;13;D04;Perguntas clínicas e busca;Aplicação;Aplicar critérios a duas vinhetas;120
+39;13;D04;Perguntas clínicas e busca;Avaliação;Justificar decisões e revisar erros;120
+40;14;D04;Desenhos de estudo e vieses;Fundamentos;Explicar princípios e termos;120
+41;14;D04;Desenhos de estudo e vieses;Aplicação;Aplicar critérios a duas vinhetas;120
+42;14;D04;Desenhos de estudo e vieses;Avaliação;Justificar decisões e revisar erros;120
+43;15;D04;Interpretar risco e magnitude de efeito;Fundamentos;Explicar princípios e termos;120
+44;15;D04;Interpretar risco e magnitude de efeito;Aplicação;Aplicar critérios a duas vinhetas;120
+45;15;D04;Interpretar risco e magnitude de efeito;Avaliação;Justificar decisões e revisar erros;120
+46;16;D04;Síntese da evidência e decisão compartilhada;Fundamentos;Explicar princípios e termos;120
+47;16;D04;Síntese da evidência e decisão compartilhada;Aplicação;Aplicar critérios a duas vinhetas;120
+48;16;D04;Síntese da evidência e decisão compartilhada;Avaliação;Justificar decisões e revisar erros;120
+49;17;D05;Reconhecimento e curso;Fundamentos;Explicar princípios e termos;120
+50;17;D05;Reconhecimento e curso;Aplicação;Aplicar critérios a duas vinhetas;120
+51;17;D05;Reconhecimento e curso;Avaliação;Justificar decisões e revisar erros;120
+52;18;D05;Diferenciais e comorbidades;Fundamentos;Explicar princípios e termos;120
+53;18;D05;Diferenciais e comorbidades;Aplicação;Aplicar critérios a duas vinhetas;120
+54;18;D05;Diferenciais e comorbidades;Avaliação;Justificar decisões e revisar erros;120
+55;19;D05;Plano terapêutico e monitoramento;Fundamentos;Explicar princípios e termos;120
+56;19;D05;Plano terapêutico e monitoramento;Aplicação;Aplicar critérios a duas vinhetas;120
+57;19;D05;Plano terapêutico e monitoramento;Avaliação;Justificar decisões e revisar erros;120
+58;20;D05;Persistência, recorrência e recuperação;Fundamentos;Explicar princípios e termos;120
+59;20;D05;Persistência, recorrência e recuperação;Aplicação;Aplicar critérios a duas vinhetas;120
+60;20;D05;Persistência, recorrência e recuperação;Avaliação;Justificar decisões e revisar erros;120
+61;21;D06;Mania, hipomania e apresentações mistas;Fundamentos;Explicar princípios e termos;120
+62;21;D06;Mania, hipomania e apresentações mistas;Aplicação;Aplicar critérios a duas vinhetas;120
+63;21;D06;Mania, hipomania e apresentações mistas;Avaliação;Justificar decisões e revisar erros;120
+64;22;D06;Diagnóstico diferencial longitudinal;Fundamentos;Explicar princípios e termos;120
+65;22;D06;Diagnóstico diferencial longitudinal;Aplicação;Aplicar critérios a duas vinhetas;120
+66;22;D06;Diagnóstico diferencial longitudinal;Avaliação;Justificar decisões e revisar erros;120
+67;23;D06;Tratamento por fase e monitoramento;Fundamentos;Explicar princípios e termos;120
+68;23;D06;Tratamento por fase e monitoramento;Aplicação;Aplicar critérios a duas vinhetas;120
+69;23;D06;Tratamento por fase e monitoramento;Avaliação;Justificar decisões e revisar erros;120
+70;24;D06;Prevenção de recaída e plano de crise;Fundamentos;Explicar princípios e termos;120
+71;24;D06;Prevenção de recaída e plano de crise;Aplicação;Aplicar critérios a duas vinhetas;120
+72;24;D06;Prevenção de recaída e plano de crise;Avaliação;Justificar decisões e revisar erros;120
+73;25;C01;Integração da entrevista, exame mental e formulação;Fundamentos;Explicar princípios e termos;120
+74;25;C01;Integração da entrevista, exame mental e formulação;Aplicação;Aplicar critérios a duas vinhetas;120
+75;25;C01;Integração da entrevista, exame mental e formulação;Avaliação;Justificar decisões e revisar erros;120
+76;26;D07;Primeiro episódio psicótico;Fundamentos;Explicar princípios e termos;120
+77;26;D07;Primeiro episódio psicótico;Aplicação;Aplicar critérios a duas vinhetas;120
+78;26;D07;Primeiro episódio psicótico;Avaliação;Justificar decisões e revisar erros;120
+79;27;D07;Diferenciais clínicos e por substâncias;Fundamentos;Explicar princípios e termos;120
+80;27;D07;Diferenciais clínicos e por substâncias;Aplicação;Aplicar critérios a duas vinhetas;120
+81;27;D07;Diferenciais clínicos e por substâncias;Avaliação;Justificar decisões e revisar erros;120
+82;28;D07;Cuidado longitudinal e efeitos adversos;Fundamentos;Explicar princípios e termos;120
+83;28;D07;Cuidado longitudinal e efeitos adversos;Aplicação;Aplicar critérios a duas vinhetas;120
+84;28;D07;Cuidado longitudinal e efeitos adversos;Avaliação;Justificar decisões e revisar erros;120
+85;29;D07;Reabilitação psicossocial e recuperação;Fundamentos;Explicar princípios e termos;120
+86;29;D07;Reabilitação psicossocial e recuperação;Aplicação;Aplicar critérios a duas vinhetas;120
+87;29;D07;Reabilitação psicossocial e recuperação;Avaliação;Justificar decisões e revisar erros;120
+88;30;D08;Ansiedade generalizada e pânico;Fundamentos;Explicar princípios e termos;120
+89;30;D08;Ansiedade generalizada e pânico;Aplicação;Aplicar critérios a duas vinhetas;120
+90;30;D08;Ansiedade generalizada e pânico;Avaliação;Justificar decisões e revisar erros;120
+91;31;D08;Agorafobia, fobias e ansiedade social;Fundamentos;Explicar princípios e termos;120
+92;31;D08;Agorafobia, fobias e ansiedade social;Aplicação;Aplicar critérios a duas vinhetas;120
+93;31;D08;Agorafobia, fobias e ansiedade social;Avaliação;Justificar decisões e revisar erros;120
+94;32;D08;Diferenciais somáticos e comorbidades;Fundamentos;Explicar princípios e termos;120
+95;32;D08;Diferenciais somáticos e comorbidades;Aplicação;Aplicar critérios a duas vinhetas;120
+96;32;D08;Diferenciais somáticos e comorbidades;Avaliação;Justificar decisões e revisar erros;120
+97;33;D08;Planejamento terapêutico e seguimento;Fundamentos;Explicar princípios e termos;120
+98;33;D08;Planejamento terapêutico e seguimento;Aplicação;Aplicar critérios a duas vinhetas;120
+99;33;D08;Planejamento terapêutico e seguimento;Avaliação;Justificar decisões e revisar erros;120
+100;34;D09;Obsessões e compulsões;Fundamentos;Explicar princípios e termos;120
+101;34;D09;Obsessões e compulsões;Aplicação;Aplicar critérios a duas vinhetas;120
+102;34;D09;Obsessões e compulsões;Avaliação;Justificar decisões e revisar erros;120
+103;35;D09;Dismorfia e acumulação;Fundamentos;Explicar princípios e termos;120
+104;35;D09;Dismorfia e acumulação;Aplicação;Aplicar critérios a duas vinhetas;120
+105;35;D09;Dismorfia e acumulação;Avaliação;Justificar decisões e revisar erros;120
+106;36;D09;Avaliação de gravidade e diferencial;Fundamentos;Explicar princípios e termos;120
+107;36;D09;Avaliação de gravidade e diferencial;Aplicação;Aplicar critérios a duas vinhetas;120
+108;36;D09;Avaliação de gravidade e diferencial;Avaliação;Justificar decisões e revisar erros;120
+109;37;D09;Monitoramento e resposta insuficiente;Fundamentos;Explicar princípios e termos;120
+110;37;D09;Monitoramento e resposta insuficiente;Aplicação;Aplicar critérios a duas vinhetas;120
+111;37;D09;Monitoramento e resposta insuficiente;Avaliação;Justificar decisões e revisar erros;120
+112;38;D10;Trauma e avaliação sensível;Fundamentos;Explicar princípios e termos;120
+113;38;D10;Trauma e avaliação sensível;Aplicação;Aplicar critérios a duas vinhetas;120
+114;38;D10;Trauma e avaliação sensível;Avaliação;Justificar decisões e revisar erros;120
+115;39;D10;Estresse agudo e TEPT;Fundamentos;Explicar princípios e termos;120
+116;39;D10;Estresse agudo e TEPT;Aplicação;Aplicar critérios a duas vinhetas;120
+117;39;D10;Estresse agudo e TEPT;Avaliação;Justificar decisões e revisar erros;120
+118;40;D10;Dissociação e diagnóstico diferencial;Fundamentos;Explicar princípios e termos;120
+119;40;D10;Dissociação e diagnóstico diferencial;Aplicação;Aplicar critérios a duas vinhetas;120
+120;40;D10;Dissociação e diagnóstico diferencial;Avaliação;Justificar decisões e revisar erros;120
+121;41;D10;Rede de cuidado e continuidade;Fundamentos;Explicar princípios e termos;120
+122;41;D10;Rede de cuidado e continuidade;Aplicação;Aplicar critérios a duas vinhetas;120
+123;41;D10;Rede de cuidado e continuidade;Avaliação;Justificar decisões e revisar erros;120
+124;42;D11;Rastreio e entrevista motivacional;Fundamentos;Explicar princípios e termos;120
+125;42;D11;Rastreio e entrevista motivacional;Aplicação;Aplicar critérios a duas vinhetas;120
+126;42;D11;Rastreio e entrevista motivacional;Avaliação;Justificar decisões e revisar erros;120
+127;43;D11;Álcool, intoxicação e abstinência;Fundamentos;Explicar princípios e termos;120
+128;43;D11;Álcool, intoxicação e abstinência;Aplicação;Aplicar critérios a duas vinhetas;120
+129;43;D11;Álcool, intoxicação e abstinência;Avaliação;Justificar decisões e revisar erros;120
+130;44;D11;Outras substâncias e redução de danos;Fundamentos;Explicar princípios e termos;120
+131;44;D11;Outras substâncias e redução de danos;Aplicação;Aplicar critérios a duas vinhetas;120
+132;44;D11;Outras substâncias e redução de danos;Avaliação;Justificar decisões e revisar erros;120
+133;45;D11;Recaída, cuidado em rede e seguimento;Fundamentos;Explicar princípios e termos;120
+134;45;D11;Recaída, cuidado em rede e seguimento;Aplicação;Aplicar critérios a duas vinhetas;120
+135;45;D11;Recaída, cuidado em rede e seguimento;Avaliação;Justificar decisões e revisar erros;120
+136;46;D12;História do sono e diário;Fundamentos;Explicar princípios e termos;120
+137;46;D12;História do sono e diário;Aplicação;Aplicar critérios a duas vinhetas;120
+138;46;D12;História do sono e diário;Avaliação;Justificar decisões e revisar erros;120
+139;47;D12;Insônia e ritmo circadiano;Fundamentos;Explicar princípios e termos;120
+140;47;D12;Insônia e ritmo circadiano;Aplicação;Aplicar critérios a duas vinhetas;120
+141;47;D12;Insônia e ritmo circadiano;Avaliação;Justificar decisões e revisar erros;120
+142;48;D12;Apneia, hipersonia e parassonias;Fundamentos;Explicar princípios e termos;120
+143;48;D12;Apneia, hipersonia e parassonias;Aplicação;Aplicar critérios a duas vinhetas;120
+144;48;D12;Apneia, hipersonia e parassonias;Avaliação;Justificar decisões e revisar erros;120
+145;49;D12;Intervenções comportamentais e seguimento;Fundamentos;Explicar princípios e termos;120
+146;49;D12;Intervenções comportamentais e seguimento;Aplicação;Aplicar critérios a duas vinhetas;120
+147;49;D12;Intervenções comportamentais e seguimento;Avaliação;Justificar decisões e revisar erros;120
+148;50;C02;Integração diagnóstica e terapêutica em casos com comorbidades;Fundamentos;Explicar princípios e termos;120
+149;50;C02;Integração diagnóstica e terapêutica em casos com comorbidades;Aplicação;Aplicar critérios a duas vinhetas;120
+150;50;C02;Integração diagnóstica e terapêutica em casos com comorbidades;Avaliação;Justificar decisões e revisar erros;120
+151;51;D13;Reconhecimento e avaliação clínica;Fundamentos;Explicar princípios e termos;120
+152;51;D13;Reconhecimento e avaliação clínica;Aplicação;Aplicar critérios a duas vinhetas;120
+153;51;D13;Reconhecimento e avaliação clínica;Avaliação;Justificar decisões e revisar erros;120
+154;52;D13;Anorexia e risco médico;Fundamentos;Explicar princípios e termos;120
+155;52;D13;Anorexia e risco médico;Aplicação;Aplicar critérios a duas vinhetas;120
+156;52;D13;Anorexia e risco médico;Avaliação;Justificar decisões e revisar erros;120
+157;53;D13;Bulimia e compulsão alimentar;Fundamentos;Explicar princípios e termos;120
+158;53;D13;Bulimia e compulsão alimentar;Aplicação;Aplicar critérios a duas vinhetas;120
+159;53;D13;Bulimia e compulsão alimentar;Avaliação;Justificar decisões e revisar erros;120
+160;54;D13;Cuidado interdisciplinar e recuperação;Fundamentos;Explicar princípios e termos;120
+161;54;D13;Cuidado interdisciplinar e recuperação;Aplicação;Aplicar critérios a duas vinhetas;120
+162;54;D13;Cuidado interdisciplinar e recuperação;Avaliação;Justificar decisões e revisar erros;120
+163;55;D14;Avaliação longitudinal da personalidade;Fundamentos;Explicar princípios e termos;120
+164;55;D14;Avaliação longitudinal da personalidade;Aplicação;Aplicar critérios a duas vinhetas;120
+165;55;D14;Avaliação longitudinal da personalidade;Avaliação;Justificar decisões e revisar erros;120
+166;56;D14;Diagnóstico diferencial;Fundamentos;Explicar princípios e termos;120
+167;56;D14;Diagnóstico diferencial;Aplicação;Aplicar critérios a duas vinhetas;120
+168;56;D14;Diagnóstico diferencial;Avaliação;Justificar decisões e revisar erros;120
+169;57;D14;Crises, vínculo e limites terapêuticos;Fundamentos;Explicar princípios e termos;120
+170;57;D14;Crises, vínculo e limites terapêuticos;Aplicação;Aplicar critérios a duas vinhetas;120
+171;57;D14;Crises, vínculo e limites terapêuticos;Avaliação;Justificar decisões e revisar erros;120
+172;58;D14;Planejamento psicoterápico e continuidade;Fundamentos;Explicar princípios e termos;120
+173;58;D14;Planejamento psicoterápico e continuidade;Aplicação;Aplicar critérios a duas vinhetas;120
+174;58;D14;Planejamento psicoterápico e continuidade;Avaliação;Justificar decisões e revisar erros;120
+175;59;D15;Desenvolvimento e entrevista com família;Fundamentos;Explicar princípios e termos;120
+176;59;D15;Desenvolvimento e entrevista com família;Aplicação;Aplicar critérios a duas vinhetas;120
+177;59;D15;Desenvolvimento e entrevista com família;Avaliação;Justificar decisões e revisar erros;120
+178;60;D15;Humor e ansiedade na infância;Fundamentos;Explicar princípios e termos;120
+179;60;D15;Humor e ansiedade na infância;Aplicação;Aplicar critérios a duas vinhetas;120
+180;60;D15;Humor e ansiedade na infância;Avaliação;Justificar decisões e revisar erros;120
+181;61;D15;Comportamento disruptivo e contexto escolar;Fundamentos;Explicar princípios e termos;120
+182;61;D15;Comportamento disruptivo e contexto escolar;Aplicação;Aplicar critérios a duas vinhetas;120
+183;61;D15;Comportamento disruptivo e contexto escolar;Avaliação;Justificar decisões e revisar erros;120
+184;62;D15;Autolesão e articulação da rede;Fundamentos;Explicar princípios e termos;120
+185;62;D15;Autolesão e articulação da rede;Aplicação;Aplicar critérios a duas vinhetas;120
+186;62;D15;Autolesão e articulação da rede;Avaliação;Justificar decisões e revisar erros;120
+187;63;D16;TDAH ao longo da vida;Fundamentos;Explicar princípios e termos;120
+188;63;D16;TDAH ao longo da vida;Aplicação;Aplicar critérios a duas vinhetas;120
+189;63;D16;TDAH ao longo da vida;Avaliação;Justificar decisões e revisar erros;120
+190;64;D16;TEA e perfis de suporte;Fundamentos;Explicar princípios e termos;120
+191;64;D16;TEA e perfis de suporte;Aplicação;Aplicar critérios a duas vinhetas;120
+192;64;D16;TEA e perfis de suporte;Avaliação;Justificar decisões e revisar erros;120
+193;65;D16;Aprendizagem e deficiência intelectual;Fundamentos;Explicar princípios e termos;120
+194;65;D16;Aprendizagem e deficiência intelectual;Aplicação;Aplicar critérios a duas vinhetas;120
+195;65;D16;Aprendizagem e deficiência intelectual;Avaliação;Justificar decisões e revisar erros;120
+196;66;D16;Comorbidades e plano interdisciplinar;Fundamentos;Explicar princípios e termos;120
+197;66;D16;Comorbidades e plano interdisciplinar;Aplicação;Aplicar critérios a duas vinhetas;120
+198;66;D16;Comorbidades e plano interdisciplinar;Avaliação;Justificar decisões e revisar erros;120
+199;67;D17;Avaliação antes e durante a gestação;Fundamentos;Explicar princípios e termos;120
+200;67;D17;Avaliação antes e durante a gestação;Aplicação;Aplicar critérios a duas vinhetas;120
+201;67;D17;Avaliação antes e durante a gestação;Avaliação;Justificar decisões e revisar erros;120
+202;68;D17;Depressão e ansiedade perinatais;Fundamentos;Explicar princípios e termos;120
+203;68;D17;Depressão e ansiedade perinatais;Aplicação;Aplicar critérios a duas vinhetas;120
+204;68;D17;Depressão e ansiedade perinatais;Avaliação;Justificar decisões e revisar erros;120
+205;69;D17;Bipolaridade e psicose pós-parto;Fundamentos;Explicar princípios e termos;120
+206;69;D17;Bipolaridade e psicose pós-parto;Aplicação;Aplicar critérios a duas vinhetas;120
+207;69;D17;Bipolaridade e psicose pós-parto;Avaliação;Justificar decisões e revisar erros;120
+208;70;D17;Lactação, decisão compartilhada e rede;Fundamentos;Explicar princípios e termos;120
+209;70;D17;Lactação, decisão compartilhada e rede;Aplicação;Aplicar critérios a duas vinhetas;120
+210;70;D17;Lactação, decisão compartilhada e rede;Avaliação;Justificar decisões e revisar erros;120
+211;71;D18;Avaliação multidimensional;Fundamentos;Explicar princípios e termos;120
+212;71;D18;Avaliação multidimensional;Aplicação;Aplicar critérios a duas vinhetas;120
+213;71;D18;Avaliação multidimensional;Avaliação;Justificar decisões e revisar erros;120
+214;72;D18;Delirium e investigação clínica;Fundamentos;Explicar princípios e termos;120
+215;72;D18;Delirium e investigação clínica;Aplicação;Aplicar critérios a duas vinhetas;120
+216;72;D18;Delirium e investigação clínica;Avaliação;Justificar decisões e revisar erros;120
+217;73;D18;Transtornos neurocognitivos;Fundamentos;Explicar princípios e termos;120
+218;73;D18;Transtornos neurocognitivos;Aplicação;Aplicar critérios a duas vinhetas;120
+219;73;D18;Transtornos neurocognitivos;Avaliação;Justificar decisões e revisar erros;120
+220;74;D18;Humor, polifarmácia e suporte ao cuidador;Fundamentos;Explicar princípios e termos;120
+221;74;D18;Humor, polifarmácia e suporte ao cuidador;Aplicação;Aplicar critérios a duas vinhetas;120
+222;74;D18;Humor, polifarmácia e suporte ao cuidador;Avaliação;Justificar decisões e revisar erros;120
+223;75;C03;Circuito de decisões em populações especiais e urgências;Fundamentos;Explicar princípios e termos;120
+224;75;C03;Circuito de decisões em populações especiais e urgências;Aplicação;Aplicar critérios a duas vinhetas;120
+225;75;C03;Circuito de decisões em populações especiais e urgências;Avaliação;Justificar decisões e revisar erros;120
+226;76;D19;Ideação suicida e formulação de risco;Fundamentos;Explicar princípios e termos;120
+227;76;D19;Ideação suicida e formulação de risco;Aplicação;Aplicar critérios a duas vinhetas;120
+228;76;D19;Ideação suicida e formulação de risco;Avaliação;Justificar decisões e revisar erros;120
+229;77;D19;Agitação e desescalada;Fundamentos;Explicar princípios e termos;120
+230;77;D19;Agitação e desescalada;Aplicação;Aplicar critérios a duas vinhetas;120
+231;77;D19;Agitação e desescalada;Avaliação;Justificar decisões e revisar erros;120
+232;78;D19;Catatonia e apresentação aguda;Fundamentos;Explicar princípios e termos;120
+233;78;D19;Catatonia e apresentação aguda;Aplicação;Aplicar critérios a duas vinhetas;120
+234;78;D19;Catatonia e apresentação aguda;Avaliação;Justificar decisões e revisar erros;120
+235;79;D19;Destino assistencial e transição do cuidado;Fundamentos;Explicar princípios e termos;120
+236;79;D19;Destino assistencial e transição do cuidado;Aplicação;Aplicar critérios a duas vinhetas;120
+237;79;D19;Destino assistencial e transição do cuidado;Avaliação;Justificar decisões e revisar erros;120
+238;80;D20;Avaliação no hospital geral;Fundamentos;Explicar princípios e termos;120
+239;80;D20;Avaliação no hospital geral;Aplicação;Aplicar critérios a duas vinhetas;120
+240;80;D20;Avaliação no hospital geral;Avaliação;Justificar decisões e revisar erros;120
+241;81;D20;Condições clínicas e efeitos iatrogênicos;Fundamentos;Explicar princípios e termos;120
+242;81;D20;Condições clínicas e efeitos iatrogênicos;Aplicação;Aplicar critérios a duas vinhetas;120
+243;81;D20;Condições clínicas e efeitos iatrogênicos;Avaliação;Justificar decisões e revisar erros;120
+244;82;D20;Sintomas somáticos e comunicação;Fundamentos;Explicar princípios e termos;120
+245;82;D20;Sintomas somáticos e comunicação;Aplicação;Aplicar critérios a duas vinhetas;120
+246;82;D20;Sintomas somáticos e comunicação;Avaliação;Justificar decisões e revisar erros;120
+247;83;D20;Cuidado paliativo e trabalho em equipe;Fundamentos;Explicar princípios e termos;120
+248;83;D20;Cuidado paliativo e trabalho em equipe;Aplicação;Aplicar critérios a duas vinhetas;120
+249;83;D20;Cuidado paliativo e trabalho em equipe;Avaliação;Justificar decisões e revisar erros;120
+250;84;D21;Princípios de prescrição e interações;Fundamentos;Explicar princípios e termos;120
+251;84;D21;Princípios de prescrição e interações;Aplicação;Aplicar critérios a duas vinhetas;120
+252;84;D21;Princípios de prescrição e interações;Avaliação;Justificar decisões e revisar erros;120
+253;85;D21;Antidepressivos e ansiolíticos;Fundamentos;Explicar princípios e termos;120
+254;85;D21;Antidepressivos e ansiolíticos;Aplicação;Aplicar critérios a duas vinhetas;120
+255;85;D21;Antidepressivos e ansiolíticos;Avaliação;Justificar decisões e revisar erros;120
+256;86;D21;Estabilizadores e antipsicóticos;Fundamentos;Explicar princípios e termos;120
+257;86;D21;Estabilizadores e antipsicóticos;Aplicação;Aplicar critérios a duas vinhetas;120
+258;86;D21;Estabilizadores e antipsicóticos;Avaliação;Justificar decisões e revisar erros;120
+259;87;D21;Monitoramento, desprescrição e notificação;Fundamentos;Explicar princípios e termos;120
+260;87;D21;Monitoramento, desprescrição e notificação;Aplicação;Aplicar critérios a duas vinhetas;120
+261;87;D21;Monitoramento, desprescrição e notificação;Avaliação;Justificar decisões e revisar erros;120
+262;88;D22;Aliança e fatores comuns;Fundamentos;Explicar princípios e termos;120
+263;88;D22;Aliança e fatores comuns;Aplicação;Aplicar critérios a duas vinhetas;120
+264;88;D22;Aliança e fatores comuns;Avaliação;Justificar decisões e revisar erros;120
+265;89;D22;TCC e intervenções breves;Fundamentos;Explicar princípios e termos;120
+266;89;D22;TCC e intervenções breves;Aplicação;Aplicar critérios a duas vinhetas;120
+267;89;D22;TCC e intervenções breves;Avaliação;Justificar decisões e revisar erros;120
+268;90;D22;Abordagens familiares e baseadas em habilidades;Fundamentos;Explicar princípios e termos;120
+269;90;D22;Abordagens familiares e baseadas em habilidades;Aplicação;Aplicar critérios a duas vinhetas;120
+270;90;D22;Abordagens familiares e baseadas em habilidades;Avaliação;Justificar decisões e revisar erros;120
+271;91;D22;ECT, EMT e critérios de encaminhamento;Fundamentos;Explicar princípios e termos;120
+272;91;D22;ECT, EMT e critérios de encaminhamento;Aplicação;Aplicar critérios a duas vinhetas;120
+273;91;D22;ECT, EMT e critérios de encaminhamento;Avaliação;Justificar decisões e revisar erros;120
+274;92;D23;Sigilo e documentação clínica;Fundamentos;Explicar princípios e termos;120
+275;92;D23;Sigilo e documentação clínica;Aplicação;Aplicar critérios a duas vinhetas;120
+276;92;D23;Sigilo e documentação clínica;Avaliação;Justificar decisões e revisar erros;120
+277;93;D23;Capacidade decisória e consentimento;Fundamentos;Explicar princípios e termos;120
+278;93;D23;Capacidade decisória e consentimento;Aplicação;Aplicar critérios a duas vinhetas;120
+279;93;D23;Capacidade decisória e consentimento;Avaliação;Justificar decisões e revisar erros;120
+280;94;D23;Interfaces forenses e limites de atuação;Fundamentos;Explicar princípios e termos;120
+281;94;D23;Interfaces forenses e limites de atuação;Aplicação;Aplicar critérios a duas vinhetas;120
+282;94;D23;Interfaces forenses e limites de atuação;Avaliação;Justificar decisões e revisar erros;120
+283;95;D23;Teleatendimento e proteção de dados;Fundamentos;Explicar princípios e termos;120
+284;95;D23;Teleatendimento e proteção de dados;Aplicação;Aplicar critérios a duas vinhetas;120
+285;95;D23;Teleatendimento e proteção de dados;Avaliação;Justificar decisões e revisar erros;120
+286;96;D24;Organização da rede e cuidado territorial;Fundamentos;Explicar princípios e termos;120
+287;96;D24;Organização da rede e cuidado territorial;Aplicação;Aplicar critérios a duas vinhetas;120
+288;96;D24;Organização da rede e cuidado territorial;Avaliação;Justificar decisões e revisar erros;120
+289;97;D24;Determinantes sociais e equidade;Fundamentos;Explicar princípios e termos;120
+290;97;D24;Determinantes sociais e equidade;Aplicação;Aplicar critérios a duas vinhetas;120
+291;97;D24;Determinantes sociais e equidade;Avaliação;Justificar decisões e revisar erros;120
+292;98;D24;Reabilitação e inclusão;Fundamentos;Explicar princípios e termos;120
+293;98;D24;Reabilitação e inclusão;Aplicação;Aplicar critérios a duas vinhetas;120
+294;98;D24;Reabilitação e inclusão;Avaliação;Justificar decisões e revisar erros;120
+295;99;D24;Qualidade, continuidade e indicadores;Fundamentos;Explicar princípios e termos;120
+296;99;D24;Qualidade, continuidade e indicadores;Aplicação;Aplicar critérios a duas vinhetas;120
+297;99;D24;Qualidade, continuidade e indicadores;Avaliação;Justificar decisões e revisar erros;120
+298;100;C04;Simulado final, revisão de desempenho e portfólio;Fundamentos;Explicar princípios e termos;120
+299;100;C04;Simulado final, revisão de desempenho e portfólio;Aplicação;Aplicar critérios a duas vinhetas;120
+300;100;C04;Simulado final, revisão de desempenho e portfólio;Avaliação;Justificar decisões e revisar erros;120

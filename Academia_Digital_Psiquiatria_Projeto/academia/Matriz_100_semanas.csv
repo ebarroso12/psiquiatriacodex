@@ -1,0 +1,101 @@
+Semana;Código;Disciplina;Tema;Horas;Meta questões;Meta casos
+1;D01;Entrevista psiquiátrica;Vínculo e coleta da história;6;30;2
+2;D01;Entrevista psiquiátrica;História longitudinal e fontes colaterais;6;30;2
+3;D01;Entrevista psiquiátrica;Entrevista em populações diversas;6;30;2
+4;D01;Entrevista psiquiátrica;Formulação biopsicossocial;6;30;2
+5;D02;Psicopatologia;Consciência, atenção e orientação;6;30;2
+6;D02;Psicopatologia;Pensamento, linguagem e percepção;6;30;2
+7;D02;Psicopatologia;Humor, afeto e psicomotricidade;6;30;2
+8;D02;Psicopatologia;Exame do estado mental e registro;6;30;2
+9;D03;Diagnóstico e avaliação complementar;Classificações e diagnóstico diferencial;6;30;2
+10;D03;Diagnóstico e avaliação complementar;Escalas, rastreio e limites diagnósticos;6;30;2
+11;D03;Diagnóstico e avaliação complementar;Causas clínicas e farmacológicas;6;30;2
+12;D03;Diagnóstico e avaliação complementar;Investigação proporcional e reavaliação;6;30;2
+13;D04;Epidemiologia e medicina baseada em evidências;Perguntas clínicas e busca;6;30;2
+14;D04;Epidemiologia e medicina baseada em evidências;Desenhos de estudo e vieses;6;30;2
+15;D04;Epidemiologia e medicina baseada em evidências;Interpretar risco e magnitude de efeito;6;30;2
+16;D04;Epidemiologia e medicina baseada em evidências;Síntese da evidência e decisão compartilhada;6;30;2
+17;D05;Transtornos depressivos;Reconhecimento e curso;6;30;2
+18;D05;Transtornos depressivos;Diferenciais e comorbidades;6;30;2
+19;D05;Transtornos depressivos;Plano terapêutico e monitoramento;6;30;2
+20;D05;Transtornos depressivos;Persistência, recorrência e recuperação;6;30;2
+21;D06;Transtorno bipolar;Mania, hipomania e apresentações mistas;6;30;2
+22;D06;Transtorno bipolar;Diagnóstico diferencial longitudinal;6;30;2
+23;D06;Transtorno bipolar;Tratamento por fase e monitoramento;6;30;2
+24;D06;Transtorno bipolar;Prevenção de recaída e plano de crise;6;30;2
+25;C01;Semana complementar;Integração da entrevista, exame mental e formulação;6;30;2
+26;D07;Espectro da esquizofrenia e outras psicoses;Primeiro episódio psicótico;6;30;2
+27;D07;Espectro da esquizofrenia e outras psicoses;Diferenciais clínicos e por substâncias;6;30;2
+28;D07;Espectro da esquizofrenia e outras psicoses;Cuidado longitudinal e efeitos adversos;6;30;2
+29;D07;Espectro da esquizofrenia e outras psicoses;Reabilitação psicossocial e recuperação;6;30;2
+30;D08;Transtornos de ansiedade;Ansiedade generalizada e pânico;6;30;2
+31;D08;Transtornos de ansiedade;Agorafobia, fobias e ansiedade social;6;30;2
+32;D08;Transtornos de ansiedade;Diferenciais somáticos e comorbidades;6;30;2
+33;D08;Transtornos de ansiedade;Planejamento terapêutico e seguimento;6;30;2
+34;D09;TOC e transtornos relacionados;Obsessões e compulsões;6;30;2
+35;D09;TOC e transtornos relacionados;Dismorfia e acumulação;6;30;2
+36;D09;TOC e transtornos relacionados;Avaliação de gravidade e diferencial;6;30;2
+37;D09;TOC e transtornos relacionados;Monitoramento e resposta insuficiente;6;30;2
+38;D10;Trauma, dissociação e estresse;Trauma e avaliação sensível;6;30;2
+39;D10;Trauma, dissociação e estresse;Estresse agudo e TEPT;6;30;2
+40;D10;Trauma, dissociação e estresse;Dissociação e diagnóstico diferencial;6;30;2
+41;D10;Trauma, dissociação e estresse;Rede de cuidado e continuidade;6;30;2
+42;D11;Substâncias e comportamentos aditivos;Rastreio e entrevista motivacional;6;30;2
+43;D11;Substâncias e comportamentos aditivos;Álcool, intoxicação e abstinência;6;30;2
+44;D11;Substâncias e comportamentos aditivos;Outras substâncias e redução de danos;6;30;2
+45;D11;Substâncias e comportamentos aditivos;Recaída, cuidado em rede e seguimento;6;30;2
+46;D12;Sono e ritmos circadianos;História do sono e diário;6;30;2
+47;D12;Sono e ritmos circadianos;Insônia e ritmo circadiano;6;30;2
+48;D12;Sono e ritmos circadianos;Apneia, hipersonia e parassonias;6;30;2
+49;D12;Sono e ritmos circadianos;Intervenções comportamentais e seguimento;6;30;2
+50;C02;Semana complementar;Integração diagnóstica e terapêutica em casos com comorbidades;6;30;2
+51;D13;Transtornos alimentares;Reconhecimento e avaliação clínica;6;30;2
+52;D13;Transtornos alimentares;Anorexia e risco médico;6;30;2
+53;D13;Transtornos alimentares;Bulimia e compulsão alimentar;6;30;2
+54;D13;Transtornos alimentares;Cuidado interdisciplinar e recuperação;6;30;2
+55;D14;Personalidade e regulação emocional;Avaliação longitudinal da personalidade;6;30;2
+56;D14;Personalidade e regulação emocional;Diagnóstico diferencial;6;30;2
+57;D14;Personalidade e regulação emocional;Crises, vínculo e limites terapêuticos;6;30;2
+58;D14;Personalidade e regulação emocional;Planejamento psicoterápico e continuidade;6;30;2
+59;D15;Infância e adolescência;Desenvolvimento e entrevista com família;6;30;2
+60;D15;Infância e adolescência;Humor e ansiedade na infância;6;30;2
+61;D15;Infância e adolescência;Comportamento disruptivo e contexto escolar;6;30;2
+62;D15;Infância e adolescência;Autolesão e articulação da rede;6;30;2
+63;D16;Neurodesenvolvimento;TDAH ao longo da vida;6;30;2
+64;D16;Neurodesenvolvimento;TEA e perfis de suporte;6;30;2
+65;D16;Neurodesenvolvimento;Aprendizagem e deficiência intelectual;6;30;2
+66;D16;Neurodesenvolvimento;Comorbidades e plano interdisciplinar;6;30;2
+67;D17;Psiquiatria perinatal;Avaliação antes e durante a gestação;6;30;2
+68;D17;Psiquiatria perinatal;Depressão e ansiedade perinatais;6;30;2
+69;D17;Psiquiatria perinatal;Bipolaridade e psicose pós-parto;6;30;2
+70;D17;Psiquiatria perinatal;Lactação, decisão compartilhada e rede;6;30;2
+71;D18;Psicogeriatria;Avaliação multidimensional;6;30;2
+72;D18;Psicogeriatria;Delirium e investigação clínica;6;30;2
+73;D18;Psicogeriatria;Transtornos neurocognitivos;6;30;2
+74;D18;Psicogeriatria;Humor, polifarmácia e suporte ao cuidador;6;30;2
+75;C03;Semana complementar;Circuito de decisões em populações especiais e urgências;6;30;2
+76;D19;Urgências psiquiátricas;Ideação suicida e formulação de risco;6;30;2
+77;D19;Urgências psiquiátricas;Agitação e desescalada;6;30;2
+78;D19;Urgências psiquiátricas;Catatonia e apresentação aguda;6;30;2
+79;D19;Urgências psiquiátricas;Destino assistencial e transição do cuidado;6;30;2
+80;D20;Interconsulta e psiquiatria de ligação;Avaliação no hospital geral;6;30;2
+81;D20;Interconsulta e psiquiatria de ligação;Condições clínicas e efeitos iatrogênicos;6;30;2
+82;D20;Interconsulta e psiquiatria de ligação;Sintomas somáticos e comunicação;6;30;2
+83;D20;Interconsulta e psiquiatria de ligação;Cuidado paliativo e trabalho em equipe;6;30;2
+84;D21;Psicofarmacologia e farmacovigilância;Princípios de prescrição e interações;6;30;2
+85;D21;Psicofarmacologia e farmacovigilância;Antidepressivos e ansiolíticos;6;30;2
+86;D21;Psicofarmacologia e farmacovigilância;Estabilizadores e antipsicóticos;6;30;2
+87;D21;Psicofarmacologia e farmacovigilância;Monitoramento, desprescrição e notificação;6;30;2
+88;D22;Psicoterapias e intervenções somáticas;Aliança e fatores comuns;6;30;2
+89;D22;Psicoterapias e intervenções somáticas;TCC e intervenções breves;6;30;2
+90;D22;Psicoterapias e intervenções somáticas;Abordagens familiares e baseadas em habilidades;6;30;2
+91;D22;Psicoterapias e intervenções somáticas;ECT, EMT e critérios de encaminhamento;6;30;2
+92;D23;Ética, documentação e psiquiatria forense;Sigilo e documentação clínica;6;30;2
+93;D23;Ética, documentação e psiquiatria forense;Capacidade decisória e consentimento;6;30;2
+94;D23;Ética, documentação e psiquiatria forense;Interfaces forenses e limites de atuação;6;30;2
+95;D23;Ética, documentação e psiquiatria forense;Teleatendimento e proteção de dados;6;30;2
+96;D24;Saúde pública e reabilitação psicossocial;Organização da rede e cuidado territorial;6;30;2
+97;D24;Saúde pública e reabilitação psicossocial;Determinantes sociais e equidade;6;30;2
+98;D24;Saúde pública e reabilitação psicossocial;Reabilitação e inclusão;6;30;2
+99;D24;Saúde pública e reabilitação psicossocial;Qualidade, continuidade e indicadores;6;30;2
+100;C04;Semana complementar;Simulado final, revisão de desempenho e portfólio;6;30;2

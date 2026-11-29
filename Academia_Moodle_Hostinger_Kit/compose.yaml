@@ -1,0 +1,33 @@
+name: academia-psiquiatria
+services:
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: academia
+      MARIADB_USER: academia
+      MARIADB_PASSWORD: ${DB_PASSWORD:?configure .env}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?configure .env}
+    volumes:
+      - dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+    mem_limit: 1500m
+  moodle:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:18083:80"
+    volumes:
+      - moodledata:/var/moodledata
+      - ./config.php:/opt/moodle/config.php:ro
+    mem_limit: 1800m
+volumes:
+  dbdata:
+  moodledata:
