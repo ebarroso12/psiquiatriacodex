@@ -1,0 +1,22 @@
+# Manutenção e reversão
+
+Todos os comandos rodam no servidor, na raiz do projeto.
+
+## Instalar ou atualizar
+1. Copiar `deploy/.env.example` para `deploy/.env` (modo 600) e preencher.
+2. `bash scripts/instalar.sh`. A senha inicial do administrador fica em `/root/academia/admin-credenciais.txt`.
+3. Antes de atualizar a versão do Moodle: backup, restauração testada e ensaio em ambiente restrito.
+
+## Agendamento
+Arquivo em `/etc/cron.d/` com caminho absoluto: `scripts/cron.sh` a cada minuto e `scripts/backup.sh` diariamente, em horário sem conflito com outras rotinas.
+
+## Backup e restauração
+- `bash scripts/backup.sh` liga o modo de manutenção, salva banco, `moodledata` e `.env`, gera `SHA256SUMS` e mantém as 7 cópias mais recentes.
+- `bash scripts/testar-restauracao.sh <pasta>` restaura em banco isolado, sem rede, e confere contagens.
+- As cópias no próprio servidor não protegem contra perda do servidor. Manter cópia cifrada externa.
+- Restauração real: parar o serviço `moodle`, importar `banco.sql.gz` em banco vazio, extrair `moodledata.tar.gz` no volume vazio, repor `.env` e subir o projeto.
+
+## Reversão
+1. Remover apenas o arquivo de rota da Academia no proxy e o registro DNS do subdomínio.
+2. Remover o arquivo de agendamento da Academia.
+3. `docker compose -f deploy/compose.yaml stop`. Não usar `down -v`.
