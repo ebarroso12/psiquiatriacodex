@@ -1,0 +1,77 @@
+// Academia: leitura longa sobre o tema Boost. Aplicado por aplicar_tema.php.
+$tinta: #1c2a33;
+$petroleo: #12546b;
+$petroleo-escuro: #0c3d4f;
+$nevoa: #eef4f5;
+$linha: #cfdde1;
+$destaque: #f6efe2;
+
+::selection { background: #cfe7ec; color: $tinta; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #c07a17; outline-offset: 2px; }
+
+// Barra superior com a identidade da Academia.
+.navbar.fixed-top { border-bottom: 3px solid $petroleo; }
+.navbar-brand { color: $petroleo-escuro !important; font-weight: 700; }
+
+h1, h2, h3, h4 { color: $tinta; text-wrap: balance; }
+
+// Páginas de aula.
+body.path-mod-page #region-main .generalbox {
+    max-width: 72ch;
+    margin-inline: auto;
+    color: $tinta;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+
+    h3 { font-size: 1.3rem; margin: 2.75rem 0 .9rem; padding-bottom: .4rem; border-bottom: 1px solid $linha; color: $petroleo-escuro; }
+    h4 { font-size: 1.13rem; margin: 2rem 0 .6rem; }
+    h3:first-child { margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    li { margin-bottom: .45rem; }
+    li::marker { color: $petroleo; }
+    a { text-underline-offset: .18em; overflow-wrap: anywhere; }
+
+    // Caso clínico.
+    blockquote {
+        margin: 1rem 0 1.25rem;
+        padding: 1.1rem 1.35rem;
+        background: $destaque;
+        border: 1px solid #e6d8bc;
+        border-radius: .6rem;
+    }
+
+    // Discussão recolhida: o botão diz o que faz.
+    details { margin: 1rem 0 1.5rem; border: 1px solid $linha; border-radius: .6rem; background: #fff; }
+    summary { cursor: pointer; padding: .85rem 1.1rem; font-weight: 700; color: $petroleo; min-height: 44px; }
+    summary:hover { background: $nevoa; }
+    details[open] summary { border-bottom: 1px solid $linha; }
+    details > *:not(summary) { margin-inline: 1.1rem; }
+    details > p { margin-block: .9rem; }
+
+    // Tabelas: roláveis em telas estreitas, sem quebrar a página.
+    table {
+        display: block;
+        overflow-x: auto;
+        width: 100%;
+        margin: 1rem 0 1.5rem;
+        border-collapse: collapse;
+        font-size: .95rem;
+        line-height: 1.5;
+        font-variant-numeric: tabular-nums;
+    }
+    th, td { border: 1px solid $linha; padding: .55rem .75rem; vertical-align: top; text-align: left; min-width: 8rem; }
+    thead th { background: $petroleo-escuro; color: #fff; border-color: $petroleo-escuro; }
+    tbody tr:nth-child(even) { background: $nevoa; }
+}
+
+// Questionários.
+body.path-mod-quiz .que .formulation { background: $nevoa; border-color: $linha; color: $tinta; line-height: 1.6; }
+body.path-mod-quiz .que .answer > div { padding-block: .3rem; }
+
+// Página do curso: módulos mais fáceis de percorrer.
+body.path-course-view .course-section .sectionname { font-size: 1.2rem; }
+body.path-course-view .course-section.section-summary:hover { background: $nevoa; }
+
+@media (max-width: 575.98px) {
+    body.path-mod-page #region-main .generalbox { font-size: 1.02rem; line-height: 1.65; }
+}

@@ -27,4 +27,5 @@ php_ /opt/academia/cli/importar_piloto.php
 php_ /opt/academia/cli/importar_estrutura.php
 php_ /opt/academia/cli/publicar_bibliografia.php
 # Depois de importar o pacote de aulas: php_ /opt/academia/cli/ajustar_layout.php
+php_ /opt/academia/cli/aplicar_tema.php
 php_ admin/cli/purge_caches.php
