@@ -23,9 +23,10 @@ try {
     $compilador = new \core_scss();
     $tema = \core\output\theme_config::load('boost');
     $compilador->prepend_raw_scss($tema->get_pre_scss_code());
-    $compilador->append_raw_scss($tema->get_extra_scss_code());
+    // Mesma ordem do Moodle: variáveis, estilo principal e, por último, o extra.
     $principal = $tema->scss;
     $compilador->append_raw_scss(is_callable($principal) ? $principal($tema) : '');
+    $compilador->append_raw_scss($tema->get_extra_scss_code());
     $compilador->setImportPaths([$CFG->dirroot . '/theme/boost/scss']);
     $css = $compilador->to_css();
     if (!$remover && !str_contains($css, '.path-mod-page')) {
