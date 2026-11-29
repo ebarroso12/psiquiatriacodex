@@ -1,0 +1,22 @@
+# Rota para o file provider do Traefik. Substituir os marcadores.
+http:
+  routers:
+    academia-http:
+      rule: "Host(`__DOMINIO__`)"
+      entryPoints: [http]
+      middlewares: [academia-https]
+      service: academia
+    academia-https:
+      rule: "Host(`__DOMINIO__`)"
+      entryPoints: [https]
+      tls: { certResolver: letsencrypt }
+      service: academia
+  middlewares:
+    academia-https:
+      redirectScheme: { scheme: https, permanent: true }
+  services:
+    academia:
+      loadBalancer:
+        passHostHeader: true
+        servers:
+          - url: "http://__UPSTREAM__"

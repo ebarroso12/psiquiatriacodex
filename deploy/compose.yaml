@@ -1,0 +1,49 @@
+name: academia-psiquiatria
+x-log: &log
+  driver: json-file
+  options: { max-size: "10m", max-file: "3" }
+services:
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci", "--innodb-buffer-pool-size=192M", "--max-connections=60"]
+    environment:
+      MARIADB_DATABASE: academia
+      MARIADB_USER: academia
+      MARIADB_PASSWORD: ${DB_PASSWORD:?configure .env}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?configure .env}
+    volumes: [dbdata:/var/lib/mysql]
+    networks: [interna]
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+    mem_limit: 512m
+    logging: *log
+  moodle:
+    build: .
+    image: academia-moodle:5.3.1
+    restart: unless-stopped
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      DB_PASSWORD: ${DB_PASSWORD:?configure .env}
+      MOODLE_WWWROOT: ${MOODLE_WWWROOT:?configure .env}
+      MOODLE_EMAIL_ENABLED: ${MOODLE_EMAIL_ENABLED:-0}
+    ports:
+      - "${BIND_ADDR:?configure .env}:${BIND_PORT:-18083}:80"
+    volumes:
+      - moodledata:/var/moodledata
+      - ../moodle:/opt/academia/cli:ro
+      - ../Academia_Digital_Psiquiatria_Projeto/academia:/opt/academia/curriculo:ro
+      - ../conteudo:/opt/academia/conteudo:ro
+    networks: [interna, borda]
+    mem_limit: 1200m
+    logging: *log
+networks:
+  interna: { internal: true }
+  borda: {}
+volumes:
+  dbdata:
+  moodledata:

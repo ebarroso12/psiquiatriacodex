@@ -1,0 +1,82 @@
+// Lote piloto D01, semana 1 (Vínculo e coleta da história). Versão 0.1.
+// Autoria: rascunho original gerado com IA. Revisão clínica: PENDENTE. Não publicar sem revisão.
+
+::D01-01-Q01:: Na primeira consulta, após os cumprimentos, qual é a forma mais adequada de iniciar a coleta da queixa? {
+=Uma pergunta aberta sobre o que motivou a procura, deixando a pessoa narrar com poucas interrupções.#Correta. Favorece o vínculo e revela prioridades e linguagem próprias antes do detalhamento dirigido.
+~Uma lista de perguntas fechadas sobre critérios diagnósticos.#Perguntas fechadas ajudam depois. No início, restringem a narrativa e antecipam hipóteses.
+~A revisão imediata dos medicamentos já usados.#É necessária, mas não substitui conhecer o motivo atual da consulta.
+~A comunicação da hipótese diagnóstica do encaminhamento.#Induz respostas e favorece ancoragem diagnóstica.
+####Referência de contexto (conferir trecho na revisão): Silverman JJ et al. Am J Psychiatry. 2015;172(8):798-802. doi 10.1176/appi.ajp.2015.1720501.
+}
+
+::D01-01-Q02:: Uma pessoa chora ao relatar uma perda recente. Qual resposta fortalece mais a aliança neste momento? {
+=Reconhecer o sofrimento, dar uma pausa e permitir que ela prossiga no próprio ritmo.#Correta. A validação do afeto, sem pressa, sustenta o vínculo e a continuidade do relato.
+~Mudar de assunto para os antecedentes clínicos.#Evita o afeto e pode ser percebido como desinteresse.
+~Assegurar que tudo ficará bem.#Tranquilização prematura não se apoia em avaliação e pode encerrar o relato.
+~Pedir que se recomponha para a entrevista render.#Invalida a experiência e prejudica a confiança.
+####Competência de comunicação clínica. Referência de contexto: doi 10.1176/appi.ajp.2015.1720501.
+}
+
+::D01-01-Q03:: Sobre o sigilo, qual conduta é mais adequada ao abrir a entrevista? {
+=Explicar que o relato é sigiloso e informar, em linguagem simples, que há limites previstos em lei e na ética, como situações de risco.#Correta. Expectativas claras permitem decisão informada sobre o que compartilhar.
+~Prometer sigilo absoluto em qualquer circunstância.#Promessa que não pode ser garantida e compromete a confiança se precisar ser rompida.
+~Tratar do tema somente se a pessoa perguntar.#Omite informação relevante para a relação terapêutica.
+~Informar que a família terá acesso a todo o conteúdo.#Contraria a regra geral do sigilo profissional.
+####Base normativa a conferir na revisão: Código de Ética Médica, Resolução CFM 2.217/2018, capítulo sobre sigilo profissional.
+}
+
+::D01-01-Q04:: Qual sequência descreve melhor a técnica do funil na entrevista? {
+=Perguntas abertas, depois focadas e por fim fechadas para esclarecer detalhes.#Correta. Preserva a narrativa e garante precisão ao final.
+~Perguntas fechadas, depois abertas e por fim silêncio.#Inverte a lógica e estreita o relato cedo demais.
+~Apenas perguntas abertas até o término.#Pode deixar dados essenciais sem esclarecimento.
+~Perguntas de múltipla escolha aplicadas em ordem fixa.#Transforma a entrevista em questionário e reduz a escuta.
+####Técnica clássica de entrevista clínica.
+}
+
+::D01-01-Q05:: Qual pergunta é neutra e menos propensa a induzir a resposta? {
+=Como tem sido o seu sono nas últimas semanas?#Correta. Não pressupõe alteração nem direção.
+~Você tem dormido mal, não é?#Sugere a resposta esperada.
+~Imagino que a insônia esteja acabando com você, certo?#Pressupõe o sintoma e sua intensidade.
+~Você não está tendo problemas para dormir, está?#A formulação negativa induz a negação.
+####Perguntas sugestivas comprometem a validade da história.
+}
+
+::D01-01-Q06:: Há indício de ideação suicida durante o relato. Qual é a conduta adequada? {
+=Perguntar de forma direta, calma e específica sobre pensamentos de morte, planos, meios e tentativas anteriores, e avaliar o risco.#Correta. A investigação direta é necessária para definir a proteção e o destino assistencial.
+~Evitar o tema para não induzir a ideia.#Perguntar não é motivo para omitir a avaliação. O silêncio deixa o risco sem manejo.
+~Adiar a pergunta para o próximo retorno.#Risco atual exige avaliação na mesma consulta.
+~Registrar o indício e encerrar a consulta normalmente.#Registro sem avaliação e plano é insuficiente.
+####Conteúdo de segurança. Revisão clínica obrigatória e conferência com diretriz atual de manejo do risco suicida.
+}
+
+::D01-01-Q07:: Qual elemento é indispensável na caracterização da história da doença atual? {
+=Início, evolução temporal, fatores associados, intensidade e impacto funcional.#Correta. Esses dados sustentam o diagnóstico diferencial e o plano.
+~Somente o nome do diagnóstico que a pessoa acredita ter.#É uma informação útil, mas não descreve o quadro.
+~Apenas a lista de sintomas presentes no dia.#Ignora curso e funcionamento.
+~Exclusivamente a opinião do acompanhante.#Fontes colaterais complementam, mas não substituem o relato da pessoa.
+####Referência de contexto: doi 10.1176/appi.ajp.2015.1720501.
+}
+
+::D01-01-Q08:: Um acompanhante responde todas as perguntas por uma pessoa adulta capaz. Qual é a melhor conduta? {
+=Agradecer a contribuição e reservar um momento para ouvir a pessoa a sós, com sua concordância.#Correta. Protege autonomia e sigilo e mantém a fonte colateral disponível.
+~Conduzir a entrevista somente com o acompanhante.#Exclui a própria pessoa do cuidado.
+~Exigir de forma ríspida que o acompanhante saia.#Prejudica o vínculo com ambos sem necessidade.
+~Ignorar a dinâmica e seguir.#Pode ocultar informações sensíveis, inclusive violência.
+####Autonomia, sigilo e informação colateral.
+}
+
+::D01-01-Q09:: Qual é a utilidade da síntese devolvida à pessoa durante a entrevista? {
+=Conferir o entendimento, permitir correções e demonstrar escuta.#Correta. Reduz erros de registro e fortalece a colaboração.
+~Encerrar a possibilidade de novas informações.#A síntese deve convidar a complementar.
+~Substituir o exame do estado mental.#São componentes distintos da avaliação.
+~Convencer a pessoa da hipótese do entrevistador.#O objetivo é verificar, não persuadir.
+####Habilidade de comunicação clínica.
+}
+
+::D01-01-Q10:: Diante de relato culturalmente pouco familiar ao profissional, qual atitude é mais adequada? {
+=Perguntar como a pessoa e seu grupo compreendem a experiência antes de classificá-la.#Correta. O contexto evita tratar como sintoma uma expressão culturalmente compartilhada.
+~Classificar de imediato como delírio.#Julgamento sem contexto aumenta o risco de erro diagnóstico.
+~Desconsiderar o relato.#Perde informação clínica e rompe o vínculo.
+~Supor que todos do mesmo grupo pensam igual.#Generalização que ignora a experiência individual.
+####Formulação cultural como parte da avaliação.
+}

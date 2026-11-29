@@ -1,0 +1,16 @@
+.env
+*.env
+!deploy/.env.example
+/config.php
+*.sql
+*.sql.gz
+*.dump
+*.tar
+*.tar.gz
+*.zip
+*.log
+*.pem
+*.key
+*.crt
+acme.json
+operacao-local/
