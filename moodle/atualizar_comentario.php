@@ -1,6 +1,6 @@
 <?php
 // Atualiza o comentário geral de uma questão das aulas. O texto novo vem do stdin.
-// uso: atualizar_comentario.php A045-Q2
+// uso: atualizar_comentario.php A045-Q2 [enunciado]   (com "enunciado", troca o texto da pergunta)
 define('CLI_SCRIPT', true);
 require('/opt/moodle/config.php');
 require_once($CFG->libdir . '/clilib.php');
@@ -22,6 +22,7 @@ $ids = $DB->get_fieldset_sql('SELECT q.id FROM {question} q
 if (count($ids) !== 1) {
     cli_error("Questão $nome: " . count($ids) . ' registros.');
 }
-$DB->update_record('question', (object)['id' => $ids[0], 'generalfeedback' => s($texto), 'timemodified' => time()]);
+$campo = ($argv[2] ?? '') === 'enunciado' ? 'questiontext' : 'generalfeedback';
+$DB->update_record('question', (object)['id' => $ids[0], $campo => s($texto), 'timemodified' => time()]);
 \question_bank::notify_question_edited($ids[0]);
-mtrace("Comentário atualizado: $nome");
+mtrace("Atualizado ($campo): $nome");
