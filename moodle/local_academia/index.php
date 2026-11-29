@@ -13,7 +13,7 @@ if ($userid != $USER->id) {
 }
 $pessoa = core_user::get_user($userid, '*', MUST_EXIST);
 
-$PAGE->set_context(context_user::instance($pessoa->id));
+$PAGE->set_context(context_system::instance());
 $PAGE->set_url(new moodle_url('/local/academia/index.php', $userid != $USER->id ? ['userid' => $userid] : []));
 $PAGE->set_pagelayout('standard');
 $titulo = $userid == $USER->id ? 'Meu desempenho' : 'Desempenho de ' . fullname($pessoa);
@@ -63,8 +63,9 @@ $secao = function (string $titulo, string $explica) use ($OUTPUT) {
     echo $OUTPUT->heading($titulo, 3);
     echo html_writer::tag('p', s($explica), ['class' => 'academia-explica']);
 };
-$eixo = function ($grafico, ?int $max = null, bool $horizontal = false) {
-    $e = $horizontal ? $grafico->get_xaxis(0, true) : $grafico->get_yaxis(0, true);
+$eixo = function ($grafico, ?int $max = null) {
+    // No gráfico horizontal o Moodle troca os eixos: o eixo de valores continua sendo o y.
+    $e = $grafico->get_yaxis(0, true);
     $e->set_min(0);
     if ($max !== null) {
         $e->set_max($max);
@@ -103,6 +104,7 @@ if ($d['minutos_total'] > 0) {
     $a = new \core\chart_series('Minutos', array_column($d['semanas'], 'minutos'));
     $a->set_color($azul);
     $g->add_series($a);
+    $g->set_legend_options(['display' => false]);
     $g->set_labels(array_column($d['semanas'], 'rotulo'));
     $eixo($g);
     echo $OUTPUT->render_chart($g);
@@ -116,6 +118,7 @@ if ($d['aulas']['feitas'] > 0) {
     $a = new \core\chart_series('Aulas concluídas', array_column($d['semanas'], 'aulas'));
     $a->set_color($azul);
     $g->add_series($a);
+    $g->set_legend_options(['display' => false]);
     $g->set_labels(array_column($d['semanas'], 'rotulo'));
     $eixo($g);
     echo $OUTPUT->render_chart($g);
@@ -137,15 +140,22 @@ $barras = function (string $serie, array $valores, array $rotulos) use ($OUTPUT,
     $a->set_color($azul);
     $g->add_series($a);
     $g->set_labels($rotulos);
-    $eixo($g, 100, true);
+    $eixo($g, 100);
+    $g->set_legend_options(['display' => false]);
     echo html_writer::div($OUTPUT->render_chart($g), 'academia-alto');
 };
 $secao('Andamento por módulo', 'Parte das aulas concluídas e dos questionários respondidos em cada módulo.');
 $barras('Andamento (%)', $andamento, $nomes);
 if (array_filter($medias, fn($v) => $v !== null)) {
     $secao('Nota média por módulo', 'Mostra apenas módulos com questionário respondido.');
-    $indices = array_keys(array_filter($medias, fn($v) => $v !== null));
-    $barras('Média (%)', array_map(fn($i) => $medias[$i], $indices), array_map(fn($i) => $nomes[$i], $indices));
+    $tabelamedia = new html_table();
+    $tabelamedia->head = ['Módulo', 'Média das melhores notas'];
+    foreach ($medias as $i => $media) {
+        if ($media !== null) {
+            $tabelamedia->data[] = [s(array_values($d['modulos'])[$i]['nome']), $pct($media)];
+        }
+    }
+    echo html_writer::table($tabelamedia);
 }
 
 $secao('O que revisar', 'Questionários em que a melhor nota está abaixo de ' . \local_academia\metricas::META . '%.');
