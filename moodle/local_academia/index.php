@@ -97,6 +97,18 @@ if ($d['tentativas']) {
     echo $OUTPUT->notification('Nenhum questionário finalizado ainda. Faça o da Aula 1 para começar o gráfico.', 'info', false);
 }
 
+$secao('Simulados', 'Notas dos simulados de módulo e do simulado geral, da mais recente para a mais antiga.');
+if ($d['simulados']) {
+    $tabelasim = new html_table();
+    $tabelasim->head = ['Data', 'Simulado', 'Nota'];
+    foreach (array_slice(array_reverse($d['simulados']), 0, 20) as $x) {
+        $tabelasim->data[] = [userdate($x['quando'], '%d/%m/%Y'), s($x['nome']), $pct($x['nota'])];
+    }
+    echo html_writer::table($tabelasim);
+} else {
+    echo $OUTPUT->notification('Nenhum simulado finalizado ainda. Há um ao fim de cada módulo.', 'info', false);
+}
+
 $secao('Tempo de estudo por semana', 'Estimativa em minutos, pelas ações registradas na plataforma. Pausas ' .
     'maiores que 30 minutos não contam, e leitura sem nenhum clique pode ficar de fora.');
 if ($d['minutos_total'] > 0) {
@@ -128,21 +140,20 @@ if ($d['aulas']['feitas'] > 0) {
 
 $nomes = $andamento = $medias = [];
 foreach ($d['modulos'] as $m) {
-    $nomes[] = core_text::substr($m['nome'], 0, 42);
+    $nomes[] = core_text::substr($m['nome'], 0, 3);
     $total = $m['aulas'] + $m['quizzes'];
     $andamento[] = $total ? round(100 * ($m['lidas'] + $m['respondidos']) / $total) : 0;
     $medias[] = $m['notas'] ? round(array_sum($m['notas']) / count($m['notas']), 1) : null;
 }
 $barras = function (string $serie, array $valores, array $rotulos) use ($OUTPUT, $azul, $eixo) {
     $g = new \core\chart_bar();
-    $g->set_horizontal(true);
     $a = new \core\chart_series($serie, $valores);
     $a->set_color($azul);
     $g->add_series($a);
     $g->set_labels($rotulos);
     $eixo($g, 100);
     $g->set_legend_options(['display' => false]);
-    echo html_writer::div($OUTPUT->render_chart($g), 'academia-alto');
+    echo $OUTPUT->render_chart($g);
 };
 $secao('Andamento por módulo', 'Parte das aulas concluídas e dos questionários respondidos em cada módulo.');
 $barras('Andamento (%)', $andamento, $nomes);

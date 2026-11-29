@@ -77,8 +77,13 @@ class metricas {
         $modulos = [];
         $aulas = ['total' => 0, 'feitas' => 0];
         $conclusoes = [];
+        $simulados = [];
         foreach ($atividades as $a) {
             $tipo = preg_match('/^A120-([PQ])-\d+$/', $a->idnumber, $m) ? $m[1] : null;
+            if (preg_match('/^A120-S-/', $a->idnumber)) {
+                $simulados[(int)$a->instance] = $a->nome;
+                continue;
+            }
             if (!$tipo) {
                 continue;
             }
@@ -101,7 +106,13 @@ class metricas {
         }
 
         $tentativas = [];
+        $provas = [];
         foreach ($linhas as $t) {
+            if (isset($simulados[(int)$t->quiz]) && (float)$t->maximo > 0) {
+                $provas[] = ['quando' => (int)$t->timefinish, 'nome' => $simulados[(int)$t->quiz],
+                    'nota' => round(100 * (float)$t->sumgrades / (float)$t->maximo, 1)];
+                continue;
+            }
             if (!isset($quizzes[(int)$t->quiz]) || (float)$t->maximo <= 0) {
                 continue;
             }
@@ -164,6 +175,7 @@ class metricas {
             'quizzes' => ['total' => count($quizzes), 'feitos' => count($melhores)],
             'media' => $melhores ? round(array_sum($melhores) / count($melhores), 1) : null,
             'tentativas' => $tentativas,
+            'simulados' => $provas,
             'modulos' => $modulos,
             'revisar' => $revisar,
             'semanas' => $semanas,

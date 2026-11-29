@@ -22,7 +22,7 @@ foreach ($DB->get_records_select('course_sections', 'course = ? AND section > 0'
     $linhas .= '<tr><td><a href="' . $url->out(true) . '">' . s($s->name) . "</a></td><td>$aulas</td></tr>";
 }
 $html = '<p>Siga os módulos em ordem. Em cada aula: leia o texto, responda ao caso antes de abrir a discussão, ' .
-    'faça o questionário e marque como feito.</p><h3>Ritmo sugerido</h3><ul>' .
+    'faça o questionário e marque como feito. Ao fim de cada módulo, faça o simulado rápido; os resultados aparecem em Meu desempenho.</p><h3>Ritmo sugerido</h3><ul>' .
     '<li>Três aulas por semana, de até 2 horas cada.</li>' .
     '<li>Refaça na semana seguinte as questões que errou.</li></ul>' .
     '<h3>Módulos</h3><table class="table"><thead><tr><th scope="col">Módulo</th><th scope="col">Aulas</th></tr>' .
