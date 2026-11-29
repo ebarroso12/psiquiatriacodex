@@ -52,3 +52,5 @@ D01 e D02 foram liberadas, sem revisão clínica, somente para a conta de estudo
 - Texto das 120 aulas lido (com IA). Corrigidos nesta etapa: norma de atestados (CFM 2.381/2024), brexanolona, formato da prova prática e dados da revisão Cochrane sobre sintomas de primeira ordem. Não houve revisão médica humana.
 - CID-11 (capítulo 06, versão MMS de 2018): conferidos por amostragem o prazo de 1 mês da esquizofrenia, o transtorno psicótico agudo e transitório (até 3 meses), o luto prolongado (6 meses) e o TEPT complexo, sem divergência. Número de sintomas depressivos e prazo do transtorno de jogo eletrônico não foram confirmados nesse arquivo.
 - Tratado da ABP (2022): conferida só a faixa de litemia, compatível. Não houve comparação ampla com as aulas.
+- As 451 questões foram relidas (com IA); corrigidos os enunciados A026-Q3 e A079-Q2. Doses das aulas de psicofarmacologia comparadas com o guia de prescrição de Stahl (6ª ed.), sem divergência que exigisse correção.
+- Material gerado: 14 apostilas por módulo, apostila completa, caderno de questões, gabarito, revisão rápida, guia de estudo e flashcards.

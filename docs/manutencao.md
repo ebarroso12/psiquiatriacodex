@@ -28,5 +28,8 @@ Arquivo em `/etc/cron.d/` com caminho absoluto: `scripts/cron.sh` a cada minuto 
 - `php /opt/academia/cli/liberar_estudo.php usuario D01,D02` (senha pelo stdin) libera o material e matricula. Não usar com terceiros antes da revisão clínica.
 - `python scripts/gerar-apostila.py saida.html` junta o material em um único arquivo.
 
+- `python scripts/gerar-material.py conteudo/importado-120-aulas PASTA` gera apostilas em PDF, caderno de questões, gabarito, revisão rápida, guia de estudo e flashcards (requer playwright com Chromium). A correspondência aula e capítulo fica em `conteudo/leitura-tratado.csv`.
+- Copiar a saída para `conteudo/material/` no servidor e rodar `php /opt/academia/cli/publicar_material.php`.
+
 ## Identidade visual
 `php /opt/academia/cli/aplicar_tema.php` aplica `moodle/tema.scss` e reverte se não compilar. Com o argumento `remover`, volta ao tema padrão.
