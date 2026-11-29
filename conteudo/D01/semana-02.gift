@@ -1,0 +1,81 @@
+// D01, semana 2. Versão 0.1. Rascunho com IA. Revisão clínica PENDENTE.
+
+::D01-02-Q01:: Qual é a principal utilidade da linha do tempo na avaliação psiquiátrica? {
+=Relacionar sintomas, funcionamento, eventos e tratamentos para esclarecer o curso.#Correta.
+~Substituir o exame do estado mental.#São complementares.
+~Registrar apenas as internações.#Reduz o curso a um único tipo de evento.
+~Confirmar o diagnóstico sem outras fontes.#A linha do tempo não confirma sozinha.
+####Curso e funcionamento orientam o diagnóstico diferencial.
+}
+
+::D01-02-Q02:: Em uma pessoa com episódio depressivo atual, qual investigação não pode faltar? {
+=Episódios anteriores de mania ou hipomania.#Correta. Muda o diagnóstico e o plano terapêutico.
+~Preferência por horários de consulta.#Não altera o diagnóstico.
+~Somente a data do primeiro sintoma atual.#É insuficiente para definir a polaridade.
+~Apenas a história escolar.#Pode ajudar, mas não responde à questão principal.
+####Investigar polaridade antes de definir tratamento.
+}
+
+::D01-02-Q03:: Antes de considerar que houve falha de um antidepressivo, o que precisa ser conhecido? {
+=Dose, duração, adesão, resposta e tolerabilidade.#Correta.
+~Somente o nome do medicamento.#Não permite saber se a tentativa foi adequada.
+~Somente a opinião do prescritor anterior.#Precisa de dados objetivos.
+~O custo do medicamento.#Pode afetar a adesão, mas não basta.
+####Uma tentativa inadequada não equivale a falta de resposta.
+}
+
+::D01-02-Q04:: Um familiar telefona com informações preocupantes, sem autorização prévia do paciente adulto. Qual conduta é adequada? {
+=Ouvir a informação sem revelar dados do paciente e avaliar o risco.#Correta. Escutar não é quebrar o sigilo.
+~Desligar para não violar o sigilo.#Perde informação potencialmente crítica.
+~Relatar todo o prontuário.#Viola o sigilo.
+~Confirmar o diagnóstico e as medicações.#Revela dados sem justificativa.
+####Quebra de sigilo exige justificativa e se limita ao necessário.
+}
+
+::D01-02-Q05:: O relato do paciente e o da família divergem. Como registrar? {
+=Registrar cada versão com a respectiva fonte e buscar esclarecer.#Correta.
+~Registrar apenas a versão da família.#Descarta o relato do paciente.
+~Registrar apenas a versão do paciente.#Descarta dados úteis.
+~Omitir o ponto divergente.#A divergência é informação clínica.
+####Documentação com atribuição de fonte.
+}
+
+::D01-02-Q06:: Qual pergunta melhor define o funcionamento anterior ao quadro? {
+=Como eram seu trabalho, relações e autocuidado antes de tudo começar?#Correta.
+~Você sempre foi assim, certo?#É sugestiva.
+~Qual remédio você prefere?#Não avalia funcionamento.
+~Você dormiu ontem?#Avalia apenas um dado recente.
+####O funcionamento basal permite medir mudança.
+}
+
+::D01-02-Q07:: Sintomas psiquiátricos surgiram logo após o início de um novo medicamento. O que isso indica? {
+=É preciso considerar efeito do medicamento e avaliar a relação temporal e outras causas.#Correta.
+~Está provado que o medicamento causou o quadro.#Temporalidade sugere, mas não prova.
+~Medicamentos não causam sintomas psiquiátricos.#Afirmação incorreta.
+~Deve-se ignorar a coincidência.#Perde hipótese relevante.
+####Relação temporal integra o raciocínio causal.
+}
+
+::D01-02-Q08:: Qual característica descreve um curso episódico? {
+=Períodos de sintomas intercalados com períodos de melhora ou remissão.#Correta.
+~Piora contínua sem oscilação.#Descreve curso progressivo.
+~Sintomas estáveis desde a infância, sem variação.#Descreve padrão persistente.
+~Oscilação em horas com desatenção.#Sugere curso flutuante agudo.
+####Tipos de curso.
+}
+
+::D01-02-Q09:: Qual atitude ajuda a reduzir o viés de memória na história? {
+=Ancorar datas em eventos marcantes e conferir com registros.#Correta.
+~Aceitar a primeira data informada sem conferência.#Mantém o erro.
+~Sugerir uma data provável.#Induz a resposta.
+~Registrar somente "há muito tempo".#É impreciso.
+####Âncoras temporais e fontes documentais.
+}
+
+::D01-02-Q10:: Qual informação sobre tentativas de suicídio anteriores é mais completa? {
+=Data, método, contexto, intenção, consequências, atendimento e o que mudou desde então.#Correta.
+~Apenas se houve ou não tentativa.#Insuficiente para formular o risco.
+~Apenas o hospital onde foi atendido.#Dado isolado.
+~Apenas a opinião da família sobre a gravidade.#Não substitui a avaliação.
+####Conteúdo de segurança. Revisão clínica obrigatória.
+}
