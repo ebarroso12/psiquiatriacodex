@@ -48,3 +48,4 @@ D01 e D02 foram liberadas, sem revisão clínica, somente para a conta de estudo
 - M08 lido, sem erro identificado. Texto integral lido (com IA): M03 a M08.
 - Lote 2 de questões inéditas (20).
 - Uso da plataforma: somente o autor.
+- M09, M10 e M11 lidos (com IA). Corrigidas as aulas 30, 96 e 102 e o comentário A076-Q3. Texto integral lido: M03 a M11.
