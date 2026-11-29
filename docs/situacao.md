@@ -44,3 +44,7 @@ D01 e D02 foram liberadas, sem revisão clínica, somente para a conta de estudo
 - Sem revisão clínica humana.
 - M07 lido, sem erro identificado. Texto integral lido (com IA): M03 a M07.
 - Edital TEP 2026.2 consultado: 100 questões, 5 alternativas, 5 horas, mínimo 7,00. Simulado nesse formato, página com programa e bibliografia, e 30 questões inéditas.
+- Critérios diagnósticos conferidos com o DSM-5-TR (2023) para as principais durações e limites; sem divergência encontrada nos itens verificados.
+- M08 lido, sem erro identificado. Texto integral lido (com IA): M03 a M08.
+- Lote 2 de questões inéditas (20).
+- Uso da plataforma: somente o autor.

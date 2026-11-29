@@ -48,11 +48,15 @@ $obter = function (int $cmid) use ($DB) {
 };
 
 // Lote de questões inéditas.
-[$cmid] = academia_modulo($curso, 'A120-S-INEDITAS-01', ['name' => 'Questões inéditas · casos clínicos, lote 1',
-    'timelimit' => 90 * MINSECS] + $base);
+$lotes = ['01' => ['Questões inéditas · casos clínicos, lote 1', 90],
+    '02' => ['Questões inéditas · critérios diagnósticos, lote 2', 60]];
+$ineditas = [];
+foreach ($lotes as $numero => [$titulo, $minutos]) {
+[$cmid] = academia_modulo($curso, "A120-S-INEDITAS-$numero", ['name' => $titulo,
+    'timelimit' => $minutos * MINSECS] + $base);
 $quiz = $obter($cmid);
 if (!$DB->record_exists('quiz_slots', ['quizid' => $quiz->id])) {
-    $arquivo = '/opt/academia/conteudo/tep/lote-01.gift';
+    $arquivo = "/opt/academia/conteudo/tep/lote-$numero.gift";
     $formato = new qformat_gift();
     $formato->setCategory(question_get_default_category($contexto->id, true));
     $formato->setContexts([$contexto]);
@@ -72,7 +76,8 @@ if (!$DB->record_exists('quiz_slots', ['quizid' => $quiz->id])) {
     }
     \mod_quiz\quiz_settings::create($quiz->id)->get_grade_calculator()->recompute_quiz_sumgrades();
 }
-$ineditas = $DB->count_records('quiz_slots', ['quizid' => $quiz->id]);
+$ineditas[$numero] = $DB->count_records('quiz_slots', ['quizid' => $quiz->id]);
+}
 
 // Prova completa no formato do edital.
 [$cmid] = academia_modulo($curso, 'A120-S-TEP', ['name' => 'Prova completa · formato TEP (100 questões, 5 h)',
