@@ -42,3 +42,5 @@ D01 e D02 foram liberadas, sem revisão clínica, somente para a conta de estudo
 - Texto dos demais módulos ainda não lido.
 - Layout: um módulo por página e página "Comece aqui"; conferido no computador e em emulação de celular.
 - Sem revisão clínica humana.
+- M07 lido, sem erro identificado. Texto integral lido (com IA): M03 a M07.
+- Edital TEP 2026.2 consultado: 100 questões, 5 alternativas, 5 horas, mínimo 7,00. Simulado nesse formato, página com programa e bibliografia, e 30 questões inéditas.
