@@ -11,7 +11,7 @@
 - Serviços anteriores comparados com a linha de base: rotas do proxy sem alteração.
 
 ## Pendente
-- Navegação em celular real (verificada apenas a marcação `viewport`).
+- Navegação em celular real (conferida só em emulação).
 - SMTP (envio de e-mail desligado) e e-mail real do administrador.
 - Cópia externa cifrada e recorrente dos backups. Há uma cópia manual fora do servidor.
 - Flashcards (H5P) e painel de desempenho além dos relatórios nativos.
@@ -34,6 +34,8 @@ D01 e D02 foram liberadas, sem revisão clínica, somente para a conta de estudo
 ## Curso por módulos (AULAS-120)
 - 14 módulos, 120 aulas e 120 questionários com 401 questões, visíveis à conta de estudo do autor.
 - Pacote de conteúdo mantido fora do Git, na pasta `conteudo/importado-120-aulas`.
-- Revisão parcial com IA: estrutura das 120 aulas, identificadores do PubMed, frases com doses e limites, e gabarito das 401 questões. O texto integral e a aderência a documentos da ABP não foram conferidos.
-- Páginas corrigidas: aulas 4, 9, 12, 25, 37, 51 e 59.
+- Revisão parcial com IA: estrutura das 120 aulas, identificadores do PubMed, frases com doses e limites, e gabarito das 401 questões. O restante do texto e a aderência a documentos da ABP não foram conferidos.
+- Páginas corrigidas: aulas 4, 9, 12, 25, 28, 33, 37, 51 e 59.
+- Texto integral lido (com IA) apenas no módulo M03.
+- Layout: um módulo por página e página "Comece aqui"; conferido no computador e em emulação de celular.
 - Sem revisão clínica humana.
