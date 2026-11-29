@@ -1,3 +1,3 @@
 item;tipo;disciplina;semana;versao;autoria;revisor_clinico;data_revisao;estado;referencia
-D01-01-Q01..Q10;10 questões;D01;1;0.1;rascunho com IA;;;aguardando revisão;doi:10.1176/appi.ajp.2015.1720501 (contexto); Res. CFM 2.217/2018 (Q03)
-D01-01-C01;1 caso fictício;D01;1;0.1;rascunho com IA;;;aguardando revisão;doi:10.1176/appi.ajp.2015.1720501 (contexto)
+D01-01-Q01..Q10;10 questões;D01;1;0.1;rascunho com IA;;;importado oculto, aguardando revisão;doi:10.1176/appi.ajp.2015.1720501 (contexto); Res. CFM 2.217/2018 (Q03)
+D01-01-C01;1 caso fictício;D01;1;0.1;rascunho com IA;;;importado oculto, aguardando revisão;doi:10.1176/appi.ajp.2015.1720501 (contexto)
