@@ -57,3 +57,4 @@ D01 e D02 foram liberadas, sem revisão clínica, somente para a conta de estudo
 - Vídeos selecionados automaticamente nas 120 aulas (título, canal e duração; não assistidos).
 - Aprofundamento ("aula completa") escrito para as 120 aulas, com IA, a partir dos capítulos do Tratado da ABP, de trechos de outros livros e de conhecimento do modelo; cerca de 190 mil palavras. Não houve revisão independente nem médica do texto novo. Os erros das aulas antigas apontados nesse processo foram corrigidos em parte, com nota no rodapé de cada aula.
 - Banco novo de 312 questões (M03 a M06), escrito com IA e resolvido às cegas por outro agente: 306 concordâncias sem ressalva; as divergências e dúvidas foram analisadas. Sem revisão médica.
+- Conferência nas fontes (livros, PubMed, bulas e normas) aplicada em M03, M05, M06 e M10: 61 correções propostas com fonte; itens não confirmados marcados nas próprias aulas.
