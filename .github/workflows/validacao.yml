@@ -1,0 +1,43 @@
+name: Validação
+
+on:
+  pull_request:
+  push:
+    branches: [main, feat/implantacao-moodle]
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Currículo
+        shell: pwsh
+        run: ./Validar-Curriculo.ps1
+      - name: Sintaxe e configuração
+        shell: bash
+        run: |
+          git ls-files -z '*.php' | xargs -0 -r -n 1 php -l
+          git ls-files -z '*.sh' | xargs -0 -r -n 1 bash -n
+          python3 -m compileall -q scripts
+          python3 -B scripts/test_banco_questoes.py -v
+          docker compose -f deploy/compose.yaml config --no-env-resolution --no-interpolate --quiet
+      - name: Arquivos privados e assinaturas de credenciais
+        shell: bash
+        run: |
+          if git ls-files | grep -E '(^|/)(\.env(\..*)?|operacao-local|conteudo-privado|importado-120-aulas)(/|$)|\.(pem|key|pfx|dump|sql|zip|pdf|tar\.gz|sql\.gz)$' | grep -Fxv 'deploy/.env.example'; then
+            echo 'Arquivo incompatível com o repositório público.'
+            exit 1
+          fi
+          signature='-----BEGIN ([A-Z0-9]+ )?PRIVATE KEY-----|gh[pousr]_[[:alnum:]]{36,}|github_pat_[[:alnum:]_]{30,}|AKIA[0-9A-Z]{16}'
+          if git grep -l -I -E -e "$signature" -- . ':!.github/workflows/validacao.yml'; then
+            echo 'Assinatura de credencial detectada. Revise os caminhos listados.'
+            exit 1
+          else
+            result=$?
+            test "$result" -eq 1
+          fi

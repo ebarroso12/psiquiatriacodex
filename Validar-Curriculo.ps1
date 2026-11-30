@@ -1,4 +1,4 @@
-param([string]$Fonte = (Join-Path $PSScriptRoot 'Academia_Digital_Psiquiatria_Projeto/academia'))
+﻿param([string]$Fonte = (Join-Path $PSScriptRoot 'Academia_Digital_Psiquiatria_Projeto/academia'))
 $ErrorActionPreference = 'Stop'
 $semanas = @(Import-Csv (Join-Path $Fonte 'Matriz_100_semanas.csv') -Delimiter ';' -Encoding UTF8)
 $sessoes = @(Import-Csv (Join-Path $Fonte 'Plano_300_sessoes.csv') -Delimiter ';' -Encoding UTF8)

@@ -16,3 +16,7 @@ acme.json
 operacao-local/
 conteudo/material/
 conteudo/banco/
+conteudo/importado-120-aulas/
+conteudo-privado/
+*.pdf
+__pycache__/

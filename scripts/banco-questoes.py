@@ -54,10 +54,18 @@ def limpar(texto):
 acao, pasta = sys.argv[1], Path(sys.argv[2])
 if acao == "validar":
     todas, falhas = [], []
-    for arquivo in sorted(pasta.glob("M*.gift")):
+    arquivos = sorted(arquivo for arquivo in pasta.glob("[MN]*.gift") if arquivo.is_file())
+    if not arquivos:
+        falhas.append("Nenhum arquivo M*.gift ou N*.gift no banco.")
+    for arquivo in arquivos:
         questoes, erros = ler(arquivo)
         todas += questoes
         falhas += erros
+        if not questoes:
+            falhas.append(f"{arquivo.name}: nenhuma questão válida foi lida")
+        for codigo, _, _ in questoes:
+            if not re.fullmatch(r"B[0-9]{3}-[0-9]{2}", codigo):
+                falhas.append(f"{arquivo.name}: código {codigo} incompatível com o importador (Bddd-dd)")
         certas = [next(o for c, o in q[2] if c) for q in questoes if any(c for c, _ in q[2])]
         maiores = sum(len(next((o for c, o in q[2] if c), "")) == max((len(o) for _, o in q[2]), default=0)
                       for q in questoes)
@@ -81,9 +89,15 @@ if acao == "cegar":
 elif acao == "comparar":
     respostas = {}
     for linha in Path(sys.argv[4]).read_text(encoding="utf-8").splitlines():
-        achado = re.match(r"\s*(B\d{3}-\d{2})\W+([A-E?])\b\W*(.*)", linha)
+        achado = re.fullmatch(r"\s*(B\d{3}-\d{2})\W+?([A-E?])(?:[\s:;,-]+(.*?))?\s*", linha)
         if achado:
-            respostas[achado.group(1)] = (achado.group(2), achado.group(3))
+            codigo, letra, nota = achado.groups()
+            if codigo in respostas:
+                sys.exit(f"Resposta duplicada: {codigo}")
+            respostas[codigo] = (letra, nota or "")
+    desconhecidas = respostas.keys() - {codigo for codigo, _, _ in questoes}
+    if desconhecidas:
+        sys.exit("IDs fora do módulo: " + ", ".join(sorted(desconhecidas)))
     iguais = 0
     for codigo, enunciado, opcoes in questoes:
         certa = next(l for l, (c, _) in zip("ABCDE", embaralhar(codigo, opcoes)) if c)
@@ -93,3 +107,4 @@ elif acao == "comparar":
         else:
             print(f"{codigo} gabarito={certa} revisor={dada} {nota}")
     print(f"concordam {iguais} de {len(questoes)}")
+    print(f"cobertura={len(respostas)}/{len(questoes)}")
