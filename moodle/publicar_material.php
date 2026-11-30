@@ -14,6 +14,7 @@ $secao = 15;
 
 $itens = [
     'Guia-de-estudo.pdf' => 'Guia de estudo: ordem das aulas e capítulos do Tratado (PDF)',
+    'Conferencia-nas-fontes.pdf' => 'Conferência nas fontes: o que foi corrigido e o que falta confirmar (PDF)',
     'Revisao-rapida.pdf' => 'Revisão rápida: pontos-chave (PDF)',
     'Caderno-de-questoes.pdf' => 'Caderno de questões (PDF)',
     'Gabarito-comentado.pdf' => 'Gabarito comentado (PDF)',
