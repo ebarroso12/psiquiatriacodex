@@ -2,6 +2,8 @@
 
 Moodle 5.3 LTS em Docker, atrás de proxy reverso. Formação continuada independente: não anunciar certificação, parceria, chancela ou "pós-graduação" sem instituição credenciada.
 
+Para retomar o trabalho interrompido, leia [Retomada da revisão do lote N](docs/RETOMADA-LOTE-N.md) e confira o registro privado de cobertura antes de distribuir revisões ou atualizar a plataforma.
+
 ## Regras
 - Repositório público. Nunca versionar IP, hostname, inventário, endereços internos, logs completos, dumps, `.env` real, senhas ou chaves. Parâmetros reais ficam na pasta local `operacao-local`.
 - Antes de alterar o servidor: inventário em leitura, backup verificado do que será afetado, comparação com a linha de base depois.
