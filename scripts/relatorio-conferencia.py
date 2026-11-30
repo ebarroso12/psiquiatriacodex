@@ -10,6 +10,13 @@ from pathlib import Path
 pasta, saida = Path(sys.argv[1]), Path(sys.argv[2])
 modulos = sorted((json.loads(f.read_text(encoding="utf-8")) | {"modulo": f.stem} for f in pasta.glob("M*.json")),
                  key=lambda d: d["modulo"])
+# A segunda rodada (R-MNN) soma correções e substitui a lista de pendências do módulo.
+for d in modulos:
+    extra = pasta / f"R-{d['modulo']}.json"
+    if extra.is_file():
+        r = json.loads(extra.read_text(encoding="utf-8"))
+        d["correcoes"] = d.get("correcoes", []) + r.get("correcoes", [])
+        d["nao_confirmado"] = r.get("nao_confirmado", [])
 ordem = {"alta": 0, "media": 1, "baixa": 2}
 total = sum(len(d.get("correcoes", [])) for d in modulos)
 altas = sum(c.get("gravidade") == "alta" for d in modulos for c in d.get("correcoes", []))

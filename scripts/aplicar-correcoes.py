@@ -44,10 +44,18 @@ if gravar:
     for n in dados.get("nao_confirmado", []):
         if n.get("arquivo", "").endswith(".html") and (aulas / n["arquivo"]).is_file():
             pendentes.setdefault(aulas / n["arquivo"], []).append(n.get("trecho", "").strip().rstrip("."))
+    # Aulas cujos itens foram todos confirmados perdem a nota.
+    for n in dados.get("confirmado", []):
+        alvo = aulas / n.get("arquivo", "")
+        if alvo.suffix == ".html" and alvo.is_file() and alvo not in pendentes:
+            pendentes[alvo] = []
     for alvo, itens in pendentes.items():
         texto = re.sub(r"\n<p><small><strong>A confirmar:.*?</p>\n?", "\n", alvo.read_text(encoding="utf-8")).rstrip()
         lista = "; ".join(itens).replace("<", "&lt;")
-        texto += f"\n<p><small><strong>A confirmar:</strong> não foi possível conferir em fonte: {lista}.</small></p>\n"
+        if itens:
+            texto += f"\n<p><small><strong>A confirmar:</strong> não foi possível conferir em fonte: {lista}.</small></p>\n"
+        else:
+            texto += "\n"
         alvo.write_text(texto, encoding="utf-8", newline="")
 graus = [c.get("gravidade") for c in dados.get("correcoes", [])]
 print(f"{entrada.stem}: {'aplicadas' if gravar else 'aplicáveis'}={feitas} recusadas={len(recusadas)} "
