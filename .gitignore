@@ -21,3 +21,4 @@ conteudo-privado/
 *.pdf
 __pycache__/
 conteudo/complementos/
+conteudo/midia/

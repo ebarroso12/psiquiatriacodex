@@ -638,6 +638,63 @@
             botoes.appendChild(botao('Animações (' + achadas.length + ')', '', function () { irPara(area); }));
         }
 
+        // ---------- podcast e imagens da aula ----------
+        function midia(lista) {
+            if (!lista.length) { return; }
+            var area = el('section', 'ai-midia ai-extra');
+            area.appendChild(el('h4', '', 'Podcast e imagens desta aula'));
+            lista.filter(function (m) { return m.tipo === 'audio'; }).forEach(function (m, i) {
+                var caixa = el('div', 'ai-podcast');
+                caixa.appendChild(el('strong', '', m.titulo || 'Podcast da aula'));
+                var a = document.createElement('audio');
+                a.controls = true; a.preload = 'metadata'; a.src = m.url;
+                var marca = 'audio' + i;
+                a.addEventListener('loadedmetadata', function () {
+                    a.playbackRate = ritmo;
+                    if (estado[marca] && estado[marca] < a.duration - 10) { a.currentTime = estado[marca]; }
+                });
+                a.addEventListener('play', pararLeitura);
+                var ultimo = 0;
+                a.addEventListener('timeupdate', function () {
+                    if (Math.abs(a.currentTime - ultimo) > 5) { ultimo = a.currentTime; estado[marca] = Math.floor(ultimo); salvar(); }
+                });
+                a.addEventListener('ended', function () { delete estado[marca]; salvar(); });
+                var linha = el('div', 'ai-linha');
+                [[-15, 'Voltar 15 s'], [15, 'Avançar 15 s']].forEach(function (p) {
+                    linha.appendChild(botao(p[1], '', function () { a.currentTime = Math.max(0, a.currentTime + p[0]); }));
+                });
+                var vel = el('select', 'ai-ritmo ai-velocidade');
+                vel.setAttribute('aria-label', 'Velocidade do podcast');
+                [0.8, 1, 1.2, 1.4, 1.6].forEach(function (v) {
+                    var o = el('option', '', String(v).replace('.', ',') + '×');
+                    o.value = v; o.selected = v === ritmo; vel.appendChild(o);
+                });
+                vel.addEventListener('change', function () { a.playbackRate = Number(vel.value); });
+                linha.appendChild(vel);
+                var baixar = el('a', 'ai-botao ai-leve', 'Baixar para ouvir sem internet');
+                baixar.href = m.url + '&baixar=1';
+                linha.appendChild(baixar);
+                caixa.appendChild(a);
+                caixa.appendChild(linha);
+                if (m.nota) { caixa.appendChild(el('p', 'ai-ficha', m.nota)); }
+                area.appendChild(caixa);
+            });
+            lista.filter(function (m) { return m.tipo === 'imagem'; }).forEach(function (m) {
+                var f = el('figure', 'ai-figura');
+                var ampliar = el('a');
+                ampliar.href = m.url; ampliar.target = '_blank'; ampliar.rel = 'noopener';
+                var img = document.createElement('img');
+                img.src = m.url; img.loading = 'lazy'; img.alt = m.titulo || 'Imagem de estudo da aula';
+                ampliar.appendChild(img);
+                f.appendChild(ampliar);
+                f.appendChild(el('figcaption', '', [m.titulo, m.nota, 'Toque para ampliar.'].filter(Boolean).join(' · ')));
+                area.appendChild(f);
+            });
+            var antes = raiz.querySelector('.ai-mapa') || (trechos.length ? trechos[0].titulo : raiz.firstChild);
+            antes.parentNode.insertBefore(area, antes);
+            botoes.insertBefore(botao('Podcast e imagens', 'ai-forte', function () { irPara(area); }), botoes.firstChild);
+        }
+
         // ---------- carga ----------
         pintarMapa();
         atualizarProgresso();
@@ -656,6 +713,7 @@
                     pratica(d.questoes);
                     atualizarProgresso();
                 }
+                midia(d.midia || []);
             })
             .catch(function () {
                 aviso.textContent = 'Questões e animações não carregaram. Atualize a página (entre de novo se a sessão expirou).';

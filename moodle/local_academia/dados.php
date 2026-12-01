@@ -89,7 +89,19 @@ if ($visual && $visual->modname === 'page' && $visual->uservisible) {
     }
 }
 
+// Podcast e imagens gerados para a aula: conteudo/midia/aula-NNN-nome.ext, com legenda em aula-NNN.json.
+$midia = [];
+$pasta = '/opt/academia/conteudo/midia';
+$legendas = is_file("$pasta/aula-$aula.json") ? json_decode(file_get_contents("$pasta/aula-$aula.json"), true) : [];
+foreach (glob("$pasta/aula-$aula-*.{m4a,mp3,png,jpg,webp}", GLOB_BRACE) ?: [] as $caminho) {
+    $nome = basename($caminho);
+    $midia[] = ['tipo' => preg_match('/\.(m4a|mp3)$/', $nome) ? 'audio' : 'imagem',
+        'titulo' => $legendas[$nome]['titulo'] ?? '', 'nota' => $legendas[$nome]['nota'] ?? '',
+        'url' => (new moodle_url('/local/academia/midia.php', ['cmid' => $cm->id, 'arquivo' => $nome,
+            'v' => filemtime($caminho)]))->out(false)];
+}
+
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: private, no-store');
-echo json_encode(['questoes' => $questoes, 'animacoes' => $animacoes],
+echo json_encode(['questoes' => $questoes, 'animacoes' => $animacoes, 'midia' => $midia],
     JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
