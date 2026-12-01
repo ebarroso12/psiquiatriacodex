@@ -65,6 +65,18 @@ function academia_marcar(string $texto): string {
     }, $texto);
 }
 
+/** Estas páginas abrem sem a moldura do Moodle: a barra leva de volta ao curso, à busca e à ajuda. */
+function academia_barra(string $html): string {
+    $estilo = 'display:inline-flex;align-items:center;min-height:44px;padding:0 .8rem;color:#eef7f9;'
+        . 'text-decoration:underline;text-underline-offset:.2em;font:600 15px/1.2 system-ui,Segoe UI,sans-serif';
+    $barra = '<nav aria-label="Academia" style="display:flex;flex-wrap:wrap;gap:.25rem;background:#0b2f3d;'
+        . 'padding:.15rem .5rem;margin:0 0 1rem;border-radius:.6rem">';
+    foreach (['AULAS-120' => 'Voltar ao curso', 'A120-TUTOR' => 'Dr.Psiqui', 'A120-AJUDA' => 'Ajuda'] as $alvo => $nome) {
+        $barra .= '<a style="' . $estilo . '" href="{{A120:' . $alvo . '}}">' . $nome . '</a>';
+    }
+    return preg_replace('~<body[^>]*>~i', '$0' . $barra . '</nav>', $html, 1);
+}
+
 \core\session\manager::set_user(get_admin());
 $curso = $DB->get_record('course', ['idnumber' => 'AULAS-120'], '*', MUST_EXIST);
 if (empty($CFG->forcelogin) || !empty($CFG->registerauth) || $DB->record_exists('enrol', [
@@ -97,6 +109,9 @@ foreach ($recursos as $idnumber => &$recurso) {
         }
         if ($extensao === 'html') {
             $conteudo = academia_marcar($conteudo);
+            if ($recurso['pasta'] !== 'tutor') {
+                $conteudo = academia_barra($conteudo);
+            }
         }
         $recurso['arquivos'][$nome] = $conteudo;
     }

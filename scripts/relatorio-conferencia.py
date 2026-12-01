@@ -36,6 +36,16 @@ for extra in sorted(pasta.glob("U-*.json")):
         alvo = next((d for d in modulos if d["modulo"] == sigla), None)
         if alvo:
             alvo.setdefault("correcoes", []).append(c)
+# A rodada final (U-F) traz a lista vigente do que continua em aberto.
+final = pasta / "U-F.json"
+if final.is_file():
+    abertos = json.loads(final.read_text(encoding="utf-8")).get("nao_confirmado", [])
+    for d in modulos:
+        d["nao_confirmado"] = [x for x in abertos if x.get("arquivo", "").split("/")[0] == d["modulo"]]
+    sem_modulo = {x.get("arquivo", "").split("/")[0] for x in abertos} - {d["modulo"] for d in modulos}
+    for sigla in sorted(sem_modulo):
+        modulos.append({"modulo": sigla, "correcoes": [],
+                        "nao_confirmado": [x for x in abertos if x.get("arquivo", "").split("/")[0] == sigla]})
 ordem = {"alta": 0, "media": 1, "baixa": 2}
 total = sum(len(d.get("correcoes", [])) for d in modulos)
 altas = sum(c.get("gravidade") == "alta" for d in modulos for c in d.get("correcoes", []))

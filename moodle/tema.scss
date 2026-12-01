@@ -102,7 +102,7 @@ body#page-login-index {
     }
     .academia-comeco a:first-child { background: $petroleo; color: #fff; }
     .academia-comeco a:hover { background: $petroleo-escuro; border-color: $petroleo-escuro; color: #fff; }
-    .academia-mapa { display: grid; grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr)); column-gap: 2.5rem; row-gap: 1.75rem; }
+    .academia-mapa { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); column-gap: 2.5rem; row-gap: 1.75rem; }
     .academia-mapa h3 { font-size: 1.25rem; margin: 0 0 .35rem; padding-bottom: .45rem; border-bottom: 2px solid $petroleo-escuro; }
     .academia-mapa ul { list-style: none; padding: 0; margin: 0; }
     .academia-mapa li + li { border-top: 1px solid $linha; }
