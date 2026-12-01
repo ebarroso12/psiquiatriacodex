@@ -75,8 +75,11 @@ function academia_barra(string $html): string {
     }
     $estilo = '<style>'
         . '.academia-barra{display:flex!important;flex-wrap:wrap;gap:.25rem;box-sizing:border-box;'
-        . 'width:calc(100% - 1rem);max-width:52rem!important;margin:.5rem auto 1.25rem!important;'
+        . 'width:100%;margin:0 0 1.25rem!important;'
         . 'padding:.2rem .5rem!important;background:#0b2f3d;border-radius:.6rem}'
+        // Nas páginas de largura total (com cabeçalho próprio), a barra acompanha a coluna do texto.
+        . 'body:has(>header)>.academia-barra{width:calc(100% - 32px);max-width:788px;margin:.5rem auto 0!important}'
+        . '.box h2{border-top:0;margin-top:.4em;padding-top:0}'
         . '.academia-barra a{display:inline-flex!important;align-items:center;min-height:44px;margin:0!important;'
         . 'padding:0 .8rem!important;color:#eef7f9!important;background:transparent!important;border:0!important;'
         . 'border-radius:.45rem!important;text-decoration:none!important;'
