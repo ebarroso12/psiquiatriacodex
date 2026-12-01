@@ -17,6 +17,18 @@ for d in modulos:
         r = json.loads(extra.read_text(encoding="utf-8"))
         d["correcoes"] = d.get("correcoes", []) + r.get("correcoes", [])
         d["nao_confirmado"] = r.get("nao_confirmado", [])
+# A terceira rodada (arquivo único T-pendencias) soma correções e substitui todas as pendências.
+terceira = pasta / "T-pendencias.json"
+if terceira.is_file():
+    t = json.loads(terceira.read_text(encoding="utf-8"))
+    for d in modulos:
+        do_modulo = lambda lista: [x for x in lista if x.get("arquivo", "").split("/")[0].replace("banco", "") == d["modulo"]
+                                   or x.get("arquivo", "") == f"banco/{d['modulo']}.gift"]
+        d["correcoes"] = d.get("correcoes", []) + do_modulo(t.get("correcoes", []))
+        d["nao_confirmado"] = do_modulo(t.get("nao_confirmado", []))
+    soltos = [x for x in t.get("nao_confirmado", []) if x.get("arquivo", "").startswith("M14/")]
+    if soltos:
+        modulos.append({"modulo": "M14", "correcoes": [], "nao_confirmado": soltos})
 ordem = {"alta": 0, "media": 1, "baixa": 2}
 total = sum(len(d.get("correcoes", [])) for d in modulos)
 altas = sum(c.get("gravidade") == "alta" for d in modulos for c in d.get("correcoes", []))

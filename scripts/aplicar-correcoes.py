@@ -37,7 +37,7 @@ for c in dados.get("correcoes", []):
 for alvo, motivos in notas.items():
     texto = alvo.read_text(encoding="utf-8").rstrip()
     resumo = "; ".join(motivos).replace("<", "&lt;")
-    texto += f"\n<p><small><strong>Conferido nas fontes em 29 e 30/11/2026 (IA):</strong> {resumo}.</small></p>\n"
+    texto += f"\n<p><small><strong>Conferido nas fontes em 29/11 a 01/12/2026 (IA):</strong> {resumo}.</small></p>\n"
     alvo.write_text(texto, encoding="utf-8", newline="")
 if gravar:
     pendentes = {}
