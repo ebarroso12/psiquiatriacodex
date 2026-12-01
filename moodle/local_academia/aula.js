@@ -384,7 +384,14 @@
                 Array.prototype.forEach.call(n.querySelectorAll('li'), function (li) {
                     var a = li.querySelector('a[href*="youtube.com/watch?v="]');
                     var id = a && (a.href.match(/[?&]v=([A-Za-z0-9_-]{11})/) || [])[1];
-                    if (id) { lista = li.parentNode; itens.push({li: li, a: a, id: id}); }
+                    if (!id) { return; }
+                    // O filtro de mídia do Moodle troca o link por um player; o título fica nele ou no link.
+                    var player = li.querySelector('.mediaplugin [title]');
+                    var titulo = (player && player.getAttribute('title')) || a.textContent.trim();
+                    var ficha = Array.prototype.filter.call(li.childNodes, function (c) { return c.nodeType === 3; })
+                        .map(function (c) { return c.textContent; }).join('').replace(/^[\s·]+/, '').trim();
+                    lista = li.parentNode;
+                    itens.push({id: id, titulo: titulo, ficha: ficha});
                 });
             });
             if (lista) {
@@ -411,14 +418,14 @@
                         pararLeitura();
                         var f = document.createElement('iframe');
                         f.src = 'https://www.youtube-nocookie.com/embed/' + v.id + '?autoplay=1&rel=0&hl=pt-BR';
-                        f.title = v.a.textContent;
+                        f.title = v.titulo;
                         f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
                         f.allowFullscreen = true;
                         f.referrerPolicy = 'strict-origin-when-cross-origin';
                         palco.textContent = '';
                         palco.appendChild(f);
                     });
-                    tocar.setAttribute('aria-label', 'Tocar o vídeo: ' + v.a.textContent);
+                    tocar.setAttribute('aria-label', 'Tocar o vídeo: ' + v.titulo);
                     var capa = document.createElement('img');
                     capa.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg';
                     capa.alt = '';
@@ -427,7 +434,12 @@
                     palco.appendChild(tocar);
                     cartao.appendChild(palco);
                     var legenda = el('figcaption');
-                    Array.prototype.forEach.call(v.li.childNodes, function (c) { legenda.appendChild(c.cloneNode(true)); });
+                    var link = el('a', '', v.titulo);
+                    link.href = 'https://www.youtube.com/watch?v=' + v.id;
+                    link.target = '_blank';
+                    link.rel = 'noopener';
+                    legenda.appendChild(link);
+                    if (v.ficha) { legenda.appendChild(el('div', 'ai-ficha', v.ficha)); }
                     var acoes = el('div', 'ai-linha');
                     var visto = botao('Assisti', 'ai-sim', function () {
                         if (estado.videos[v.id] === 'visto') { delete estado.videos[v.id]; } else { estado.videos[v.id] = 'visto'; }
@@ -449,7 +461,8 @@
                 });
                 lista.parentNode.insertBefore(grade, lista);
                 grade.parentNode.insertBefore(rodape, lista);
-                lista.hidden = true;
+                // Sai da página para o Moodle não carregar um segundo player escondido.
+                lista.remove();
                 filtrar();
                 botoes.appendChild(botao('Vídeos (' + itens.length + ')', '', function () { irPara(blocoVideos.titulo); }));
             }
