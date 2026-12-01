@@ -67,14 +67,20 @@ function academia_marcar(string $texto): string {
 
 /** Estas páginas abrem sem a moldura do Moodle: a barra leva de volta ao curso, à busca e à ajuda. */
 function academia_barra(string $html): string {
-    $estilo = 'display:inline-flex;align-items:center;min-height:44px;padding:0 .8rem;color:#eef7f9;'
-        . 'text-decoration:underline;text-underline-offset:.2em;font:600 15px/1.2 system-ui,Segoe UI,sans-serif';
-    $barra = '<nav aria-label="Academia" style="display:flex;flex-wrap:wrap;gap:.25rem;background:#0b2f3d;'
-        . 'padding:.15rem .5rem;margin:0 0 1rem;border-radius:.6rem">';
+    if (str_contains($html, 'Voltar ao curso')) {
+        return $html;
+    }
+    // !important: a barra não pode herdar os estilos de menu de cada página.
+    $estilo = 'display:inline-flex !important;align-items:center;min-height:44px;padding:0 .8rem !important;'
+        . 'color:#eef7f9 !important;background:transparent !important;border:0 !important;'
+        . 'text-decoration:underline !important;text-underline-offset:.2em;'
+        . 'font:600 15px/1.2 system-ui,Segoe UI,sans-serif !important';
+    $barra = '<div role="navigation" aria-label="Academia" style="display:flex;flex-wrap:wrap;gap:.25rem;'
+        . 'background:#0b2f3d;padding:.15rem .5rem;margin:0 0 1rem;border-radius:.6rem">';
     foreach (['AULAS-120' => 'Voltar ao curso', 'A120-TUTOR' => 'Dr.Psiqui', 'A120-AJUDA' => 'Ajuda'] as $alvo => $nome) {
         $barra .= '<a style="' . $estilo . '" href="{{A120:' . $alvo . '}}">' . $nome . '</a>';
     }
-    return preg_replace('~<body(?![a-z])[^>]*>~i', '$0' . $barra . '</nav>', $html, 1);
+    return preg_replace('~<body(?![a-z])[^>]*>~i', '$0' . $barra . '</div>', $html, 1);
 }
 
 \core\session\manager::set_user(get_admin());
