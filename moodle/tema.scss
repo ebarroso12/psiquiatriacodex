@@ -34,8 +34,10 @@ h1, h2, h3, h4, .page-header-headings h1 { font-family: $serifa; color: $petrole
     .popover-region .nav-link, #user-menu-toggle, .login { color: #eef7f9 !important; }
     .navbar-brand { font-family: $serifa; font-size: 1.28rem; font-weight: 700; }
     .nav-link:hover, .nav-link:focus { background: rgba(255, 255, 255, .1); color: #fff !important; }
-    .primary-navigation .nav-link.active { color: #fff !important; background: rgba(255, 255, 255, .12); box-shadow: inset 0 -3px 0 $ambar-claro; }
-    .primary-navigation .nav-link.active::before { display: none; }
+    .mds-nav-pill { color: #dcebef !important; background: transparent; }
+    .mds-nav-pill:hover, .mds-nav-pill:focus-visible { color: #fff !important; background: rgba(255, 255, 255, .12); }
+    .mds-nav-pill--selected { color: #fff !important; background: rgba(255, 255, 255, .14); box-shadow: inset 0 -3px 0 $ambar-claro; }
+    .navbar-toggler-icon { filter: invert(1) brightness(1.6); }
     .divider { border-color: rgba(255, 255, 255, .22); }
     .userinitials { background: $ambar-claro; color: $petroleo-escuro; font-weight: 700; }
     .btn-open-nav, .navbar-toggler { color: #eef7f9; }
@@ -191,6 +193,10 @@ body.path-mod-quiz {
 }
 
 @media (max-width: 767.98px) {
+    .tertiary-navigation .row { margin-inline: 0; }
+    .tertiary-navigation .navitem { padding-inline: 0; }
+    // Os botões das gavetas ficam no rodapé, sem cobrir o texto.
+    .drawer-toggles .drawer-toggler { top: auto; bottom: 4.5rem; }
     body.path-mod-quiz .que { display: block; }
     body.path-mod-quiz .que .info { width: auto; float: none; margin: 0 0 .5rem; }
     body.path-mod-quiz .que .content { margin: 0; }
