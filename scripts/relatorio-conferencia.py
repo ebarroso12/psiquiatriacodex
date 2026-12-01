@@ -29,6 +29,13 @@ if terceira.is_file():
     soltos = [x for x in t.get("nao_confirmado", []) if x.get("arquivo", "").startswith("M14/")]
     if soltos:
         modulos.append({"modulo": "M14", "correcoes": [], "nao_confirmado": soltos})
+# Ajustes finais (U-*.json), feitos ao decidir as questões sinalizadas.
+for extra in sorted(pasta.glob("U-*.json")):
+    for c in json.loads(extra.read_text(encoding="utf-8")).get("correcoes", []):
+        sigla = c.get("arquivo", "").split("/")[0]
+        alvo = next((d for d in modulos if d["modulo"] == sigla), None)
+        if alvo:
+            alvo.setdefault("correcoes", []).append(c)
 ordem = {"alta": 0, "media": 1, "baixa": 2}
 total = sum(len(d.get("correcoes", [])) for d in modulos)
 altas = sum(c.get("gravidade") == "alta" for d in modulos for c in d.get("correcoes", []))

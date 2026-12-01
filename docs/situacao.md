@@ -58,3 +58,9 @@ D01 e D02 foram liberadas, sem revisão clínica, somente para a conta de estudo
 - Aprofundamento ("aula completa") escrito para as 120 aulas, com IA, a partir dos capítulos do Tratado da ABP, de trechos de outros livros e de conhecimento do modelo; cerca de 190 mil palavras. Não houve revisão independente nem médica do texto novo. Os erros das aulas antigas apontados nesse processo foram corrigidos em parte, com nota no rodapé de cada aula.
 - Banco novo de 312 questões (M03 a M06), escrito com IA e resolvido às cegas por outro agente: 306 concordâncias sem ressalva; as divergências e dúvidas foram analisadas. Sem revisão médica.
 - Conferência nas fontes (livros, PubMed, bulas e normas) feita em M01 a M14, por IA; correções e itens não confirmados no relatório `Conferencia-nas-fontes.pdf` (repositório privado). Sem revisão médica ou jurídica humana.
+
+## 01/12/2026
+
+- Banco com 3.025 questões publicadas; o segundo lote (1.638) passou por segunda resolução e decisão das sinalizadas, por IA.
+- Conferência nas fontes: 349 correções, 7 pontos em aberto no relatório. Sem revisão médica ou jurídica humana.
+- Pendentes de publicação, só no computador do proprietário: minivídeos de farmacologia, tutor, percurso de 100 semanas e trilha integrativa.

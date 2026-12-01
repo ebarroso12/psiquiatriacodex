@@ -1,5 +1,7 @@
 # Retomada da revisão do lote N
 
+**Atualização de 01/12/2026 (Claude Code, a pedido do proprietário):** as 150 questões que seguiam sinalizadas foram decididas (13 mantidas, 136 corrigidas, 1 substituída), somadas às 11 correções do Codex e a ajustes anteriores. O lote N foi publicado. A revisão foi feita por IA, sem revisão clínica humana. O texto abaixo é o registro histórico.
+
 Use este registro na próxima sessão de trabalho, inclusive se o Claude Code voltar a assumir o projeto. As respostas, questões e divergências ficam na área privada indicada no registro local de progresso. O repositório público recebe apenas código, testes sintéticos e documentação de operação.
 
 ## Ponto de partida
