@@ -97,6 +97,7 @@ foreach (glob("$pasta/aula-$aula-*.{m4a,mp3,png,jpg,webp}", GLOB_BRACE) ?: [] as
     $nome = basename($caminho);
     $midia[] = ['tipo' => preg_match('/\.(m4a|mp3)$/', $nome) ? 'audio' : 'imagem',
         'titulo' => $legendas[$nome]['titulo'] ?? '', 'nota' => $legendas[$nome]['nota'] ?? '',
+        'capitulos' => $legendas[$nome]['capitulos'] ?? [],
         'url' => (new moodle_url('/local/academia/midia.php', ['cmid' => $cm->id, 'arquivo' => $nome,
             'v' => filemtime($caminho)]))->out(false)];
 }

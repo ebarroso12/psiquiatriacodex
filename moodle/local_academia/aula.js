@@ -674,6 +674,24 @@
                 var baixar = el('a', 'ai-botao ai-leve', 'Baixar para ouvir sem internet');
                 baixar.href = m.url + '&baixar=1';
                 linha.appendChild(baixar);
+                if (m.capitulos && m.capitulos.length) {
+                    var ir = el('select', 'ai-ritmo ai-velocidade');
+                    ir.setAttribute('aria-label', 'Ir para o trecho do podcast');
+                    ir.appendChild(el('option', '', 'Ir para o trecho…'));
+                    m.capitulos.forEach(function (c) {
+                        var min = Math.floor(c.t / 60), seg = ('0' + (c.t % 60)).slice(-2);
+                        var o = el('option', '', min + ':' + seg + '  ' + c.titulo);
+                        o.value = c.t;
+                        ir.appendChild(o);
+                    });
+                    ir.addEventListener('change', function () {
+                        if (!ir.value) { return; }
+                        a.currentTime = Number(ir.value);
+                        a.play().catch(function () { /* o botão do áudio continua disponível */ });
+                        ir.selectedIndex = 0;
+                    });
+                    linha.insertBefore(ir, linha.firstChild);
+                }
                 caixa.appendChild(a);
                 caixa.appendChild(linha);
                 if (m.nota) { caixa.appendChild(el('p', 'ai-ficha', m.nota)); }

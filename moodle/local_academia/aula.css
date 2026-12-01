@@ -71,7 +71,7 @@
 .ai-midia { margin: 1.5rem 0; padding: 1.1rem clamp(.8rem, 3vw, 1.4rem) 1.3rem; border: 2px solid #0f5c74; border-radius: .8rem; background: #f7fafb; scroll-margin-top: 11rem; }
 .generalbox .ai-midia h4 { margin: 0 0 .6rem; }
 .ai-podcast audio { display: block; width: 100%; margin-top: .5rem; }
-.ai-ritmo.ai-velocidade { background: #fff; color: #0b2f3d; border-color: #9dbac3; }
+.ai-ritmo.ai-velocidade { max-width: 100%; background: #fff; color: #0b2f3d; border-color: #9dbac3; }
 a.ai-botao.ai-leve { color: #0f5c74; }
 .ai-figura { margin: 1.25rem 0 0; }
 .ai-figura img { display: block; width: 100%; height: auto; border: 1px solid #cfdde1; border-radius: .65rem; }
