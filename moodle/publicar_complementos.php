@@ -65,22 +65,37 @@ function academia_marcar(string $texto): string {
     }, $texto);
 }
 
-/** Estas páginas abrem sem a moldura do Moodle: a barra leva de volta ao curso, à busca e à ajuda. */
+/**
+ * Estas páginas abrem sem a moldura do Moodle. A barra leva de volta ao curso, à busca e à ajuda,
+ * e a folha comum iguala barra, títulos, cores e alvos de toque à plataforma.
+ */
 function academia_barra(string $html): string {
-    if (str_contains($html, 'Voltar ao curso')) {
+    if (str_contains($html, 'class="academia-barra"')) {
         return $html;
     }
-    // !important: a barra não pode herdar os estilos de menu de cada página.
-    $estilo = 'display:inline-flex !important;align-items:center;min-height:44px;padding:0 .8rem !important;'
-        . 'color:#eef7f9 !important;background:transparent !important;border:0 !important;'
-        . 'text-decoration:underline !important;text-underline-offset:.2em;'
-        . 'font:600 15px/1.2 system-ui,Segoe UI,sans-serif !important';
-    $barra = '<div role="navigation" aria-label="Academia" style="display:flex;flex-wrap:wrap;gap:.25rem;'
-        . 'background:#0b2f3d;padding:.15rem .5rem;margin:0 0 1rem;border-radius:.6rem">';
+    $estilo = '<style>'
+        . '.academia-barra{display:flex!important;flex-wrap:wrap;gap:.25rem;box-sizing:border-box;'
+        . 'width:calc(100% - 1rem);max-width:52rem!important;margin:.5rem auto 1.25rem!important;'
+        . 'padding:.2rem .5rem!important;background:#0b2f3d;border-radius:.6rem}'
+        . '.academia-barra a{display:inline-flex!important;align-items:center;min-height:44px;margin:0!important;'
+        . 'padding:0 .8rem!important;color:#eef7f9!important;background:transparent!important;border:0!important;'
+        . 'border-radius:.45rem!important;text-decoration:none!important;'
+        . 'font:600 15px/1.2 system-ui,"Segoe UI",sans-serif!important}'
+        . '.academia-barra a:hover{background:rgba(255,255,255,.12)!important}'
+        . '.academia-barra a:focus-visible{outline:3px solid #f2b457!important;outline-offset:-3px}'
+        . 'body h1,body h2,body h3{font-family:Charter,"Bitstream Charter",Cambria,Georgia,serif}'
+        . 'body nav li a,#sumario+ol a{display:inline-flex;align-items:center;min-height:44px}'
+        // As cores só valem no tema claro: a trilha integrativa tem tema escuro próprio.
+        . '@media (prefers-color-scheme:light){:root{--acc:#0f5c74}body h1,body h2,body h3{color:#0b2f3d}'
+        . 'body a{color:#0f5c74}}'
+        . '</style>';
+    $barra = '<div class="academia-barra" role="navigation" aria-label="Academia">';
     foreach (['AULAS-120' => 'Voltar ao curso', 'A120-TUTOR' => 'Dr.Psiqui', 'A120-AJUDA' => 'Ajuda'] as $alvo => $nome) {
-        $barra .= '<a style="' . $estilo . '" href="{{A120:' . $alvo . '}}">' . $nome . '</a>';
+        $barra .= '<a href="{{A120:' . $alvo . '}}">' . $nome . '</a>';
     }
-    return preg_replace('~<body(?![a-z])[^>]*>~i', '$0' . $barra . '</div>', $html, 1);
+    $barra .= '</div>';
+    // A folha vai depois das folhas da própria página, para prevalecer.
+    return preg_replace_callback('~<body(?![a-z])[^>]*>~i', fn(array $m) => $m[0] . $estilo . $barra, $html, 1);
 }
 
 \core\session\manager::set_user(get_admin());

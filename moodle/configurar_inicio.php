@@ -53,7 +53,6 @@ $html = '<div class="academia-inicio">'
     . $item('A120-FARMACOLOGIA-VISUAL', 'Psicofarmacologia visual', 'Vídeos curtos de mecanismo de ação')
     . $item('A120-INTEGRATIVA', 'Psiquiatria integrativa', 'Cada intervenção com o grau de evidência')
     . $item('A120-VIDEOTECA', 'Videoteca', 'Vídeos por tema')
-    . $item('A120-MANOLE', 'Meus cursos da Manole', 'Onde cada curso se encaixa')
     . '</ul></section><section><h3>Treinar</h3><ul>'
     . $item('A120-S-TEP', 'Prova completa', '100 questões em 5 horas, no formato do edital')
     . $item('A120-S-GERAL', 'Simulado geral', '50 questões para um treino mais curto')
@@ -62,6 +61,7 @@ $html = '<div class="academia-inicio">'
     . '</ul></section><section><h3>Consultar</h3><ul>'
     . $item('A120-TUTOR', 'Dr.Psiqui', 'Busca nas aulas e no guia')
     . $fixo($material, 'Material para baixar', 'Apostilas, caderno de questões, gabarito e flashcards')
+    . $item('A120-MANOLE', 'Meus cursos da Manole', 'Onde cada curso se encaixa')
     . $item('A120-AJUDA', 'Ajuda', 'Como usar a plataforma')
     . $fixo('/login/change_password.php', 'Trocar senha', 'Com botão para conferir o que foi digitado')
     . '</ul></section></div><h2 class="academia-modulos">Módulos</h2></div>';
@@ -76,6 +76,8 @@ foreach (['A120-S-TEP' => 'Prova completa', 'A120-TUTOR' => 'Dr.Psiqui', 'A120-A
         $menu[] = "$nome|{$atividades[$id]}";
     }
 }
+// O desempenho entra aqui para vir depois do início.
+array_splice($menu, 1, 0, ['Meu desempenho|/local/academia/index.php']);
 set_config('custommenuitems', implode("\n", $menu));
 
 // Menu do usuário, com a troca de senha logo no alto.

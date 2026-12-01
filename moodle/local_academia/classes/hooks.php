@@ -11,6 +11,11 @@ class hooks {
         if (!isloggedin() || isguestuser()) {
             return;
         }
+        // Quando o atalho já está no menu configurado, ele fica na ordem escolhida lá.
+        global $CFG;
+        if (str_contains((string)($CFG->custommenuitems ?? ''), '/local/academia/index.php')) {
+            return;
+        }
         $hook->get_primaryview()->add(get_string('menu', 'local_academia'),
             new \moodle_url('/local/academia/index.php'), \navigation_node::TYPE_CUSTOM, null, 'local_academia');
     }
