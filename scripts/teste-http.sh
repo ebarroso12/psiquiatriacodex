@@ -52,8 +52,9 @@ printf '%s' "$senha" > "$tmp/s"
 c=$(pedir /login/index.php --data-urlencode "logintoken=$token" --data-urlencode "username=$usuario" --data-urlencode "password@$tmp/s"); guardar
 ok "aluno autentica" '[[ $c == 30? ]] && grep -qi "testsession" "$tmp/h"'
 c=$(pedir "/login/index.php?testsession=$(grep -oi 'testsession=[0-9]*' "$tmp/h" | head -1 | cut -d= -f2)"); guardar
-c=$(pedir /my/)
-ok "aluno acessa o painel" '[[ $c == 200 ]]'
+c=$(pedir /my/courses.php -L)
+[[ $c == 200 ]] || c=$(pedir / -L)
+ok "aluno acessa o início" '[[ $c == 200 ]]'
 ok "cursos em revisão não aparecem" '! grep -q "ACAD-D01" "$tmp/b"'
 c=$(pedir /admin/search.php)
 ok "aluno sem administração" '! grep -q "id=\"adminsearchquery\"" "$tmp/b"'

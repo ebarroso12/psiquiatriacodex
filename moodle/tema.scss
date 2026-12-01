@@ -1,208 +1,221 @@
-// Academia: leitura longa sobre o tema Boost. Aplicado por aplicar_tema.php.
-$tinta: #1c2a33;
-$petroleo: #12546b;
-$petroleo-escuro: #0c3d4f;
-$nevoa: #eef4f5;
-$linha: #cfdde1;
-$destaque: #f6efe2;
+// Academia de Psiquiatria: caderno clínico sobre o tema Boost. Aplicado por aplicar_tema.php.
+// Uso real: um médico estudando por horas, no computador e no celular. Papel claro e frio, tinta petróleo,
+// títulos serifados para leitura, âmbar somente para foco e destaque.
+$tinta: #17262e;
+$tinta-suave: #4a5b64;
+$petroleo: #0f5c74;
+$petroleo-escuro: #0b2f3d;
+$papel: #f3f6f6;
+$superficie: #ffffff;
+$linha: #d3dfe2;
+$nevoa: #e9f1f2;
+$ambar: #a85f0a;
+$ambar-claro: #f2b457;
+$caso: #fbf4e7;
+$serifa: Charter, "Bitstream Charter", Cambria, "Iowan Old Style", Georgia, serif;
 
-::selection { background: #cfe7ec; color: $tinta; }
-a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #c07a17; outline-offset: 2px; }
+:root { --academia-titulo: #0b2f3d; --academia-borda: #d3dfe2; }
+::selection { background: #bfe0e8; color: $tinta; }
+input, textarea { caret-color: $petroleo; }
+a { text-underline-offset: .18em; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible,
+.form-control:focus-visible { outline: 3px solid $ambar; outline-offset: 2px; box-shadow: none; }
 
-// Barra superior com a identidade da Academia.
-.navbar.fixed-top { border-bottom: 3px solid $petroleo; }
-.navbar-brand { color: $petroleo-escuro !important; font-weight: 700; }
+body { background: $papel; color: $tinta; }
+h1, h2, h3, h4, .page-header-headings h1 { font-family: $serifa; color: $petroleo-escuro; text-wrap: balance; }
 
-h1, h2, h3, h4 { color: $tinta; text-wrap: balance; }
+// ---------- Barra superior ----------
+.navbar.fixed-top {
+    background: $petroleo-escuro !important;
+    border: 0;
+    box-shadow: 0 2px 14px rgba(11, 47, 61, .22);
 
-// Páginas de aula.
+    .navbar-brand, .nav-link, .navbar-brand .sitename, .btn-link, .icon, .usertext,
+    .popover-region .nav-link, #user-menu-toggle, .login { color: #eef7f9 !important; }
+    .navbar-brand { font-family: $serifa; font-size: 1.28rem; font-weight: 700; }
+    .nav-link:hover, .nav-link:focus { background: rgba(255, 255, 255, .1); color: #fff !important; }
+    .primary-navigation .nav-link.active { color: #fff !important; background: rgba(255, 255, 255, .12); box-shadow: inset 0 -3px 0 $ambar-claro; }
+    .primary-navigation .nav-link.active::before { display: none; }
+    .divider { border-color: rgba(255, 255, 255, .22); }
+    .userinitials { background: $ambar-claro; color: $petroleo-escuro; font-weight: 700; }
+    .btn-open-nav, .navbar-toggler { color: #eef7f9; }
+    a:focus-visible, button:focus-visible { outline-color: $ambar-claro; }
+    // O menu aberto tem fundo claro: devolve a cor do texto.
+    .dropdown-menu {
+        a, .dropdown-item, .icon, .nav-link { color: $tinta !important; }
+        .dropdown-item:hover, .dropdown-item:focus { background: $nevoa; color: $petroleo-escuro !important; }
+        .dropdown-item.active, .dropdown-item:active { background: $petroleo; color: #fff !important; }
+    }
+}
+.dropdown-menu { border: 1px solid $linha; border-radius: .6rem; box-shadow: 0 10px 30px rgba(11, 47, 61, .18); }
+.usermenu .dropdown-item { min-height: 40px; display: flex; align-items: center; }
+#theme_boost-drawers-primary .list-group-item { min-height: 48px; display: flex; align-items: center; }
+
+// ---------- Botões e campos ----------
+.btn { border-radius: .55rem; font-weight: 600; min-height: 40px; }
+.btn-primary { background: $petroleo; border-color: $petroleo; }
+.btn-primary:hover, .btn-primary:focus { background: $petroleo-escuro; border-color: $petroleo-escuro; }
+.form-control, .form-select { border-radius: .55rem; min-height: 44px; }
+
+// Botão de olho acrescentado aos campos de senha.
+.academia-senha { display: flex; align-items: stretch; gap: .4rem; width: 100%; max-width: 26rem; }
+.academia-senha > input { flex: 1 1 auto; min-width: 0; }
+.academia-olho {
+    flex: 0 0 3rem; min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid #7b8b95; border-radius: .55rem; background: $superficie; color: $petroleo-escuro; cursor: pointer;
+    svg { width: 1.35rem; height: 1.35rem; }
+    &:hover { background: $nevoa; }
+    &[aria-pressed="true"] { background: $petroleo; border-color: $petroleo; color: #fff; }
+}
+
+// ---------- Entrada ----------
+body#page-login-index {
+    background: $petroleo-escuro;
+
+    .login-layout-left { display: none !important; }
+    .login-layout-right { width: 100%; max-width: 100%; flex: 0 0 100%; background: transparent; }
+    #page, #page-content, .login-wrapper { background: transparent; }
+    .login-container {
+        width: calc(100% - 1.5rem); max-width: 27rem; margin: 2rem auto; padding: clamp(1.5rem, 6vw, 2.75rem);
+        background: $superficie; border: 0; border-radius: 1rem; box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+    }
+    .login-container::before {
+        content: "Academia de Psiquiatria"; display: block; margin-bottom: 1.5rem; padding-bottom: 1rem;
+        border-bottom: 1px solid $linha; font: 700 1.5rem/1.2 $serifa; color: $petroleo-escuro; text-align: center;
+    }
+    .login-container h1 { font-size: 1.35rem; margin-bottom: .25rem; br { display: none; } }
+    .login-form input.form-control, .login-form button[type="submit"] { min-block-size: 48px; }
+    .login-form button[type="submit"] { width: 100%; font-size: 1.05rem; }
+}
+
+// ---------- Início do curso ----------
+.academia-inicio {
+    margin: 0 0 .5rem;
+
+    .academia-abre { max-width: 62ch; font-size: 1.1rem; line-height: 1.6; color: $tinta-suave; margin-bottom: 1.5rem; }
+    .academia-comeco { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 2.25rem; }
+    .academia-comeco a {
+        display: inline-flex; align-items: center; min-height: 48px; padding: .6rem 1.35rem; border-radius: .6rem;
+        font-weight: 700; text-decoration: none; border: 2px solid $petroleo; color: $petroleo; background: $superficie;
+    }
+    .academia-comeco a:first-child { background: $petroleo; color: #fff; }
+    .academia-comeco a:hover { background: $petroleo-escuro; border-color: $petroleo-escuro; color: #fff; }
+    .academia-mapa { display: grid; grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr)); column-gap: 2.5rem; row-gap: 1.75rem; }
+    .academia-mapa h3 { font-size: 1.25rem; margin: 0 0 .35rem; padding-bottom: .45rem; border-bottom: 2px solid $petroleo-escuro; }
+    .academia-mapa ul { list-style: none; padding: 0; margin: 0; }
+    .academia-mapa li + li { border-top: 1px solid $linha; }
+    .academia-mapa a { display: block; padding: .7rem .25rem; min-height: 48px; text-decoration: none; color: $tinta; font-weight: 600; }
+    .academia-mapa a small { display: block; font-weight: 400; color: $tinta-suave; font-size: .875rem; line-height: 1.4; }
+    .academia-mapa a:hover { background: $nevoa; color: $petroleo-escuro; }
+    .academia-modulos { font-size: 1.55rem; margin: 2.75rem 0 0; }
+}
+// A lista de atividades do primeiro bloco fica só no modo de edição: o mapa acima já leva a todas.
+body.path-course-view:not(.editing) li#section-0 [data-for="cmlist"],
+body.path-course-view:not(.editing) li#section-0 .course-section-header { display: none !important; }
+
+// ---------- Página do curso e módulos ----------
+body.path-course {
+    .course-content .course-section { border: 0; padding: 0; margin: 0; background: transparent; }
+    .course-content .course-section > .section-item {
+        background: $superficie; border: 1px solid $linha; border-radius: .75rem; margin-bottom: .75rem;
+        padding: .35rem 1.1rem;
+    }
+    li#section-0 > .section-item { padding: clamp(1rem, 3vw, 2rem); }
+    .course-content .sectionname { font-family: $serifa; font-size: 1.22rem; }
+    .course-content .sectionname a { color: $petroleo-escuro; display: inline-flex; align-items: center; min-block-size: 44px; text-decoration: none; }
+    .course-content .sectionname a:hover { text-decoration: underline; }
+    // Atividades como linhas, sem caixa dentro de caixa.
+    .course-content .activity-item { border: 0 !important; border-radius: 0; background: transparent; box-shadow: none; padding-block: .55rem; }
+    .course-content li.activity + li.activity { border-top: 1px solid $linha; }
+    .course-content li.activity:hover { background: $nevoa; }
+    .course-content .activityname a { display: inline-flex; align-items: center; min-block-size: 44px; overflow-wrap: anywhere; font-weight: 600; }
+}
+
+// ---------- Aulas (leitura longa) ----------
 body.path-mod-page #region-main .generalbox {
-    max-width: 72ch;
-    margin-inline: auto;
-    color: $tinta;
-    font-size: 1.0625rem;
-    line-height: 1.7;
+    max-width: 80ch; margin-inline: auto; color: $tinta; font-size: 1.0675rem; line-height: 1.72;
+    background: $superficie; border: 1px solid $linha; border-radius: .85rem; padding: clamp(1rem, 4vw, 2.75rem);
 
-    h3 { font-size: 1.3rem; margin: 2.75rem 0 .9rem; padding-bottom: .4rem; border-bottom: 1px solid $linha; color: $petroleo-escuro; }
-    h4 { font-size: 1.13rem; margin: 2rem 0 .6rem; }
+    h3 { font-size: 1.42rem; margin: 2.75rem 0 .9rem; padding-bottom: .4rem; border-bottom: 1px solid $linha; }
+    h4 { font-size: 1.17rem; margin: 2rem 0 .6rem; }
     h3:first-child { margin-top: 0; }
     p, li { text-wrap: pretty; }
     li { margin-bottom: .45rem; }
     li::marker { color: $petroleo; }
-    a { text-underline-offset: .18em; overflow-wrap: anywhere; }
+    a { overflow-wrap: anywhere; }
+    img, video, iframe { max-inline-size: 100%; }
 
-    // Caso clínico.
-    blockquote {
-        margin: 1rem 0 1.25rem;
-        padding: 1.1rem 1.35rem;
-        background: $destaque;
-        border: 1px solid #e6d8bc;
-        border-radius: .6rem;
-    }
-
-    // Discussão recolhida: o botão diz o que faz.
-    details { margin: 1rem 0 1.5rem; border: 1px solid $linha; border-radius: .6rem; background: #fff; }
-    summary { cursor: pointer; padding: .85rem 1.1rem; font-weight: 700; color: $petroleo; min-height: 44px; }
+    blockquote { margin: 1rem 0 1.25rem; padding: 1.1rem 1.35rem; background: $caso; border: 1px solid #e8d7b2; border-radius: .65rem; }
+    details { margin: 1rem 0 1.5rem; border: 1px solid $linha; border-radius: .65rem; background: $superficie; }
+    summary { cursor: pointer; padding: .85rem 1.1rem; font-weight: 700; color: $petroleo; min-height: 48px; }
     summary:hover { background: $nevoa; }
     details[open] summary { border-bottom: 1px solid $linha; }
     details > *:not(summary) { margin-inline: 1.1rem; }
     details > p { margin-block: .9rem; }
 
-    // Tabelas: roláveis em telas estreitas, sem quebrar a página.
-    table {
-        display: block;
-        overflow-x: auto;
-        width: 100%;
-        margin: 1rem 0 1.5rem;
-        border-collapse: collapse;
-        font-size: .95rem;
-        line-height: 1.5;
-        font-variant-numeric: tabular-nums;
-    }
+    table { display: block; overflow-x: auto; width: 100%; margin: 1rem 0 1.5rem; border-collapse: collapse; font-size: .94rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
     th, td { border: 1px solid $linha; padding: .55rem .75rem; vertical-align: top; text-align: left; min-width: 8rem; }
     thead th { background: $petroleo-escuro; color: #fff; border-color: $petroleo-escuro; }
     tbody tr:nth-child(even) { background: $nevoa; }
+
+    a[href^="https://www.youtube.com/watch?v="] { display: inline-flex; align-items: center; min-block-size: 44px; padding: .25rem .65rem; margin-block: .15rem; border: 1px solid $linha; border-radius: .5rem; background: $nevoa; font-weight: 600; }
+    iframe[src*="youtube.com/embed/"], iframe[src*="youtube-nocookie.com/embed/"] { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 16 / 9; border: 0; border-radius: .65rem; }
 }
 
-// Painel de desempenho: resumo em linhas, depois os gráficos.
+// ---------- Questionários ----------
+body.path-mod-quiz {
+    .que { max-width: 62rem; }
+    .que .content { min-width: 0; }
+    .que .formulation { background: $superficie; border: 1px solid $linha; border-radius: .85rem; color: $tinta; line-height: 1.65; padding: clamp(1rem, 3vw, 1.75rem); overflow-wrap: anywhere; }
+    .que .qtext { font-size: 1.12rem; margin-bottom: 1.25rem; }
+    .que .answer > div { display: flex; align-items: flex-start; gap: .6rem; margin: 0 0 .55rem; padding: .7rem .85rem; border: 1px solid $linha; border-radius: .65rem; min-height: 48px; }
+    .que .answer > div:hover { border-color: $petroleo; }
+    .que .answer > div:has(input:checked) { background: $nevoa; border-color: $petroleo; box-shadow: inset 0 0 0 1px $petroleo; }
+    .que .answer > div > input { margin-top: .35rem; flex: 0 0 auto; }
+    .que .answer > div > div { flex: 1 1 auto; min-width: 0; }
+    .que .outcome .feedback { border-radius: .65rem; }
+    .submitbtns .btn { min-height: 48px; }
+}
+
+// ---------- Desempenho ----------
 .local-academia-painel {
     .academia-resumo {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-        column-gap: 2rem;
-        margin-bottom: 2rem;
-        font-variant-numeric: tabular-nums;
-
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); column-gap: 2rem; margin-bottom: 2rem; font-variant-numeric: tabular-nums;
         > div { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid $linha; }
         dt { font-weight: 400; }
         dd { margin: 0; font-weight: 700; color: $petroleo-escuro; text-align: right; }
     }
-    #region-main h3 { font-size: 1.25rem; margin-top: 2.5rem; color: $petroleo-escuro; }
+    #region-main h3 { font-size: 1.25rem; margin-top: 2.5rem; }
     .academia-explica { max-width: 70ch; }
     .academia-alto .chart-image { min-height: 30rem; }
 }
 
-// Questionários.
-body.path-mod-quiz .que .formulation { background: $nevoa; border-color: $linha; color: $tinta; line-height: 1.6; }
-body.path-mod-quiz .que .answer > div { padding-block: .3rem; }
-
-// Página do curso: módulos mais fáceis de percorrer.
-body.path-course-view .course-section .sectionname { font-size: 1.2rem; }
-body.path-course-view .course-section.section-summary:hover { background: $nevoa; }
-
-// Os seletores abaixo preservam os componentes e controles nativos do Boost.
-:root {
-    --academia-titulo: #0c3d4f;
-    --academia-fundo: #eef4f5;
-    --academia-borda: #cfdde1;
-}
-
-body#page-login-index {
-    background: var(--academia-fundo);
-}
-
-body#page-login-index .login-layout-left {
-    display: none !important;
-}
-
-body#page-login-index .login-layout-right {
-    width: 100%;
-    max-width: 100%;
-    flex: 0 0 100%;
-}
-
-body#page-login-index .login-container {
-    width: min(100%, 29rem);
-    margin-inline: auto;
-    padding: clamp(1rem, 5vw, 2.5rem);
-    border: 1px solid var(--academia-borda);
-    border-radius: 1rem;
-    background: #fff;
-}
-
-body#page-login-index .login-form input.form-control,
-body#page-login-index .login-form button[type="submit"] {
-    min-block-size: 44px;
-}
-
-body.path-course-view .course-content .course-section {
-    padding: clamp(.75rem, 2vw, 1.5rem);
-    border: 1px solid var(--academia-borda);
-    border-radius: .85rem;
-    margin-block-end: 1rem;
-}
-
-body.path-course-view .course-content .sectionname a,
-body.path-course-view .course-content .activityname a {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: 44px;
-    overflow-wrap: anywhere;
-    text-underline-offset: .2em;
-}
-
-body.path-course-view .course-content .sectionname a {
-    color: var(--academia-titulo);
-}
-
-body.path-course-view .course-content .sectionname a:hover,
-body.path-course-view .course-content .activityname a:hover {
-    text-decoration: underline;
-}
-
-body.path-mod-page #region-main .generalbox a[href^="https://www.youtube.com/watch?v="] {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: 44px;
-    padding: .25rem .65rem;
-    margin-block: .15rem;
-    border: 1px solid var(--academia-borda);
-    border-radius: .5rem;
-    color: var(--academia-titulo);
-    background: var(--academia-fundo);
-    font-weight: 600;
-    text-decoration: underline;
-}
-
-body.path-mod-page #region-main .generalbox :is(img, video, iframe) {
-    max-inline-size: 100%;
-}
-
-body.path-mod-page #region-main .generalbox iframe[src*="youtube.com/embed/"],
-body.path-mod-page #region-main .generalbox iframe[src*="youtube-nocookie.com/embed/"] {
-    display: block;
-    inline-size: 100%;
-    block-size: auto;
-    aspect-ratio: 16 / 9;
-    border: 0;
-    border-radius: .65rem;
+@media (max-width: 767.98px) {
+    body.path-mod-quiz .que { display: block; }
+    body.path-mod-quiz .que .info { width: auto; float: none; margin: 0 0 .5rem; }
+    body.path-mod-quiz .que .content { margin: 0; }
 }
 
 @media (max-width: 575.98px) {
-    body.path-course-view .course-content .activityname {
-        min-inline-size: 0;
-    }
+    .academia-inicio .academia-comeco a { flex: 1 1 100%; justify-content: center; }
+    body.path-course-view .course-content .activityname { min-inline-size: 0; }
+    .local-academia-painel .academia-resumo { grid-template-columns: minmax(0, 1fr); }
+    .local-academia-painel .academia-alto .chart-image { min-height: 20rem; }
+    .academia-senha { max-width: 100%; }
 
-    .local-academia-painel .academia-resumo {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .local-academia-painel .academia-alto .chart-image {
-        min-height: 20rem;
-    }
-}
-
-@media (max-width: 575.98px) {
     body.path-mod-page #region-main .generalbox {
-        font-size: 1.02rem;
-        line-height: 1.65;
+        font-size: 1.02rem; line-height: 1.65; padding: .9rem;
 
         table { font-size: .86rem; border-collapse: separate; border-spacing: 0; }
         th, td { min-width: 7.5rem; padding: .45rem .55rem; }
         // A primeira coluna fica fixa ao deslizar, para não perder a que linha o dado pertence.
-        tr > :first-child { position: sticky; left: 0; z-index: 1; min-width: 8rem; max-width: 9.5rem; overflow-wrap: break-word;box-shadow: 6px 0 8px -6px rgba(12, 61, 79, .35); }
-        tbody tr > :first-child { background: #fff; font-weight: 700; }
+        tr > :first-child { position: sticky; left: 0; z-index: 1; min-width: 8rem; max-width: 9.5rem; overflow-wrap: break-word; box-shadow: 6px 0 8px -6px rgba(11, 47, 61, .35); }
+        tbody tr > :first-child { background: $superficie; font-weight: 700; }
         tbody tr:nth-child(even) > :first-child { background: $nevoa; }
         thead tr > :first-child { background: $petroleo-escuro; }
     }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }

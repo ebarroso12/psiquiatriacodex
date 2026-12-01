@@ -38,5 +38,6 @@ try {
 }
 // A aba de competências não é usada neste curso.
 set_config('enabled', 0, 'core_competency');
+set_config('loginpasswordtoggle', 1);
 purge_all_caches();
 mtrace(json_encode(['tema' => $remover ? 'padrao' : 'academia', 'css_bytes' => strlen($css)]));
