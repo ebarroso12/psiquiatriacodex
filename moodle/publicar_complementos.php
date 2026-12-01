@@ -1,6 +1,6 @@
 <?php
 // Publica recursos de estudo (mod_resource, arquivo principal index.html e anexos) na seção 0 do curso AULAS-120,
-// a partir de /opt/academia/conteudo/complementos/{integrativa,tutor,percurso}.
+// a partir de /opt/academia/conteudo/complementos/{antipsicoticos,integrativa,tutor,percurso,manole,ajuda}.
 // Nos arquivos de texto, {{A120:idnumber}} vira a URL da atividade (ou do curso, com AULAS-120) e
 // {{A120:idnumber/caminho}} vira a URL de um arquivo de um destes recursos.
 // Reexecutável: só grava quando algum arquivo muda.
@@ -25,6 +25,7 @@ $recursos = [
     'A120-TUTOR' => ['pasta' => 'tutor', 'nome' => 'Dr.Psiqui: busca de estudo nas aulas'],
     'A120-PERCURSO' => ['pasta' => 'percurso', 'nome' => 'Percurso de 100 semanas'],
     'A120-MANOLE' => ['pasta' => 'manole', 'nome' => 'Meus cursos da Manole e onde estudar junto'],
+    'A120-AJUDA' => ['pasta' => 'ajuda', 'nome' => 'Ajuda: como estudar aqui'],
 ];
 $conferir = in_array('--conferir', $argv ?? [], true);
 if (array_diff(array_slice($argv ?? [], 1), ['--conferir'])) {
