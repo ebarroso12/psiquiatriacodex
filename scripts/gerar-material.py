@@ -157,7 +157,8 @@ documentos.append(("Apostila-completa", "Apostila completa de Psiquiatria",
 ineditas = [(f"Questões inéditas, lote {f.stem[-2:]}", questoes(f))
             for f in sorted((REPO / "conteudo" / "tep").glob("lote-*.gift"))]
 BANCO = Path(sys.argv[3]) if len(sys.argv) > 3 else None
-novas = [(f"Banco TEP, módulo {f.stem[1:]}", questoes(f)) for f in sorted(BANCO.glob("M*.gift"))] if BANCO else []
+novas = [(f"Banco TEP, módulo {f.stem[1:]}" + (", 2º lote" if f.stem[0] == "N" else ""), questoes(f))
+         for f in sorted(BANCO.glob("[MN]*.gift"), key=lambda f: (f.stem[1:], f.stem[0]))] if BANCO else []
 grupos = [(f"Módulo {m:02d}: {next(a['modulo'] for a in aulas if a['m'] == m)}",
            [q for a in aulas if a["m"] == m for q in a["q"]]) for m in modulos] + ineditas + novas
 total = sum(len(q) for _, q in grupos)

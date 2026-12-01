@@ -1,5 +1,6 @@
 <?php
-// Importa o banco de questões por módulo (conteudo/banco/MNN.gift) e cria um treino para cada módulo.
+// Importa o banco de questões por módulo (conteudo/banco/MNN.gift e, no segundo lote, NNN.gift) e cria um
+// treino para cada arquivo.
 // Reexecutável: módulo cujo treino já tem questões é mantido como está.
 define('CLI_SCRIPT', true);
 require('/opt/moodle/config.php');
@@ -32,7 +33,7 @@ foreach (['during', 'immediately', 'open', 'closed'] as $momento) {
 }
 $base['overallfeedbackduring'] = 0;
 
-$arquivos = glob('/opt/academia/conteudo/banco/M*.gift');
+$arquivos = glob('/opt/academia/conteudo/banco/[MN]*.gift');
 if (!$arquivos) {
     cli_error('Nenhum arquivo em conteudo/banco.');
 }
@@ -40,15 +41,18 @@ $total = 0;
 foreach ($arquivos as $arquivo) {
     $modulo = (int)substr(basename($arquivo, '.gift'), 1);
     $sigla = sprintf('M%02d', $modulo);
-    [$cmid] = academia_modulo($curso, "A120-S-BANCO-$sigla", ['name' => "Treino TEP · $sigla (questões novas)",
+    $segundo = basename($arquivo)[0] === 'N';
+    $nome = $segundo ? "Treino TEP · $sigla (2º lote)" : "Treino TEP · $sigla (questões novas)";
+    [$cmid] = academia_modulo($curso, "A120-S-BANCO-" . basename($arquivo, '.gift'), ['name' => $nome,
         'section' => $modulo] + $base);
     $quiz = $DB->get_record('quiz', ['id' => $DB->get_field('course_modules', 'instance', ['id' => $cmid])], '*',
         MUST_EXIST);
     $quiz->cmid = $cmid;
     if (!$DB->record_exists('quiz_slots', ['quizid' => $quiz->id])) {
         $esperadas = preg_match_all('/^::B\d{3}-\d{2}::/m', file_get_contents($arquivo));
+        $categoria = $segundo ? "Banco $sigla lote 2" : "Banco $sigla";
         $temporario = make_request_directory() . "/$sigla.gift";
-        file_put_contents($temporario, "\$CATEGORY: \$course\$/Psiquiatria/TEP-ineditas/Banco $sigla\n\n"
+        file_put_contents($temporario, "\$CATEGORY: \$course\$/Psiquiatria/TEP-ineditas/$categoria\n\n"
             . file_get_contents($arquivo));
         $formato = new qformat_gift();
         $formato->setCategory(question_get_default_category($contexto->id, true));
@@ -72,7 +76,7 @@ foreach ($arquivos as $arquivo) {
     }
     $n = $DB->count_records('quiz_slots', ['quizid' => $quiz->id]);
     $total += $n;
-    mtrace("$sigla: $n questões");
+    mtrace(basename($arquivo, '.gift') . ": $n questões");
 }
 rebuild_course_cache($curso->id, true);
 mtrace("BANCO_OK " . count($arquivos) . " módulos, $total questões");

@@ -26,7 +26,7 @@ foreach ($DB->get_records_sql('SELECT q.* FROM {question} q
 $simples = fn($t) => trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags((string)$t), ENT_QUOTES)));
 $texto = fn($v) => is_array($v) ? $v['text'] : (string)$v;
 $arquivos = array_merge(glob('/opt/academia/conteudo/importado-120-aulas/M*/*.gift'),
-    glob('/opt/academia/conteudo/banco/M*.gift'), glob('/opt/academia/conteudo/tep/*.gift'));
+    glob('/opt/academia/conteudo/banco/[MN]*.gift'), glob('/opt/academia/conteudo/tep/*.gift'));
 $vistas = $mudadas = 0;
 $problemas = [];
 foreach ($arquivos as $arquivo) {
