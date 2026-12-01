@@ -74,7 +74,7 @@ function academia_barra(string $html): string {
     foreach (['AULAS-120' => 'Voltar ao curso', 'A120-TUTOR' => 'Dr.Psiqui', 'A120-AJUDA' => 'Ajuda'] as $alvo => $nome) {
         $barra .= '<a style="' . $estilo . '" href="{{A120:' . $alvo . '}}">' . $nome . '</a>';
     }
-    return preg_replace('~<body[^>]*>~i', '$0' . $barra . '</nav>', $html, 1);
+    return preg_replace('~<body(?![a-z])[^>]*>~i', '$0' . $barra . '</nav>', $html, 1);
 }
 
 \core\session\manager::set_user(get_admin());
