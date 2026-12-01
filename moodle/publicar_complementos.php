@@ -20,6 +20,7 @@ const ACADEMIA_OPCIONAIS = ['A120-FARMACOLOGIA-VISUAL'];
 
 $pasta = '/opt/academia/conteudo/complementos';
 $recursos = [
+    'A120-ANTIPSICOTICOS' => ['pasta' => 'antipsicoticos', 'nome' => 'Antipsicóticos: guia completo'],
     'A120-INTEGRATIVA' => ['pasta' => 'integrativa', 'nome' => 'Psiquiatria integrativa'],
     'A120-TUTOR' => ['pasta' => 'tutor', 'nome' => 'Dr.Psiqui: busca de estudo nas aulas'],
     'A120-PERCURSO' => ['pasta' => 'percurso', 'nome' => 'Percurso de 100 semanas'],
