@@ -123,12 +123,36 @@
     }
   }
 
+  // Página de um módulo: aulas em evidência, questionários discretos e um título para simulado e treinos.
+  function paginaDoModulo() {
+    var cl = document.body.classList;
+    if (!cl.contains('path-course-view') || cl.contains('editing') || document.querySelector('li.section-summary')) { return; }
+    var itens = document.querySelectorAll('ul.section > li.activity:not(.academia-ok)');
+    if (!itens.length) { return; }
+    var aulas = false, treinos = false;
+    itens.forEach(function (li) {
+      var nome = li.querySelector('.instancename, .activityname a');
+      if (!nome) { return; }
+      var t = txt(nome).replace(/\s*(Página|Questionário|Arquivo|Fórum)$/i, '');
+      li.classList.add('academia-ok');
+      if (/^Question[aá]rio\s*[·\-–]/i.test(t)) { li.classList.add('academia-q-mod'); return; }
+      if (/^Aula\s+\d+/i.test(t)) {
+        li.classList.add('academia-aula-mod');
+        if (!aulas) { aulas = true; li.parentNode.insertBefore(criar('li', 'academia-grupo', 'Aulas, cada uma com o seu questionário'), li); }
+      } else if (/^(Simulado|Treino)/i.test(t) && !treinos) {
+        treinos = true;
+        li.parentNode.insertBefore(criar('li', 'academia-grupo', 'Para fechar o módulo: simulado e treinos'), li);
+      }
+    });
+  }
+
   function passo() {
     var raiz = document.getElementById('courseindex');
     if (!raiz) { return; }
     marcar(raiz);
     recolher(raiz);
     paginaDoCurso(raiz);
+    paginaDoModulo();
   }
 
   var cronometro = setInterval(function () {

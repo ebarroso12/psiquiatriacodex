@@ -491,3 +491,22 @@ body#page-login-change_password {
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+// Página de módulo: aulas em evidência, questionários recuados e discretos, títulos de grupo.
+body.path-course-view {
+    li.academia-grupo {
+        list-style: none; margin: 1.25rem 0 .35rem; padding: 0 .25rem .3rem; border-bottom: 2px solid $petroleo-escuro;
+        font-family: $serifa; font-size: 1.05rem; font-weight: 700; color: $petroleo-escuro;
+    }
+    li.academia-grupo:first-child { margin-top: .25rem; }
+    li.academia-q-mod {
+        margin-inline-start: 2.25rem;
+        .activity-item, .activityname, .activity-instance { min-height: 0; padding-block: .25rem; }
+        .instancename, .activityname a { font-size: .9rem; font-weight: 400; color: $petroleo; }
+        .activity-grid { padding-block: 0; min-height: 0; }
+        .activity-item { padding-block: .1rem !important; margin: 0 !important; }
+        .activity-instance { padding-block: 0 !important; }
+        .btn { padding-block: .15rem; font-size: .8rem; }
+    }
+    li.academia-aula-mod { .instancename, .activityname a { font-weight: 700; } }
+}
