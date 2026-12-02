@@ -77,30 +77,121 @@
         barra.setAttribute('role', 'toolbar');
         barra.setAttribute('aria-label', 'Ferramentas de estudo');
         var botoes = el('div', 'ai-barra-botoes');
-        var progresso = el('div', 'ai-progresso');
+        var grupos = {};
+        [['estudar', 'Estudar'], ['praticar', 'Praticar'], ['ver', 'Ver'], ['movel', 'Praticar']].forEach(function (g) {
+            grupos[g[0]] = el('div', 'ai-grupo ai-grupo-' + g[0]);
+            grupos[g[0]].setAttribute('role', 'group');
+            grupos[g[0]].setAttribute('aria-label', g[1]);
+            botoes.appendChild(grupos[g[0]]);
+        });
+        // Coloca cada controle no seu grupo, na ordem combinada, mesmo quando chega depois (questões e animações).
+        function noGrupo(grupo, ordem, no) {
+            no.dataset.ordem = ordem;
+            var g = grupos[grupo];
+            var depois = Array.prototype.filter.call(g.children, function (c) { return Number(c.dataset.ordem) > ordem; })[0];
+            g.insertBefore(no, depois || null);
+            return no;
+        }
         var trilho = el('div', 'ai-trilho');
+        trilho.setAttribute('role', 'progressbar');
+        trilho.setAttribute('aria-valuemin', '0');
+        trilho.setAttribute('aria-valuemax', '100');
         var cheio = el('span');
         trilho.appendChild(cheio);
-        var contagem = el('span', 'ai-contagem');
-        progresso.appendChild(trilho);
-        progresso.appendChild(contagem);
         barra.appendChild(botoes);
-        barra.appendChild(progresso);
+        barra.appendChild(trilho);
         raiz.parentNode.insertBefore(barra, raiz);
+        var resumo = el('p', 'ai-resumo ai-extra');
+        var contagem = el('span', 'ai-contagem');
+        resumo.appendChild(contagem);
+        raiz.parentNode.insertBefore(resumo, raiz);
 
         var placarQuestoes = 0;
         function atualizarProgresso() {
             var feitos = trechos.filter(function (t) { return estado.trechos[t.id] === 'ok'; }).length;
             var rever = trechos.filter(function (t) { return estado.trechos[t.id] === 'rever'; }).length;
-            cheio.style.width = trechos.length ? (100 * feitos / trechos.length) + '%' : '0';
+            var pct = trechos.length ? Math.round(100 * feitos / trechos.length) : 0;
+            cheio.style.width = pct + '%';
             var certas = Object.keys(estado.questoes).filter(function (k) { return estado.questoes[k]; }).length;
             var feitas = Object.keys(estado.questoes).length;
             contagem.textContent = feitos + ' de ' + trechos.length + ' trechos entendidos' +
                 (rever ? ' · ' + rever + ' para rever' : '') +
                 (placarQuestoes ? ' · ' + certas + ' acertos em ' + feitas + ' respondidas' : '');
+            trilho.setAttribute('aria-valuenow', String(pct));
+            trilho.setAttribute('aria-label', contagem.textContent);
         }
         function irPara(alvo) {
             alvo.scrollIntoView({behavior: 'smooth', block: 'start'});
+        }
+
+        // ---------- painel "Praticar e rever" (abas no fim da aula) ----------
+        var painel = null, listaAbas = [], abaAtual = null, botaoPainel = null, escolheuAba = false;
+        function abrirAba(chave) {
+            listaAbas.forEach(function (a) {
+                var ativa = a.chave === chave;
+                a.botao.setAttribute('aria-selected', String(ativa));
+                a.botao.tabIndex = ativa ? 0 : -1;
+                if (!ativa && !a.corpo.hidden && a.parar) { a.parar(); }
+                a.corpo.hidden = !ativa;
+            });
+            abaAtual = chave;
+        }
+        function irParaAba(chave) {
+            escolheuAba = true;
+            abrirAba(chave);
+            irPara(painel);
+        }
+        function aba(chave, rotulo, conteudo, ordem, quantas, parar) {
+            if (!painel) {
+                painel = el('section', 'ai-painel ai-extra');
+                painel.setAttribute('aria-label', 'Praticar e rever');
+                var tit = el('div', 'ai-painel-titulo', 'Praticar e rever');
+                tit.setAttribute('role', 'heading');
+                tit.setAttribute('aria-level', '3');
+                painel.appendChild(tit);
+                painel.listaBotoes = el('div', 'ai-abas');
+                painel.listaBotoes.setAttribute('role', 'tablist');
+                painel.listaBotoes.setAttribute('aria-label', 'Praticar e rever');
+                painel.appendChild(painel.listaBotoes);
+                painel.corpos = el('div', 'ai-corpos');
+                painel.appendChild(painel.corpos);
+                painel.listaBotoes.addEventListener('keydown', function (ev) {
+                    var d = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
+                    if (!d) { return; }
+                    escolheuAba = true;
+                    var i = listaAbas.findIndex(function (a) { return a.chave === abaAtual; });
+                    var alvo = listaAbas[(i + d + listaAbas.length) % listaAbas.length];
+                    abrirAba(alvo.chave);
+                    alvo.botao.focus();
+                    ev.preventDefault();
+                });
+                raiz.appendChild(painel);
+            }
+            var b = el('button', 'ai-aba');
+            b.type = 'button';
+            b.id = 'ai-aba-' + chave;
+            b.setAttribute('role', 'tab');
+            b.setAttribute('aria-controls', 'ai-corpo-' + chave);
+            b.appendChild(document.createTextNode(rotulo));
+            if (quantas) { b.appendChild(el('span', 'ai-qtd', String(quantas))); }
+            b.addEventListener('click', function () { escolheuAba = true; abrirAba(chave); });
+            var corpo = el('div', 'ai-corpo');
+            corpo.id = 'ai-corpo-' + chave;
+            corpo.setAttribute('role', 'tabpanel');
+            corpo.setAttribute('aria-labelledby', b.id);
+            corpo.hidden = true;
+            corpo.appendChild(conteudo);
+            var nova = {chave: chave, botao: b, corpo: corpo, ordem: ordem, parar: parar};
+            var depois = listaAbas.filter(function (a) { return a.ordem > ordem; })[0];
+            listaAbas.splice(depois ? listaAbas.indexOf(depois) : listaAbas.length, 0, nova);
+            painel.listaBotoes.insertBefore(b, depois ? depois.botao : null);
+            painel.corpos.insertBefore(corpo, depois ? depois.corpo : null);
+            if (!botaoPainel) {
+                botaoPainel = noGrupo('movel', 1, botao('Praticar', 'ai-forte', function () { irPara(painel); }));
+                botaoPainel.setAttribute('aria-label', 'Praticar e rever: questões, cartões, vídeos');
+            }
+            abrirAba(escolheuAba ? abaAtual : listaAbas[0].chave);
+            return nova;
         }
 
         // ---------- ouvir ----------
@@ -111,7 +202,7 @@
             fila = [];
             if (lendo) { lendo.classList.remove('ai-lendo'); lendo = null; }
             if (voz) { voz.cancel(); }
-            if (botaoOuvir) { botaoOuvir.textContent = 'Ouvir a aula'; botaoOuvir.setAttribute('aria-pressed', 'false'); }
+            if (botaoOuvir) { botaoOuvir.textContent = 'Ouvir'; botaoOuvir.setAttribute('aria-pressed', 'false'); }
         }
         function legiveis(nos) {
             var saida = [];
@@ -156,12 +247,12 @@
         function ouvir(nos) {
             pararLeitura();
             fila = legiveis(nos);
-            botaoOuvir.textContent = 'Parar o áudio';
+            botaoOuvir.textContent = 'Parar';
             botaoOuvir.setAttribute('aria-pressed', 'true');
             proximaFala();
         }
         if (voz && window.SpeechSynthesisUtterance) {
-            botaoOuvir = botao('Ouvir a aula', '', function () {
+            botaoOuvir = botao('Ouvir', 'ai-forte', function () {
                 if (lendo) { pararLeitura(); return; }
                 // Começa no primeiro trecho visível na tela.
                 var todos = Array.prototype.slice.call(raiz.children);
@@ -169,7 +260,8 @@
                 ouvir(todos.slice(Math.max(i, 0)));
             });
             botaoOuvir.setAttribute('aria-pressed', 'false');
-            botoes.appendChild(botaoOuvir);
+            botaoOuvir.setAttribute('aria-label', 'Ouvir a aula em voz alta');
+            noGrupo('estudar', 1, botaoOuvir);
             caixaRitmo = el('select', 'ai-ritmo');
             caixaRitmo.setAttribute('aria-label', 'Velocidade do áudio');
             [0.8, 1, 1.2, 1.4, 1.6].forEach(function (v) {
@@ -179,7 +271,7 @@
                 caixaRitmo.appendChild(o);
             });
             caixaRitmo.addEventListener('change', function () { ritmo = Number(caixaRitmo.value); estado.ritmo = ritmo; salvar(); });
-            botoes.appendChild(caixaRitmo);
+            noGrupo('estudar', 1.5, caixaRitmo);
             window.addEventListener('pagehide', pararLeitura);
         }
 
@@ -188,10 +280,11 @@
             .filter(function (b) { return !b.closest('small, summary, a'); });
         if (chaves.length) {
             var tampado = false;
-            var botaoTampar = botao('Tampar palavras-chave', '', function () {
+            var botaoTampar = botao('Tampar', '', function () {
                 tampado = !tampado;
-                botaoTampar.textContent = tampado ? 'Mostrar palavras-chave' : 'Tampar palavras-chave';
+                botaoTampar.textContent = tampado ? 'Mostrar' : 'Tampar';
                 botaoTampar.setAttribute('aria-pressed', String(tampado));
+                botaoTampar.setAttribute('aria-label', tampado ? 'Mostrar palavras-chave' : 'Tampar palavras-chave');
                 chaves.forEach(function (b) {
                     b.classList.toggle('ai-tampa', tampado);
                     if (tampado) {
@@ -204,7 +297,9 @@
                 });
             });
             botaoTampar.setAttribute('aria-pressed', 'false');
-            botoes.appendChild(botaoTampar);
+            botaoTampar.title = 'Esconde as palavras-chave do texto para você tentar lembrar';
+            botaoTampar.setAttribute('aria-label', 'Tampar palavras-chave');
+            noGrupo('estudar', 2, botaoTampar);
             var revelar = function (ev) {
                 var b = ev.target.closest('.ai-tampa');
                 if (!b || (ev.type === 'keydown' && ev.key !== 'Enter' && ev.key !== ' ')) { return; }
@@ -227,7 +322,7 @@
             });
             if (celulas.length < 2) { return; }
             var ativo = false;
-            var b = botao('Treinar esta tabela', 'ai-extra ai-leve', function () {
+            var b = botao('Treinar esta tabela', 'ai-extra ai-mini ai-tabela', function () {
                 ativo = !ativo;
                 b.textContent = ativo ? 'Mostrar a tabela inteira' : 'Treinar esta tabela';
                 celulas.forEach(function (c) {
@@ -253,7 +348,7 @@
         // ---------- mapa visual ----------
         if (trechos.length > 1) {
             var mapa = el('details', 'ai-mapa ai-extra');
-            mapa.open = true;
+            mapa.open = false;
             mapa.appendChild(el('summary', '', 'Mapa da aula'));
             var arvore = el('ol', 'ai-arvore');
             trechos.forEach(function (t) {
@@ -278,7 +373,7 @@
             });
             mapa.appendChild(arvore);
             trechos[0].pai.insertBefore(mapa, trechos[0].titulo);
-            botoes.appendChild(botao('Mapa', '', function () { mapa.open = true; irPara(mapa); }));
+            noGrupo('estudar', 3, botao('Mapa', '', function () { mapa.open = true; irPara(mapa); }));
         }
         function pintarMapa() {
             trechos.forEach(function (t) {
@@ -287,15 +382,15 @@
             });
         }
 
-        // ---------- fim de cada trecho ----------
+        // ---------- fim de cada trecho: controles discretos ----------
         trechos.forEach(function (t) {
             var fim = el('div', 'ai-fim ai-extra');
-            t.perguntas = el('div', 'ai-perguntas');
-            fim.appendChild(t.perguntas);
             var linha = el('div', 'ai-linha');
-            linha.appendChild(el('span', 'ai-rotulo', 'Antes de seguir, diga de memória o ponto principal.'));
-            var sim = botao('Entendi', 'ai-sim');
-            var nao = botao('Quero rever', 'ai-nao');
+            linha.setAttribute('role', 'group');
+            linha.setAttribute('aria-label', 'Marcar este trecho: ' + nome(t.titulo));
+            var sim = botao('Entendi', 'ai-mini ai-sim');
+            var nao = botao('Rever', 'ai-mini ai-nao');
+            sim.title = 'Antes de seguir, diga de memória o ponto principal.';
             function marcar() {
                 sim.setAttribute('aria-pressed', String(estado.trechos[t.id] === 'ok'));
                 nao.setAttribute('aria-pressed', String(estado.trechos[t.id] === 'rever'));
@@ -310,9 +405,13 @@
             linha.appendChild(sim);
             linha.appendChild(nao);
             if (botaoOuvir) {
-                linha.appendChild(botao('Ouvir este trecho', 'ai-leve', function () { ouvir([t.titulo].concat(t.nos)); }));
+                linha.appendChild(botao('Ouvir o trecho', 'ai-mini ai-leve', function () { ouvir([t.titulo].concat(t.nos)); }));
             }
+            t.linha = linha;
+            t.perguntas = el('div', 'ai-perguntas');
+            t.perguntas.hidden = true;
             fim.appendChild(linha);
+            fim.appendChild(t.perguntas);
             t.pai.insertBefore(fim, t.depois);
         });
 
@@ -333,13 +432,11 @@
                 return {frente: p.slice(0, meio).join(' '), verso: p.slice(meio).join(' ')};
             }).filter(Boolean);
             if (cartas.length) {
-                var baralho = el('section', 'ai-cartas ai-extra');
-                baralho.setAttribute('aria-label', 'Cartões de memória');
+                var baralho = el('div', 'ai-cartas');
                 var jogar = function (lista) {
                     var i = 0, erradas = [];
                     function mostrar() {
                         baralho.textContent = '';
-                        baralho.appendChild(el('h4', '', 'Cartões de memória'));
                         if (i >= lista.length) {
                             baralho.appendChild(el('p', '', erradas.length
                                 ? 'Você lembrou ' + (lista.length - erradas.length) + ' de ' + lista.length + '.'
@@ -372,8 +469,8 @@
                     mostrar();
                 };
                 jogar(cartas);
-                blocoPontos.titulo.parentNode.insertBefore(baralho, blocoPontos.depois);
-                botoes.appendChild(botao('Cartões', '', function () { irPara(baralho); }));
+                aba('cartoes', 'Cartões', baralho, 2, cartas.length);
+                noGrupo('praticar', 2, botao('Cartões', '', function () { irParaAba('cartoes'); }));
             }
         }
 
@@ -395,8 +492,9 @@
                 });
             });
             if (lista) {
-                var grade = el('div', 'ai-videos ai-extra');
-                var rodape = el('div', 'ai-linha ai-extra');
+                var grade = el('div', 'ai-videos');
+                var rodape = el('div', 'ai-linha');
+                var palcos = [];
                 var verOcultos = false;
                 var botaoOcultos = botao('', 'ai-leve', function () { verOcultos = !verOcultos; filtrar(); });
                 rodape.appendChild(botaoOcultos);
@@ -426,6 +524,7 @@
                         palco.appendChild(f);
                     });
                     tocar.setAttribute('aria-label', 'Tocar o vídeo: ' + v.titulo);
+                    palcos.push(function () { palco.textContent = ''; palco.appendChild(tocar); });
                     var capa = document.createElement('img');
                     capa.src = 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg';
                     capa.alt = '';
@@ -459,12 +558,17 @@
                     v.cartao = cartao;
                     grade.appendChild(cartao);
                 });
-                lista.parentNode.insertBefore(grade, lista);
-                grade.parentNode.insertBefore(rodape, lista);
+                var conteudoVideos = el('div');
+                conteudoVideos.appendChild(grade);
+                conteudoVideos.appendChild(rodape);
+                // As notas de fonte que acompanham a lista vão junto, para o texto continuar inteiro.
+                blocoVideos.nos.forEach(function (n) { if (n !== lista && n.contains(lista) === false) { conteudoVideos.appendChild(n); } });
                 // Sai da página para o Moodle não carregar um segundo player escondido.
                 lista.remove();
+                blocoVideos.titulo.hidden = true;
                 filtrar();
-                botoes.appendChild(botao('Vídeos (' + itens.length + ')', '', function () { irPara(blocoVideos.titulo); }));
+                aba('videos', 'Vídeos', conteudoVideos, 3, itens.length, function () { palcos.forEach(function (f) { f(); }); });
+                noGrupo('ver', 1, botao('Vídeos (' + itens.length + ')', '', function () { irParaAba('videos'); }));
             }
         }
 
@@ -543,20 +647,28 @@
                     if (usadas[p.q.id] || (porTrecho[p.i] || 0) >= limite) { return; }
                     usadas[p.q.id] = 1;
                     porTrecho[p.i] = (porTrecho[p.i] || 0) + 1;
-                    var d = el('details', 'ai-rapida');
-                    d.appendChild(el('summary', '', 'Pergunta rápida'));
+                    var d = el('div', 'ai-rapida');
+                    d.appendChild(el('span', 'ai-rotulo', 'Pergunta rápida'));
                     d.appendChild(cartaoQuestao(p.q));
                     trechos[p.i].perguntas.appendChild(d);
                 });
             });
+            trechos.forEach(function (t) {
+                var n = t.perguntas.children.length;
+                if (!n) { return; }
+                var ver = botao('Perguntas rápidas (' + n + ')', 'ai-mini ai-leve ai-mais', function () {
+                    t.perguntas.hidden = !t.perguntas.hidden;
+                    ver.setAttribute('aria-expanded', String(!t.perguntas.hidden));
+                });
+                ver.setAttribute('aria-expanded', 'false');
+                t.linha.appendChild(ver);
+            });
         }
 
         function pratica(questoes) {
-            var area = el('section', 'ai-pratica ai-extra');
-            area.setAttribute('aria-label', 'Questões desta aula');
+            var area = el('div', 'ai-pratica');
             function inicio() {
                 area.textContent = '';
-                area.appendChild(el('h4', '', 'Questões desta aula'));
                 var erradas = questoes.filter(function (q) { return estado.questoes[q.id] === false; });
                 var novas = questoes.filter(function (q) { return estado.questoes[q.id] === undefined; });
                 area.appendChild(el('p', '', questoes.length + ' questões comentadas, uma de cada vez. ' +
@@ -571,7 +683,6 @@
                 var ordem = embaralhar(conjunto), i = 0, certas = 0;
                 function mostrar() {
                     area.textContent = '';
-                    area.appendChild(el('h4', '', 'Questões desta aula'));
                     if (i >= ordem.length) {
                         area.appendChild(el('p', 'ai-placar', 'Você acertou ' + certas + ' de ' + ordem.length + '.'));
                         area.appendChild(botao('Voltar', 'ai-forte', inicio));
@@ -581,7 +692,7 @@
                     area.appendChild(cartaoQuestao(ordem[i], function (certo, retorno) {
                         certas += certo ? 1 : 0;
                         var seguir = botao(i + 1 < ordem.length ? 'Próxima' : 'Ver resultado', 'ai-forte', function () {
-                            i++; mostrar(); irPara(area);
+                            i++; mostrar(); irPara(painel);
                         });
                         retorno.querySelector('.ai-linha').appendChild(seguir);
                     }));
@@ -590,10 +701,8 @@
                 mostrar();
             }
             inicio();
-            var antes = blocoVideos ? blocoVideos.titulo : null;
-            if (antes) { antes.parentNode.insertBefore(area, antes); } else { raiz.appendChild(area); }
-            botoes.insertBefore(botao('Questões (' + questoes.length + ')', 'ai-forte', function () { inicio(); irPara(area); }),
-                botoes.firstChild);
+            aba('questoes', 'Questões', area, 1, questoes.length);
+            noGrupo('praticar', 1, botao('Questões (' + questoes.length + ')', '', function () { inicio(); irParaAba('questoes'); }));
         }
 
         function animacoes(lista) {
@@ -605,8 +714,7 @@
                 return {a: a, vezes: vezes + (noTitulo ? 100 : 0)};
             }).filter(function (x) { return x.vezes >= 2; }).sort(function (a, b) { return b.vezes - a.vezes; });
             if (!achadas.length) { return; }
-            var area = el('section', 'ai-animacoes ai-extra');
-            area.appendChild(el('h4', '', 'Veja o mecanismo em movimento'));
+            var area = el('div', 'ai-animacoes');
             area.appendChild(el('p', '', 'Animações de 10 segundos dos fármacos citados nesta aula. ' +
                 'São esquemas: não comparam dose nem potência.'));
             var escolhas = el('div', 'ai-linha');
@@ -633,19 +741,37 @@
             area.appendChild(palco);
             escolhas.firstChild.click();
             palco.dataset.pronto = '1';
-            var antes = trechos.length ? trechos[0].titulo : raiz.firstChild;
-            antes.parentNode.insertBefore(area, antes);
-            botoes.appendChild(botao('Animações (' + achadas.length + ')', '', function () { irPara(area); }));
+            aba('animacoes', 'Animações', area, 4, achadas.length, function () {
+                Array.prototype.forEach.call(area.querySelectorAll('video'), function (v) { v.pause(); });
+            });
+            noGrupo('ver', 2, botao('Animações (' + achadas.length + ')', '', function () { irParaAba('animacoes'); }));
         }
 
-        // ---------- podcast e imagens da aula ----------
+        // ---------- podcast da aula (player compacto no topo) ----------
         function midia(lista) {
             if (!lista.length) { return; }
             var area = el('section', 'ai-midia ai-extra');
-            area.appendChild(el('h4', '', 'Podcast e imagens desta aula'));
+            area.setAttribute('aria-label', 'Podcast e imagens desta aula');
+            function velocidade(rotulo, aplicar) {
+                var vel = el('select', 'ai-ritmo ai-velocidade');
+                vel.setAttribute('aria-label', rotulo);
+                [0.8, 1, 1.2, 1.4, 1.6].forEach(function (v) {
+                    var o = el('option', '', String(v).replace('.', ',') + '×');
+                    o.value = v; o.selected = v === ritmo; vel.appendChild(o);
+                });
+                vel.addEventListener('change', function () { aplicar(Number(vel.value)); });
+                return vel;
+            }
             lista.filter(function (m) { return m.tipo === 'audio'; }).forEach(function (m, i) {
                 var caixa = el('div', 'ai-podcast');
-                caixa.appendChild(el('strong', '', m.titulo || 'Podcast da aula'));
+                var cab = el('div', 'ai-pod-cab');
+                cab.appendChild(el('strong', '', m.titulo || 'Podcast da aula'));
+                var baixar = el('a', 'ai-botao ai-mini ai-leve', 'Baixar');
+                baixar.href = m.url + '&baixar=1';
+                baixar.title = 'Baixar para ouvir sem internet';
+                baixar.setAttribute('aria-label', 'Baixar o podcast para ouvir sem internet');
+                cab.appendChild(baixar);
+                caixa.appendChild(cab);
                 var a = document.createElement('audio');
                 a.controls = true; a.preload = 'metadata'; a.src = m.url;
                 var marca = 'audio' + i;
@@ -659,23 +785,10 @@
                     if (Math.abs(a.currentTime - ultimo) > 5) { ultimo = a.currentTime; estado[marca] = Math.floor(ultimo); salvar(); }
                 });
                 a.addEventListener('ended', function () { delete estado[marca]; salvar(); });
-                var linha = el('div', 'ai-linha');
-                [[-15, 'Voltar 15 s'], [15, 'Avançar 15 s']].forEach(function (p) {
-                    linha.appendChild(botao(p[1], '', function () { a.currentTime = Math.max(0, a.currentTime + p[0]); }));
-                });
-                var vel = el('select', 'ai-ritmo ai-velocidade');
-                vel.setAttribute('aria-label', 'Velocidade do podcast');
-                [0.8, 1, 1.2, 1.4, 1.6].forEach(function (v) {
-                    var o = el('option', '', String(v).replace('.', ',') + '×');
-                    o.value = v; o.selected = v === ritmo; vel.appendChild(o);
-                });
-                vel.addEventListener('change', function () { a.playbackRate = Number(vel.value); });
-                linha.appendChild(vel);
-                var baixar = el('a', 'ai-botao ai-leve', 'Baixar para ouvir sem internet');
-                baixar.href = m.url + '&baixar=1';
-                linha.appendChild(baixar);
+                caixa.appendChild(a);
+                var linha = el('div', 'ai-linha ai-pod-controles');
                 if (m.capitulos && m.capitulos.length) {
-                    var ir = el('select', 'ai-ritmo ai-velocidade');
+                    var ir = el('select', 'ai-ritmo ai-velocidade ai-capitulos');
                     ir.setAttribute('aria-label', 'Ir para o trecho do podcast');
                     ir.appendChild(el('option', '', 'Ir para o trecho…'));
                     m.capitulos.forEach(function (c) {
@@ -690,35 +803,44 @@
                         a.play().catch(function () { /* o botão do áudio continua disponível */ });
                         ir.selectedIndex = 0;
                     });
-                    linha.insertBefore(ir, linha.firstChild);
+                    linha.appendChild(ir);
                 }
-                caixa.appendChild(a);
+                [[-15, '−15 s', 'Voltar 15 segundos'], [15, '+15 s', 'Avançar 15 segundos']].forEach(function (p) {
+                    var b = botao(p[1], 'ai-mini', function () { a.currentTime = Math.max(0, a.currentTime + p[0]); });
+                    b.setAttribute('aria-label', p[2]);
+                    linha.appendChild(b);
+                });
+                linha.appendChild(velocidade('Velocidade do podcast', function (v) { a.playbackRate = v; }));
                 caixa.appendChild(linha);
                 if (m.nota) { caixa.appendChild(el('p', 'ai-ficha', m.nota)); }
                 area.appendChild(caixa);
             });
-            lista.filter(function (m) { return m.tipo === 'imagem'; }).forEach(function (m) {
-                var f = el('figure', 'ai-figura');
-                var ampliar = el('a');
-                ampliar.href = m.url; ampliar.target = '_blank'; ampliar.rel = 'noopener';
-                var img = document.createElement('img');
-                img.src = m.url; img.loading = 'lazy'; img.alt = m.titulo || 'Imagem de estudo da aula';
-                ampliar.appendChild(img);
-                f.appendChild(ampliar);
-                f.appendChild(el('figcaption', '', [m.titulo, m.nota, 'Toque para ampliar.'].filter(Boolean).join(' · ')));
-                area.appendChild(f);
-            });
-            var antes = raiz.querySelector('.ai-mapa') || (trechos.length ? trechos[0].titulo : raiz.firstChild);
-            antes.parentNode.insertBefore(area, antes);
-            botoes.insertBefore(botao('Podcast e imagens', 'ai-forte', function () { irPara(area); }), botoes.firstChild);
+            var imagens = lista.filter(function (m) { return m.tipo === 'imagem'; });
+            if (imagens.length) {
+                var info = el('details', 'ai-info');
+                info.appendChild(el('summary', '', imagens.length === 1 ? 'Ver infográfico' : 'Ver imagens (' + imagens.length + ')'));
+                imagens.forEach(function (m) {
+                    var f = el('figure', 'ai-figura');
+                    var ampliar = el('a');
+                    ampliar.href = m.url; ampliar.target = '_blank'; ampliar.rel = 'noopener';
+                    var img = document.createElement('img');
+                    img.src = m.url; img.loading = 'lazy'; img.alt = m.titulo || 'Imagem de estudo da aula';
+                    ampliar.appendChild(img);
+                    f.appendChild(ampliar);
+                    f.appendChild(el('figcaption', '', [m.titulo, m.nota, 'Toque para ampliar.'].filter(Boolean).join(' · ')));
+                    info.appendChild(f);
+                });
+                area.appendChild(info);
+            }
+            raiz.insertBefore(area, raiz.firstChild);
         }
 
         // ---------- carga ----------
         pintarMapa();
         atualizarProgresso();
-        var aviso = el('p', 'ai-aviso ai-extra', 'Carregando questões e animações…');
+        var aviso = el('span', 'ai-aviso', ' · Carregando questões e animações…');
         aviso.setAttribute('role', 'status');
-        barra.appendChild(aviso);
+        resumo.appendChild(aviso);
         fetch(cfg.dados, {credentials: 'same-origin', headers: {Accept: 'application/json'}})
             .then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.json(); })
             .then(function (d) {
@@ -734,7 +856,7 @@
                 midia(d.midia || []);
             })
             .catch(function () {
-                aviso.textContent = 'Questões e animações não carregaram. Atualize a página (entre de novo se a sessão expirou).';
+                aviso.textContent = ' · Questões e animações não carregaram. Atualize a página (entre de novo se a sessão expirou).';
             });
     }
 

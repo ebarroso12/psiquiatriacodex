@@ -36,6 +36,16 @@ try {
     $gravar($anterior);
     cli_error('Tema revertido. Falha ao compilar: ' . $e->getMessage());
 }
+// Script do índice lateral e da página do curso (indice.js), no rodapé adicional, entre marcadores próprios.
+$rodape = preg_replace('~<!--academia-indice-->.*?<!--/academia-indice-->~s', '', (string)get_config('core', 'additionalhtmlfooter'));
+if (!$remover) {
+    $rodape = trim($rodape . "
+<!--academia-indice--><script>
+" . file_get_contents(__DIR__ . '/indice.js')
+        . "
+</script><!--/academia-indice-->");
+}
+set_config('additionalhtmlfooter', trim($rodape));
 // A aba de competências não é usada neste curso.
 set_config('enabled', 0, 'core_competency');
 set_config('loginpasswordtoggle', 1);
