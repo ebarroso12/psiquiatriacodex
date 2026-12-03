@@ -1,0 +1,163 @@
+// Lote 2: critérios diagnósticos. Redação própria; valores conferidos no DSM-5-TR (edição brasileira, 2023).
+// Autoria: IA. Revisão clínica humana PENDENTE. Não são questões oficiais da ABP.
+$CATEGORY: $course$/Psiquiatria/TEP-ineditas/Lote 02
+
+::T02-01:: Rapaz de 18 anos tem delírios e alucinações há quatro meses, ainda em atividade. Pelo DSM-5-TR, o diagnóstico provisório é {
+=transtorno esquizofreniforme.#A duração é de pelo menos um mês e menos de seis meses.
+~esquizofrenia.#Exige seis meses.
+~transtorno psicótico breve.#Dura menos de um mês.
+~transtorno delirante.#Não é o quadro descrito.
+~transtorno esquizotípico.#É padrão de personalidade.
+}
+
+::T02-02:: Mulher apresenta psicose de início súbito que remite por completo em dez dias. O diagnóstico é {
+=transtorno psicótico breve.#Duração de pelo menos um dia e menos de um mês, com retorno ao funcionamento.
+~transtorno esquizofreniforme.#Exige pelo menos um mês.
+~esquizofrenia.#Exige seis meses.
+~transtorno delirante.#Exige um mês ou mais.
+~transtorno esquizoafetivo.#Requer episódio de humor concomitante.
+}
+
+::T02-03:: Para transtorno delirante, a duração mínima do delírio é de {
+=um mês.#Critério A.
+~um dia.#É o mínimo do transtorno psicótico breve.
+~três meses.#Não é o critério.
+~seis meses.#É a duração da esquizofrenia.
+~um ano.#Não é exigido.
+}
+
+::T02-04:: Menino de 8 anos preocupa os pais por tiques motores e vocais há 14 meses. Para transtorno de Tourette, além de múltiplos tiques motores e ao menos um vocal, exige-se {
+=persistência por mais de um ano desde o primeiro tique e início antes dos 18 anos.#Critérios B e C.
+~persistência por pelo menos um mês.#Insuficiente.
+~início antes dos 5 anos.#Não é o limite.
+~frequência diária sem intervalos.#Os tiques podem oscilar.
+~presença de coprolalia.#Não é obrigatória.
+}
+
+::T02-05:: Sobre o transtorno de insônia, a frequência e a duração mínimas são {
+=três noites por semana por três meses.#Critérios C e D.
+~uma noite por semana por um mês.#Insuficiente.
+~duas noites por semana por seis meses.#Frequência abaixo do exigido.
+~três noites por semana por um mês.#Duração insuficiente.
+~todas as noites por um ano.#Excede o exigido.
+}
+
+::T02-06:: Adulto de 30 anos é avaliado para TDAH. Quantos sintomas de um domínio são necessários a partir dos 17 anos, e antes de que idade vários deles precisam estar presentes? {
+=Cinco sintomas, com vários presentes antes dos 12 anos.#Critério para adolescentes mais velhos e adultos.
+~Seis sintomas, antes dos 7 anos.#Valores de edições anteriores ou de crianças.
+~Quatro sintomas, antes dos 12 anos.#Número insuficiente.
+~Cinco sintomas, antes dos 18 anos.#Idade incorreta.
+~Nove sintomas, antes dos 10 anos.#Não é o critério.
+}
+
+::T02-07:: O diagnóstico de transtorno de apego reativo exige idade de desenvolvimento mínima de {
+=9 meses.#Critério G, com perturbação evidente antes dos 5 anos.
+~3 meses.#Abaixo do mínimo.
+~24 meses.#Não é o limite.
+~5 anos.#É o limite para o quadro já ser evidente.
+~6 anos.#Não corresponde.
+}
+
+::T02-08:: Para o transtorno disruptivo da desregulação do humor, o primeiro diagnóstico não deve ser feito {
+=antes dos 6 anos nem após os 18 anos.#Critério G.
+~antes dos 3 anos nem após os 12 anos.#Faixa incorreta.
+~antes dos 10 anos.#Dez anos é referência para o início dos sintomas.
+~após os 12 anos.#Limite incorreto.
+~em meninos.#Não há essa restrição.
+}
+
+::T02-09:: Mulher adulta com anorexia nervosa tem IMC de 15,6. A gravidade é {
+=grave.#Faixa de 15 a 15,99.
+~leve.#IMC de 17 ou mais.
+~moderada.#IMC de 16 a 16,99.
+~extrema.#IMC abaixo de 15.
+~não classificável pelo IMC em adultos.#O IMC é o ponto de partida.
+}
+
+::T02-10:: Para bulimia nervosa, compulsão e comportamento compensatório ocorrem, em média, no mínimo {
+=uma vez por semana durante três meses.#Critério C.
+~duas vezes por semana durante seis meses.#Critério mais antigo ou incorreto.
+~uma vez por mês durante um ano.#Insuficiente.
+~diariamente durante um mês.#Não exigido.
+~três vezes por semana durante um mês.#Incorreto.
+}
+
+::T02-11:: Para enurese, a frequência que demonstra significado clínico e a idade mínima são {
+=duas vezes por semana por três meses e 5 anos.#Também pode haver significado por sofrimento ou prejuízo.
+~uma vez por mês por três meses e 4 anos.#Corresponde à encoprese.
+~diária por um mês e 3 anos.#Incorreto.
+~duas vezes por mês e 7 anos.#Incorreto.
+~uma vez por semana e 2 anos.#Incorreto.
+}
+
+::T02-12:: Para encoprese, os critérios incluem {
+=ao menos um evento por mês por três meses e idade mínima de 4 anos.#Critérios B e C.
+~dois eventos por semana e idade mínima de 5 anos.#Corresponde à enurese.
+~um único evento e qualquer idade.#Insuficiente.
+~eventos diários e idade mínima de 8 anos.#Incorreto.
+~apenas eventos voluntários.#Podem ser involuntários.
+}
+
+::T02-13:: Adolescente apresenta conduta agressiva e violação de regras. Para transtorno da conduta, exigem-se ao menos {
+=três dos quinze critérios nos últimos 12 meses.#Com ao menos um nos últimos meses.
+~um critério em qualquer época.#Insuficiente.
+~cinco dos nove critérios em um mês.#Incorreto.
+~quatro sintomas por seis meses.#É o transtorno de oposição desafiante.
+~dois critérios por dois anos.#Incorreto.
+}
+
+::T02-14:: O transtorno de oposição desafiante requer {
+=ao menos quatro sintomas por pelo menos seis meses, na interação com alguém que não seja irmão.#Critério A.
+~três de quinze critérios em um ano.#É o transtorno da conduta.
+~um sintoma por um mês.#Insuficiente.
+~agressão com lesão física.#Não é exigida.
+~início após os 18 anos.#Incorreto.
+}
+
+::T02-15:: No transtorno de luto prolongado, o tempo mínimo desde a morte é de {
+=12 meses em adultos e 6 meses em crianças e adolescentes.#Critério A.
+~1 mês em qualquer idade.#Insuficiente.
+~6 meses em adultos e 12 em crianças.#Invertido.
+~24 meses em todos.#Não é o critério.
+~3 meses em adultos.#Insuficiente.
+}
+
+::T02-16:: Sobre o mutismo seletivo, a duração mínima é de {
+=um mês, não limitada ao primeiro mês de escola.#Critério C.
+~uma semana.#Insuficiente.
+~seis meses em todas as idades.#Não é o critério.
+~um ano.#Não é exigido.
+~quatro semanas apenas em adultos.#Não é essa a regra.
+}
+
+::T02-17:: No transtorno de ansiedade de separação, a persistência mínima em crianças e adolescentes é de {
+=quatro semanas.#Em adultos, geralmente seis meses ou mais.
+~uma semana.#Insuficiente.
+~três meses.#Não é o critério.
+~um ano.#Excede.
+~dois dias.#Insuficiente.
+}
+
+::T02-18:: Para transtorno pedofílico, quanto à idade do indivíduo, exige-se {
+=no mínimo 16 anos e ao menos 5 anos a mais que a criança.#Critério C.
+~no mínimo 14 anos e 2 anos a mais.#Incorreto.
+~no mínimo 18 anos, sem exigência de diferença.#Incorreto.
+~no mínimo 21 anos.#Incorreto.
+~qualquer idade.#Há limite definido.
+}
+
+::T02-19:: No especificador com início no periparto, conforme o DSM-5-TR, o início dos sintomas ocorre {
+=na gestação ou em até quatro semanas após o parto.#Definição do especificador.
+~apenas na primeira semana pós-parto.#Restritivo demais.
+~em até um ano após o parto.#É uso clínico ampliado, não o critério.
+~somente na gestação.#Inclui o pós-parto.
+~em até seis meses após o parto.#Não é o critério.
+}
+
+::T02-20:: Para transtorno explosivo intermitente, uma das formas de preencher o critério é {
+=três explosões com dano a propriedade ou lesão física em 12 meses.#Critério A2.
+~uma explosão verbal na vida.#Insuficiente.
+~três explosões em dez anos.#Janela incorreta.
+~agressão apenas premeditada.#As explosões são impulsivas.
+~explosões somente sob intoxicação.#Seriam mais bem explicadas pela substância.
+}

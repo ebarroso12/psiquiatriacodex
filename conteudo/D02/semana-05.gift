@@ -1,0 +1,84 @@
+// D02, semana 5 (Consciência, atenção e orientação). Versão 0.1.
+// Autoria: rascunho original gerado com IA. Revisão clínica: PENDENTE. Não publicar sem revisão.
+// Referências a conferir pelo revisor: Dalgalarrondo P. Psicopatologia e semiologia dos transtornos mentais,
+// 3a ed., Artmed, 2019; critérios de delirium do DSM-5-TR.
+
+::D02-05-Q01:: Uma pessoa está sonolenta, lentificada, com dificuldade de manter a atenção, mas responde quando chamada. Qual termo descreve melhor o quadro? {
+=Obnubilação da consciência.#Correta. Há rebaixamento leve a moderado, com lentificação e prejuízo atencional.
+~Coma.#No coma não há resposta voluntária ao chamado.
+~Estado crepuscular.#Caracteriza-se por estreitamento do campo da consciência, não apenas por sonolência.
+~Hipervigilância.#Indica aumento da atenção a estímulos, o oposto do descrito.
+####Graus de rebaixamento do nível de consciência.
+}
+
+::D02-05-Q02:: Qual descrição é mais compatível com o sopor? {
+=A pessoa só desperta com estímulo vigoroso e volta a rebaixar quando ele cessa.#Correta. É um rebaixamento intenso, ainda com algum despertar.
+~A pessoa está desperta, mas distraída.#Descreve alteração da atenção sem rebaixamento importante.
+~Não há qualquer resposta a estímulos.#Descreve o coma.
+~Há atividade complexa com amnésia posterior e vigília aparente.#Sugere estado crepuscular.
+####Graus de rebaixamento do nível de consciência.
+}
+
+::D02-05-Q03:: Qual conjunto de achados sugere mais fortemente delirium? {
+=Início agudo, curso flutuante e prejuízo da atenção e da consciência do ambiente.#Correta. Exige procurar causa clínica, tóxica ou medicamentosa.
+~Perda de memória lentamente progressiva ao longo de anos com atenção preservada.#Sugere transtorno neurocognitivo maior, sem indicar delirium por si.
+~Tristeza persistente há meses com orientação preservada.#Sugere quadro depressivo.
+~Delírio sistematizado de longa duração com consciência clara.#Delírio e delirium são fenômenos diferentes.
+####Conferir os critérios vigentes do DSM-5-TR na revisão.
+}
+
+::D02-05-Q04:: O que significa hipoprosexia? {
+=Diminuição global da capacidade de atenção.#Correta.
+~Diminuição da memória de fixação.#Refere-se à memória, ainda que dependa da atenção.
+~Perda da orientação no tempo.#É alteração da orientação.
+~Lentificação do curso do pensamento.#É alteração do pensamento.
+####Semiologia da atenção.
+}
+
+::D02-05-Q05:: Em um episódio maníaco, a pessoa se volta a cada estímulo novo e não sustenta nenhum foco. Como descrever a atenção? {
+=Vigilância aumentada e tenacidade diminuída.#Correta. A atenção muda facilmente de foco e se fixa pouco.
+~Vigilância e tenacidade aumentadas.#A tenacidade, que é a fixação no foco, está reduzida.
+~Vigilância diminuída e tenacidade aumentada.#Padrão de fixação excessiva em um tema.
+~Atenção abolida.#Há atenção, porém instável.
+####Dimensões da atenção, vigilância e tenacidade.
+}
+
+::D02-05-Q06:: No rebaixamento da consciência, qual orientação costuma ser comprometida primeiro? {
+=Orientação temporal.#Correta. Em geral é a mais vulnerável, antes da espacial e da pessoal.
+~Orientação quanto à própria identidade.#Costuma ser a última a se perder em quadros orgânicos.
+~Reconhecimento de familiares próximos.#Tende a ser afetado mais tarde.
+~Orientação quanto ao próprio nome.#É habitualmente muito preservada.
+####Padrão habitual, com variações individuais.
+}
+
+::D02-05-Q07:: Qual diferença está correta? {
+=A orientação autopsíquica refere-se à própria pessoa, e a alopsíquica ao tempo e ao espaço.#Correta.
+~A orientação alopsíquica refere-se à identidade pessoal.#É o inverso.
+~Ambas se referem apenas ao espaço.#Têm objetos distintos.
+~A autopsíquica avalia somente a data.#A data integra a orientação temporal.
+####Semiologia da orientação.
+}
+
+::D02-05-Q08:: Qual tarefa à beira do leito avalia bem a atenção sustentada? {
+=Dizer os meses do ano em ordem inversa.#Correta. Exige manter o foco e controlar a sequência.
+~Informar a data de nascimento.#Avalia principalmente memória remota.
+~Nomear um relógio.#Avalia nomeação.
+~Relatar o motivo da internação.#Reflete compreensão e memória, de modo inespecífico.
+####O desempenho deve ser interpretado conforme escolaridade e contexto.
+}
+
+::D02-05-Q09:: Estreitamento do campo da consciência, comportamento aparentemente organizado, início e término bruscos e amnésia posterior caracterizam {
+=estado crepuscular.#Correta. Pode ocorrer em epilepsia, intoxicações e quadros dissociativos, o que exige investigação.
+~sopor.#Há rebaixamento intenso, sem comportamento organizado.
+~hipotenacidade.#É alteração isolada da atenção.
+~desorientação apática.#Decorre de desinteresse, sem esse curso paroxístico.
+####Alterações qualitativas da consciência.
+}
+
+::D02-05-Q10:: Um idoso internado fica quieto, sonolento e responde pouco desde a véspera. A equipe sugere depressão. Qual é a melhor conduta inicial? {
+=Avaliar atenção, nível de consciência e flutuação, e investigar causas de delirium hipoativo.#Correta. O início agudo exige excluir causa clínica antes de atribuir a depressão.
+~Iniciar antidepressivo e reavaliar em semanas.#Atrasa o reconhecimento de condição potencialmente grave.
+~Atribuir à idade e observar.#Mudança aguda não é envelhecimento normal.
+~Solicitar apenas avaliação de capacidade civil.#Não responde à alteração clínica aguda.
+####Conteúdo de segurança. Revisão clínica obrigatória.
+}

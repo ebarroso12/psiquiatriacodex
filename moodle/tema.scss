@@ -1,0 +1,512 @@
+// Academia de Psiquiatria: caderno clínico sobre o tema Boost. Aplicado por aplicar_tema.php.
+// Uso real: um médico estudando por horas, no computador e no celular. Papel claro e frio, tinta petróleo,
+// títulos serifados para leitura, âmbar somente para foco e destaque.
+$tinta: #17262e;
+$tinta-suave: #4a5b64;
+$petroleo: #0f5c74;
+$petroleo-escuro: #0b2f3d;
+$papel: #f3f6f6;
+$superficie: #ffffff;
+$linha: #d3dfe2;
+$nevoa: #e9f1f2;
+$ambar: #a85f0a;
+$ambar-claro: #f2b457;
+$caso: #fbf4e7;
+$certo: #2b6a3f;
+$certo-fundo: #eaf5ed;
+$errado: #a3271f;
+$errado-fundo: #fcedeb;
+$serifa: Charter, "Bitstream Charter", Cambria, "Iowan Old Style", Georgia, serif;
+
+:root { --academia-titulo: #0b2f3d; --academia-borda: #d3dfe2; }
+::selection { background: #bfe0e8; color: $tinta; }
+input, textarea { caret-color: $petroleo; }
+a { text-underline-offset: .18em; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible,
+.form-control:focus-visible { outline: 3px solid $ambar; outline-offset: 2px; box-shadow: none; }
+
+body { background: $papel; color: $tinta; }
+h1, h2, h3, h4, .page-header-headings h1 { font-family: $serifa; color: $petroleo-escuro; text-wrap: balance; }
+
+// ---------- Barra superior ----------
+.navbar.fixed-top {
+    background: $petroleo-escuro !important;
+    border: 0;
+    box-shadow: 0 2px 14px rgba(11, 47, 61, .22);
+
+    .navbar-brand, .nav-link, .navbar-brand .sitename, .btn-link, .icon, .usertext,
+    .popover-region .nav-link, #user-menu-toggle, .login { color: #eef7f9 !important; }
+    .navbar-brand { font-family: $serifa; font-size: 1.28rem; font-weight: 700; min-height: 44px; }
+    .nav-link:hover, .nav-link:focus { background: rgba(255, 255, 255, .1); color: #fff !important; }
+    .mds-nav-pill { color: #dcebef !important; background: transparent; display: inline-flex; align-items: center; min-height: 44px; }
+    .mds-nav-pill:hover, .mds-nav-pill:focus-visible { color: #fff !important; background: rgba(255, 255, 255, .12); }
+    .mds-nav-pill--selected { color: #fff !important; background: rgba(255, 255, 255, .14); box-shadow: inset 0 -3px 0 $ambar-claro; }
+    .mds-nav-pill--selected::before { display: none; }
+    .navbar-toggler-icon { filter: invert(1) brightness(1.6); }
+    // "Modo de edição" (páginas pessoais e quem edita o curso) ficava escuro sobre a barra.
+    .editmode-switch-form .mds-switch-label { color: #eef7f9; }
+    .divider { border-color: rgba(255, 255, 255, .22); }
+    .userinitials { background: $ambar-claro; color: $petroleo-escuro; font-weight: 700; }
+    .btn-open-nav, .navbar-toggler { color: #eef7f9; min-width: 44px; min-height: 44px; }
+    #user-menu-toggle { min-height: 44px; }
+    .popover-region .nav-link { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
+    a:focus-visible, button:focus-visible { outline-color: $ambar-claro; }
+    // O menu aberto tem fundo claro: devolve a cor do texto.
+    .dropdown-menu {
+        a, .dropdown-item, .icon, .nav-link { color: $tinta !important; }
+        .dropdown-item:hover, .dropdown-item:focus { background: $nevoa; color: $petroleo-escuro !important; }
+        .dropdown-item.active, .dropdown-item:active { background: $petroleo; color: #fff !important; }
+    }
+}
+.dropdown-menu { border: 1px solid $linha; border-radius: .6rem; box-shadow: 0 10px 30px rgba(11, 47, 61, .18); }
+.usermenu .dropdown-item { min-height: 44px; display: flex; align-items: center; }
+#theme_boost-drawers-primary {
+    .drawerheader { padding-inline: 1rem; font-family: $serifa; font-size: 1.15rem; font-weight: 700; color: $petroleo-escuro; }
+    .list-group-item { min-height: 52px; display: flex; align-items: center; padding-inline: 1.25rem; color: $tinta; font-weight: 600; background: $superficie; }
+    .list-group-item.active { background: $petroleo; color: #fff; box-shadow: inset 4px 0 0 $ambar-claro; }
+}
+.drawer .drawerheader .btn, .drawer-toggles .drawer-toggler .btn { min-width: 44px; min-height: 44px; }
+
+// ---------- Botões e campos ----------
+.btn { border-radius: .55rem; font-weight: 600; }
+.btn:not(.btn-icon):not(.btn-link) { min-height: 44px; }
+#region-main a.btn-primary, #region-main a.btn-secondary { display: inline-flex; align-items: center; justify-content: center; }
+.btn-primary { background: $petroleo; border-color: $petroleo; }
+.btn-primary:hover, .btn-primary:focus { background: $petroleo-escuro; border-color: $petroleo-escuro; }
+.form-control, .form-select { border-radius: .55rem; min-height: 44px; }
+
+// Botão de olho acrescentado aos campos de senha.
+.academia-senha { display: flex; align-items: stretch; gap: .4rem; width: 100%; max-width: 26rem; }
+.academia-senha > input { flex: 1 1 auto; min-width: 0; }
+.academia-olho {
+    flex: 0 0 3rem; min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+    border: 1px solid #7b8b95; border-radius: .55rem; background: $superficie; color: $petroleo-escuro; cursor: pointer;
+    svg { width: 1.35rem; height: 1.35rem; }
+    &:hover { background: $nevoa; }
+    &[aria-pressed="true"] { background: $petroleo; border-color: $petroleo; color: #fff; }
+}
+
+// ---------- Estrutura das páginas ----------
+// Uma superfície só: o papel de fundo, sem a caixa cinza do Boost em volta de cada página.
+#page.drawers .main-inner, #region-main { background: transparent; border: 0; box-shadow: none; }
+.secondary-navigation .navigation { background: transparent; }
+// Larguras por tipo de página (o Boost usa 830px para tudo).
+body.limitedwidth #page.drawers .main-inner { max-width: 54rem; }
+body.limitedwidth.path-course-view:not(.path-course-view-section) #page.drawers .main-inner { max-width: 76rem; }
+body.path-course-view-section.limitedwidth #page.drawers .main-inner { max-width: 58rem; }
+body.local-academia-painel #page.drawers .main-inner { max-width: 62rem; }
+// Margem lateral reservada para o botão do índice não cobrir o título nas páginas largas.
+@media (min-width: 768px) {
+    #page.drawers .main-inner { width: calc(100% - 8rem); }
+    .drawer-toggles .drawer-toggler.drawer-left-toggle { left: .75rem !important; right: auto !important; }
+    .drawer-toggles .drawer-toggler.drawer-right-toggle { right: .75rem !important; left: auto !important; }
+    // O Boost ancora as gavetas ao lado de uma coluna de 830px; com colunas mais largas elas cobriam o texto.
+    body.limitedwidth .drawer.drawer-left.show, body.pagelayout-standard .drawer.drawer-left.show { left: 0 !important; right: auto !important; }
+    body.limitedwidth .drawer.drawer-right.show, body.pagelayout-standard .drawer.drawer-right.show { right: 0 !important; left: auto !important; }
+}
+body.limitedwidth .header-maxwidth, body.limitedwidth .secondary-navigation .navigation .nav-tabs,
+body.limitedwidth .secondary-navigation .navigation ul, .path-mod .activity-header,
+body.limitedwidth .stickyfooter .course-linear-navigation { max-width: 52rem; }
+body.limitedwidth.path-course-view .header-maxwidth, body.limitedwidth.path-course-view .secondary-navigation .navigation .nav-tabs,
+body.limitedwidth.path-course-view .secondary-navigation .navigation ul { max-width: none; }
+
+.page-header-headings h1 { font-size: clamp(1.4rem, 3.4vw, 2rem); line-height: 1.22; overflow-wrap: break-word; }
+// O ícone grande do tipo de atividade só empurrava o título para baixo.
+body.path-mod .page-header-image { display: none !important; }
+.breadcrumb { margin: 0; font-size: .9rem; align-items: center; }
+.breadcrumb-item a { display: inline-flex; align-items: center; min-height: 44px; }
+// A trilha repetia o título e dois atalhos iguais para o curso.
+body.path-mod:not(.editing), body.path-course-view-section:not(.editing) {
+    .breadcrumb-item:first-child:not(:only-child), .breadcrumb-item:last-child:not(:only-child) { display: none; }
+    .breadcrumb-item:nth-child(2)::before { display: none; }
+    .breadcrumb-item:nth-child(2) { padding-inline-start: 0; }
+}
+.secondary-navigation .mds-nav-pill { display: inline-flex; align-items: center; min-height: 44px; }
+// Curso de um aluno só: participantes e relatório de atividades voltam no modo de edição.
+body.path-course:not(.editing) .secondary-navigation li:has(> a[href*="/user/index.php"]),
+body.path-course:not(.editing) .secondary-navigation li:has(> a[href*="/course/overview.php"]) { display: none !important; }
+
+.stickyfooter .course-linear-navigation { margin-inline: auto; }
+.stickyfooter a, .stickyfooter .btn { min-height: 44px; display: inline-flex; align-items: center; }
+.stickyfooter .course-linear-navigation .course-linear-navigation-completion .btn.btn-sm { height: auto; min-height: 44px; }
+#page-footer .btn-footer-popover { width: 44px; height: 44px; }
+
+// ---------- Entrada ----------
+body#page-login-index {
+    background: $petroleo-escuro;
+
+    .login-layout-left { display: none !important; }
+    .login-layout-right { width: 100%; max-width: 100%; flex: 0 0 100%; background: transparent; }
+    #page, #page-content, .login-wrapper { background: transparent; }
+    .login-container {
+        width: calc(100% - 1.5rem); max-width: 27rem; margin: 1.5rem auto; padding: clamp(1.5rem, 6vw, 2.5rem);
+        background: $superficie; border: 0; border-radius: 1rem; box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+    }
+    .login-container::before {
+        content: "Academia de Psiquiatria"; display: block; margin-bottom: 1.5rem; padding-bottom: 1rem;
+        border-bottom: 1px solid $linha; font: 700 1.5rem/1.2 $serifa; color: $petroleo-escuro; text-align: center;
+    }
+    .login-container h1 { font-size: 1.35rem; margin-bottom: .25rem; br { display: none; } }
+    .login-form input.form-control, .login-form button[type="submit"] { min-block-size: 48px; }
+    .login-form button[type="submit"] { width: 100%; font-size: 1.05rem; }
+    .login-container a:not(.dropdown-item), .login-container button:not([type="submit"]):not(.toggle-sensitive-btn) { display: inline-flex; align-items: center; min-height: 44px; }
+}
+
+// ---------- Início do curso ----------
+.academia-inicio {
+    margin: 0;
+
+    .academia-abre { max-width: 70ch; font-size: 1.1rem; line-height: 1.55; color: $tinta-suave; margin-bottom: 1.1rem; }
+    .academia-comeco { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+    .academia-comeco a {
+        display: inline-flex; align-items: center; justify-content: center; text-align: center; min-height: 48px; padding: .6rem 1.1rem; border-radius: .6rem;
+        font-weight: 700; line-height: 1.3; text-decoration: none; border: 2px solid $petroleo; color: $petroleo; background: $superficie;
+    }
+    .academia-comeco a:first-child { background: $petroleo; color: #fff; }
+    .academia-comeco a:hover { background: $petroleo-escuro; border-color: $petroleo-escuro; color: #fff; }
+    // "Continuar de onde parei": ação principal, com a aula pendente logo abaixo do rótulo.
+    .academia-comeco a.academia-continuar { flex-direction: column; align-items: flex-start; text-align: left; flex: 1 1 100%; max-width: 100%; padding: .7rem 1.25rem; gap: .1rem; }
+    .academia-continuar span { font-size: 1.1rem; }
+    .academia-continuar small { font-weight: 400; font-size: .85rem; line-height: 1.35; opacity: .92; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; overflow: hidden; max-width: 100%; }
+    // Os três blocos: mesma altura, mesma largura, lista enxuta (a nota de cada item continua para leitores de tela).
+    .academia-mapa { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+    .academia-mapa section { min-width: 0; background: $superficie; border: 1px solid $linha; border-radius: .75rem; padding: 1rem 1rem .6rem; }
+    .academia-mapa h3 { font-size: 1.2rem; font-weight: 700; margin: 0 0 .35rem; padding: 0 .5rem .6rem; border-bottom: 2px solid $petroleo-escuro; }
+    .academia-mapa ul { list-style: none; padding: 0; margin: 0; }
+    .academia-mapa li + li { border-top: 1px solid $nevoa; }
+    .academia-mapa a { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding: .5rem .5rem; min-height: 48px; border-radius: .45rem; text-decoration: none; color: $tinta; font-weight: 600; line-height: 1.35; }
+    .academia-mapa a::after { content: "\203A"; flex: 0 0 auto; font-size: 1.4rem; line-height: 1; color: $petroleo; }
+    .academia-mapa a small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .academia-mapa a:hover { background: $nevoa; color: $petroleo-escuro; }
+    .academia-modulos { font-size: 1.55rem; font-weight: 700; margin: 2.5rem 0 1rem; padding-bottom: .5rem; border-bottom: 2px solid $petroleo-escuro; }
+}
+// A lista de atividades do primeiro bloco fica só no modo de edição: o mapa acima já leva a todas.
+body.path-course-view:not(.editing) li#section-0 [data-for="cmlist"],
+body.path-course-view:not(.editing) li#section-0 .course-section-header { display: none !important; }
+
+// ---------- Página do curso e módulos ----------
+body.path-course {
+    .course-content .course-section { border: 0; padding: 0; margin: 0; background: transparent; }
+    .course-content .course-section > .section-item {
+        background: $superficie; border: 1px solid $linha; border-radius: .75rem; margin-bottom: .75rem;
+        padding: .35rem 1.1rem;
+    }
+    li#section-0 > .section-item { padding: clamp(1rem, 3vw, 2rem); }
+    .course-content .sectionname { font-family: $serifa; font-size: 1.22rem; }
+    .course-content .sectionname a { color: $petroleo-escuro; display: inline-flex; align-items: center; min-block-size: 44px; text-decoration: none; }
+    .course-content .sectionname a:hover { text-decoration: underline; }
+    // Atividades como linhas, sem caixa dentro de caixa.
+    .course-content .activity-item { border: 0 !important; border-radius: 0; background: transparent; box-shadow: none; padding-block: .4rem; }
+    .course-content li.activity + li.activity { border-top: 1px solid $linha; }
+    .course-content li.activity:hover { background: $nevoa; }
+    .course-content .activityname a { display: inline-flex; align-items: center; min-block-size: 44px; overflow-wrap: anywhere; font-weight: 600; line-height: 1.35; }
+}
+body.path-course:not(.editing) .course-content {
+    .activity-grid { align-items: center; }
+    .activity-icon, .activity-completion { align-self: center !important; }
+    .activity-afterlink { border: 0; margin-block-start: -.35rem; min-height: 0; }
+    .activity-afterlink > * { border: 0 !important; padding-block: 0; margin-block: 0; }
+    // O questionário acompanha a aula: peso menor deixa a sequência de aulas visível.
+    li.modtype_quiz .activityname a { font-weight: 400; }
+    .activity-completion .btn { min-height: 44px; }
+}
+
+// Primeiro bloco do curso sem caixa: o mapa tem os próprios cartões.
+body.path-course-view:not(.editing):not(.path-course-view-section) .course-content li#section-0 > .section-item {
+    background: transparent; border: 0; padding: 0; margin: 0;
+    .content, .section-content-inner, .summary-text { padding: 0; margin: 0; }
+    .course-content-item-content > div { padding: 0; }
+}
+body.path-course-view {
+    ul.section-list[data-for="course_sectionlist"] { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: .75rem; }
+    li#section-0 .section-content-inner:not(:has(.summary-text)):not(:has(.academia-inicio)) { display: none; }
+}
+// Módulos na entrada do curso: cartões de mesma altura, clicáveis por inteiro. O número, a faixa de aulas e a barra
+// de progresso vêm de indice.js; sem ele, o cartão mostra o texto original do Moodle.
+body.path-course-view:not(.editing) ul.section-list > li.section-summary {
+    margin: 0; display: flex;
+
+    > .section-item { position: relative; display: flex; flex-direction: column; width: 100%; margin: 0; padding: 1rem 2.75rem 1rem 1.1rem; transition: border-color .15s ease-out, box-shadow .15s ease-out; }
+    > .section-item:hover { border-color: $petroleo; box-shadow: 0 0 0 1px $petroleo; }
+    > .section-item:focus-within { outline: 3px solid $ambar; outline-offset: 2px; }
+    > .section-item::after { content: "\203A"; position: absolute; right: 1.1rem; top: 1.1rem; font-size: 1.75rem; line-height: 1; color: $petroleo; pointer-events: none; }
+    .course-section-header { margin: 0; padding: 0; }
+    .sectionname { margin: 0; font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
+    .sectionname a { display: block; min-block-size: 0; text-decoration: none; }
+    .sectionname a:focus-visible { outline: 0; }
+    .sectionname a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+    .academia-n { display: block; width: fit-content; margin-bottom: .45rem; padding: .1rem .55rem; border-radius: 99px; background: $nevoa; color: $petroleo; font: 700 .8rem/1.5 var(--bs-font-sans-serif, sans-serif); letter-spacing: .04em; }
+    .academia-t { display: block; min-height: 2.6em; }
+    .section_goto, [data-for="sectioninfo"] { display: none !important; }
+    .content { flex: 1 1 auto; display: flex; flex-direction: column; }
+    .content, .section-content-inner { background: transparent; border: 0; padding: 0; margin: 0; }
+    .section-content-inner { flex: 1 1 auto; display: flex; flex-direction: column; }
+    .section-summary-activities { background: transparent; border: 0; padding: 0; margin: .5rem 0 0; gap: 1rem; font-size: .85rem; color: $tinta-suave; }
+    // Com progresso na linha, a contagem de atividades repetia o mesmo número.
+    .section-summary-activities > div:first-child:not(:only-child) { display: none !important; }
+    .section-summary-activities .ms-auto { margin-inline-start: 0 !important; }
+    &.academia-ok .section-summary-activities { display: none !important; }
+    .academia-meta { margin-top: auto; padding-top: .85rem; font-variant-numeric: tabular-nums; }
+    .academia-faixa { margin: 0 0 .5rem; font-size: .9rem; font-weight: 600; color: $tinta; }
+    .academia-barra { height: .4rem; border-radius: 99px; background: $nevoa; box-shadow: inset 0 0 0 1px $linha; overflow: hidden; }
+    .academia-barra > span { display: block; height: 100%; min-width: 0; border-radius: 99px; background: $petroleo; }
+    .academia-progresso { margin: .35rem 0 0; font-size: .82rem; color: $tinta-suave; }
+    // O material para baixar não faz parte da trilha de aulas.
+    &.academia-extra > .section-item { background: transparent; border-style: dashed; }
+}
+body.path-course-view:not(.editing) li#section-0 .section-summary-activities,
+body.path-course-view:not(.editing) li#section-0 [data-for="cmlist"] + * { display: none; }
+@media (min-width: 768px) {
+    body.path-course-view ul.section-list[data-for="course_sectionlist"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    body.path-course-view ul.section-list > li#section-0, body.path-course-view-section ul.section-list > li { grid-column: 1 / -1; }
+    .academia-inicio .academia-mapa { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    body.path-course-view:not(.editing) ul.section-list > li.section-summary { min-height: 13.5rem; }
+}
+@media (min-width: 1200px) {
+    body.path-course-view ul.section-list[data-for="course_sectionlist"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+// ---------- Índice lateral do curso ----------
+// Mais largo, títulos em até duas linhas, só o módulo atual aberto (indice.js) e os questionários de cada aula
+// fora da lista: continuam na própria aula, na sequência Anterior/Próximo e na página do módulo.
+@media (min-width: 768px) {
+    #page.drawers.show-drawer-left { margin-left: 22rem; }
+    #theme_boost-drawers-courseindex { width: 22rem; max-width: 22rem; }
+    #theme_boost-drawers-courseindex:not(.show) { left: -22rem; }
+}
+@media (max-width: 767.98px) {
+    #theme_boost-drawers-courseindex { width: min(22rem, 92vw); max-width: min(22rem, 92vw); }
+    #theme_boost-drawers-courseindex:not(.show) { left: -30rem; }
+}
+#theme_boost-drawers-courseindex {
+    background: $superficie; border-color: $linha;
+
+    .drawerheader { padding: .75rem 1rem .5rem; }
+    #courseindexdrawerheading a { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; font-family: $serifa; font-size: 1.05rem; line-height: 1.3; color: $petroleo-escuro; }
+    .drawercontrols { margin-bottom: .25rem; }
+    .courseindex-link { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal !important; overflow: hidden !important; line-height: 1.35; overflow-wrap: anywhere; min-width: 0; }
+    .courseindex-section { border-top: 1px solid $nevoa; }
+    .courseindex-section-title { align-items: center; min-height: 48px; padding-block: .35rem; font-weight: 700; color: $petroleo-escuro; background: $superficie; }
+    .courseindex-section-title .courseindex-link { font-family: $serifa; font-size: 1rem; font-weight: 700; color: $petroleo-escuro; }
+    .courseindex-chevron { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 44px; }
+    .courseindex-sectioncontent .courseindex-item { align-items: flex-start; min-height: 44px; padding-block: .45rem; padding-inline-start: 1.1rem; border-radius: .45rem; margin-inline: .35rem; }
+    .courseindex-sectioncontent .courseindex-item:hover { background: $nevoa; }
+    .courseindex-item .completioninfo { margin-top: .2rem; }
+    .courseindex-item.academia-prova .courseindex-link { font-weight: 600; }
+    // Questionário de uma aula: some da lista, exceto quando é a página aberta.
+    .courseindex-item.academia-q:not(.pageitem) { display: none !important; }
+    .courseindex-item.academia-q.pageitem .courseindex-link { font-size: .9rem; }
+    // Item atual: bloco petróleo com barra âmbar, impossível de perder.
+    .courseindex-item.pageitem { background: $petroleo !important; box-shadow: inset 4px 0 0 $ambar-claro; }
+    .courseindex-item.pageitem .courseindex-link, .courseindex-item.pageitem a { color: #fff !important; font-weight: 700; }
+    .current-badge { display: none; }
+}
+
+// ---------- Aulas (leitura longa) ----------
+body.path-mod-page #region-main .generalbox {
+    color: $tinta; font-size: 1.0675rem; line-height: 1.7;
+    background: $superficie; border: 1px solid $linha; border-radius: .85rem; padding: clamp(1rem, 4vw, 2.75rem);
+
+    h2 { font-size: 1.55rem; font-weight: 700; margin: 2.75rem 0 .9rem; }
+    h3 { font-size: 1.5rem; font-weight: 700; line-height: 1.3; margin: 3rem 0 1rem; padding-bottom: .45rem; border-bottom: 2px solid $petroleo-escuro; }
+    h4 { font-size: 1.23rem; font-weight: 700; line-height: 1.35; margin: 2.25rem 0 .65rem; }
+    h5 { font-size: 1.05rem; font-weight: 700; line-height: 1.4; color: $petroleo; margin: 1.6rem 0 .45rem; }
+    h4 + h5 { margin-top: .75rem; }
+    h2:first-child, h3:first-child, .no-overflow > :first-child { margin-top: 0; }
+    p, li { text-wrap: pretty; }
+    li { margin-bottom: .45rem; }
+    li::marker { color: $petroleo; }
+    a { overflow-wrap: anywhere; }
+    img, video, iframe, .video-js { max-inline-size: 100%; }
+    p > a:only-child { display: inline-flex; align-items: center; min-block-size: 44px; }
+    p > small:only-child { display: block; padding: .65rem .9rem; background: $nevoa; border-radius: .55rem; color: $tinta-suave; line-height: 1.5; }
+
+    blockquote { margin: 1rem 0 1.25rem; padding: 1.1rem 1.35rem; background: $caso; border: 1px solid #e8d7b2; border-radius: .65rem; }
+    blockquote > :last-child { margin-bottom: 0; }
+    details { margin: 1rem 0 1.5rem; border: 1px solid $linha; border-radius: .65rem; background: $superficie; }
+    summary { cursor: pointer; padding: .85rem 1.1rem; font-weight: 700; color: $petroleo; min-height: 48px; }
+    summary:hover { background: $nevoa; }
+    details[open] summary { border-bottom: 1px solid $linha; }
+    details > *:not(summary) { margin-inline: 1.1rem; }
+    details > p { margin-block: .9rem; }
+
+    table { display: block; overflow-x: auto; width: 100%; margin: 1rem 0 1.75rem; border-collapse: collapse; font-size: .94rem; line-height: 1.5; font-variant-numeric: tabular-nums; }
+    th, td { border: 1px solid $linha; padding: .55rem .75rem; vertical-align: top; text-align: left; min-width: 8rem; }
+    thead th { background: $petroleo-escuro; color: #fff; border-color: $petroleo-escuro; }
+    tbody tr:nth-child(even) { background: $nevoa; }
+
+    a[href^="https://www.youtube.com/watch?v="] { display: inline-flex; align-items: center; min-block-size: 44px; padding: .25rem .65rem; margin-block: .15rem; border: 1px solid $linha; border-radius: .5rem; background: $nevoa; font-weight: 600; }
+    iframe[src*="youtube.com/embed/"], iframe[src*="youtube-nocookie.com/embed/"] { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 16 / 9; border: 0; border-radius: .65rem; }
+}
+// Com largura de sobra, a tabela ocupa a coluna inteira.
+@media (min-width: 992px) {
+    body.path-mod-page #region-main .generalbox {
+        table { display: table; }
+        th, td { min-width: 6rem; }
+    }
+}
+
+// ---------- Questionários ----------
+body.path-mod-quiz {
+    .que { display: block; margin-bottom: 1.75rem; }
+    // O número e a situação ficam em uma linha acima da questão, que ganha a largura toda.
+    .que .info { float: none; width: auto; display: flex; flex-wrap: wrap; align-items: center; column-gap: 1rem; margin: 0 0 .35rem; padding: 0 .25rem; background: transparent; border: 0; color: $tinta-suave; font-size: .9rem; }
+    .que .info > * { margin: 0; }
+    .que .info h3.no { font-size: 1.05rem; font-weight: 700; color: $petroleo-escuro; }
+    .que .info .questionflag { margin-inline-start: auto; }
+    .que .info .questionflag a, .que .info .editquestion a { display: inline-flex; align-items: center; gap: .25rem; min-height: 44px; padding-inline: .35rem; }
+    .que .content { min-width: 0; margin: 0; }
+    .que .formulation { background: $superficie; border: 1px solid $linha; border-radius: .85rem; color: $tinta; line-height: 1.65; padding: clamp(1rem, 3vw, 1.75rem); overflow-wrap: anywhere; }
+    .que .qtext { font-size: 1.12rem; margin-bottom: 1.25rem; }
+    .que .answer > div { display: flex; align-items: stretch; gap: .6rem; margin: 0 0 .55rem; padding: 0 0 0 .85rem; border: 1px solid $linha; border-radius: .65rem; min-height: 52px; }
+    .que .answer > div:hover { border-color: $petroleo; }
+    .que .answer > div:has(input:checked) { background: $nevoa; border-color: $petroleo; box-shadow: inset 0 0 0 1px $petroleo; }
+    .que .answer > div > input[type] { align-self: flex-start; flex: 0 0 auto; width: 1.15rem; height: 1.15rem; margin: 1.05rem 0 0; accent-color: $petroleo; }
+    // O texto da alternativa ocupa toda a linha, para o toque marcar de qualquer ponto.
+    .que .answer > div > [data-region="answer-label"], .que .answer > div > label { flex: 1 1 auto; min-width: 0; margin: 0; padding: .75rem .85rem .75rem 0; cursor: pointer; }
+    .que .answer > div > span { align-self: center; margin-inline-end: .85rem; }
+    // Na revisão, certo e errado precisam vencer o realce da alternativa marcada.
+    .que .answer > div.correct.correct.correct { background: $certo-fundo; border-color: $certo; box-shadow: inset 0 0 0 1px $certo; }
+    .que .answer > div.incorrect.incorrect.incorrect { background: $errado-fundo; border-color: $errado; box-shadow: inset 0 0 0 1px $errado; }
+    .que .outcome { margin-top: .75rem; border-radius: .65rem; color: $tinta; background: $caso; border: 1px solid #e8d7b2;
+        .feedback { color: $tinta; background: transparent; border: 0; padding: 0; margin: 0; }
+    }
+    .qtype_multichoice_clearchoice a { min-height: 44px; display: inline-flex; align-items: center; }
+    .submitbtns .btn { min-height: 48px; }
+    .othernav a, #region-main a[href*="showall="] { display: inline-flex; align-items: center; min-height: 44px; }
+    #mod_quiz_navblock .qnbutton.btn { width: 2.75rem; height: 3rem; border-radius: .4rem; }
+    #mod_quiz_navblock .endtestlink { display: inline-flex; align-items: center; min-height: 44px; }
+    .mod_quiz-next-nav { display: inline-flex; align-items: center; justify-content: center; min-width: 11rem; min-height: 44px; }
+    .quizreviewsummary { background: $superficie; border: 1px solid $linha; font-size: .92rem;
+        th { width: 8.5rem; text-align: left; background: transparent; color: $tinta-suave; font-weight: 600; }
+    }
+    .quizinfo p { margin-bottom: .25rem; }
+    #region-main h3:not(.no) { font-size: 1.35rem; font-weight: 700; margin-top: 1.25rem; }
+    li > .card.h-100 { height: auto !important; border-color: $linha; border-radius: .75rem; overflow: hidden;
+        .quizreviewsummary { border-width: 1px 0 0; }
+        .card-body a { display: inline-flex; align-items: center; min-height: 44px; }
+    }
+}
+
+// ---------- Desempenho ----------
+.local-academia-painel {
+    .academia-resumo {
+        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin-bottom: 1.5rem; font-variant-numeric: tabular-nums;
+        > div { display: flex; flex-direction: column; justify-content: space-between; gap: .35rem; padding: .85rem 1rem; background: $superficie; border: 1px solid $linha; border-radius: .75rem; }
+        dt { font-weight: 400; font-size: .9rem; line-height: 1.35; color: $tinta-suave; }
+        dd { margin: 0; font: 700 1.6rem/1.2 $serifa; color: $petroleo-escuro; }
+    }
+    #region-main h3 { font-size: 1.3rem; font-weight: 700; margin-top: 2.25rem; padding-top: 1.25rem; border-top: 1px solid $linha; }
+    .academia-explica { max-width: 70ch; color: $tinta-suave; }
+    .chart-area { background: $superficie; border: 1px solid $linha; border-radius: .75rem; padding: .75rem; }
+    .chart-table-expand a, .chart-table-expand { min-height: 44px; display: inline-flex; align-items: center; }
+    #region-main .alert-info { background: $nevoa; border-color: $linha; color: $tinta; border-radius: .65rem; }
+    #region-main table.generaltable { background: $superficie; border: 1px solid $linha; }
+    #region-main td a { display: inline-flex; align-items: center; min-height: 44px; }
+    .academia-alto .chart-image { min-height: 30rem; }
+}
+
+// ---------- Trocar senha ----------
+body#page-login-change_password {
+    #page.drawers .main-inner { max-width: 40rem; }
+    // O cabeçalho com avatar e "Mensagem" tomava a tela; o título continua disponível a leitores de tela.
+    #page-header { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+        a, button { display: none; }
+    }
+    #region-main { background: $superficie; border: 1px solid $linha; border-radius: .85rem; padding: clamp(.75rem, 3vw, 1.5rem); }
+    .mform .fitem.row > [class*="col-"] { flex: 0 0 100%; max-width: 100%; }
+    .mform .fitem.row > .col-form-label { justify-content: flex-start; gap: .4rem; padding-bottom: .25rem; font-weight: 600; }
+    .mform .fitem.row > .col-form-label > * { flex-grow: 0; margin-inline: 0 !important; }
+    .mform .fitem.femptylabel > .col-form-label { display: none !important; }
+    .mform input.form-control { flex: 1 1 auto; }
+}
+
+@media (max-width: 767.98px) {
+    .tertiary-navigation .row { margin-inline: 0; }
+    .tertiary-navigation .navitem { padding-inline: 0; }
+    // Os botões das gavetas sobem para o espaço livre da barra superior e deixam de cobrir o texto.
+    .drawer-toggles .drawer-toggler {
+        position: fixed; top: 8px !important; bottom: auto !important; left: 3.5rem !important; right: auto !important; z-index: 1031; transform: none !important; margin: 0;
+        opacity: 1 !important;
+        .btn { width: 44px; height: 44px; padding: 0; background: transparent; border: 0; box-shadow: none; opacity: 1; }
+        .btn, .icon { color: #eef7f9 !important; margin: 0; }
+        img.icon { filter: brightness(0) invert(1); }
+    }
+    .drawer-toggles .drawer-toggler.drawer-right-toggle { left: 6.5rem !important; }
+    // No celular a trilha mostra só o destino útil para voltar.
+    body.path-mod:not(.editing) .breadcrumb-item:nth-child(2):not(:nth-last-child(2)) { display: none; }
+    body.path-mod:not(.editing) .breadcrumb-item::before { display: none; }
+    body.path-mod:not(.editing) .breadcrumb-item { max-width: 100%; padding-inline-start: 0; }
+    // Rodapé do Moodle: saem o que repete o menu do usuário e o crédito do sistema.
+    #page-footer .footer-support-link, #page-footer .logininfo,
+    #page-footer .footer-content-popover .footer-section:first-child, #page-footer .footer-content-popover .footer-section:last-child { display: none; }
+    #page-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+    // Anterior, marcar e próximo cabem em 360px sem cortar a seta.
+    .stickyfooter .course-linear-navigation-footer-content { gap: .25rem;
+        > div { gap: .25rem !important; }
+        a, .btn { font-size: .85rem; }
+        .course-linear-navigation-completion .btn { padding-inline: .5rem; }
+    }
+}
+
+@media (max-width: 575.98px) {
+    .academia-inicio {
+        .academia-abre { font-size: 1rem; }
+        .academia-comeco { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-bottom: 1.25rem; }
+        .academia-comeco a { padding-inline: .5rem; font-size: .95rem; }
+        .academia-comeco a:first-child, .academia-comeco a:last-child:nth-child(even) { grid-column: 1 / -1; }
+    }
+    body.path-course-view .course-content .activityname { min-inline-size: 0; }
+    body.path-course:not(.editing) .course-content {
+        .course-section > .section-item { padding-inline: .75rem; }
+        li#section-0 > .section-item { padding-inline: 0; }
+        .activity-item { padding-inline: 0; }
+        .activity-completion, .activity-completion .activity-information, .activity-completion [data-region="completion-info"] { width: auto; justify-self: start; }
+        .activity-completion { margin-inline-start: 2.5rem; align-self: start !important; }
+        .activity-completion .btn { width: auto; font-size: .85rem; }
+    }
+    .local-academia-painel .academia-resumo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+    .local-academia-painel .academia-alto .chart-image { min-height: 20rem; }
+    .academia-senha { max-width: 100%; }
+    body.path-mod-quiz .mod_quiz-next-nav { flex: 1 1 100%; }
+    body.path-mod-quiz .que .formulation { padding: 1rem .75rem; }
+    body.path-mod-quiz .que .answer > div { padding-inline-start: .65rem; }
+
+    body.path-mod-page #region-main .generalbox {
+        font-size: 1.02rem; line-height: 1.65; padding: 1rem .75rem;
+
+        h3 { font-size: 1.35rem; }
+        h4 { font-size: 1.15rem; }
+        ul, ol { padding-inline-start: 1.35rem; }
+        table { font-size: .86rem; border-collapse: separate; border-spacing: 0; }
+        th, td { min-width: 7.5rem; padding: .45rem .55rem; }
+        // A primeira coluna fica fixa ao deslizar, para não perder a que linha o dado pertence.
+        tr > :first-child { position: sticky; left: 0; z-index: 1; min-width: 8rem; max-width: 9.5rem; overflow-wrap: break-word; box-shadow: 6px 0 8px -6px rgba(11, 47, 61, .35); }
+        tbody tr > :first-child { background: $superficie; font-weight: 700; }
+        tbody tr:nth-child(even) > :first-child { background: $nevoa; }
+        thead tr > :first-child { background: $petroleo-escuro; }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+
+// Página de módulo: aulas em evidência, questionários recuados e discretos, títulos de grupo.
+body.path-course-view {
+    li.academia-grupo {
+        list-style: none; margin: 1.25rem 0 .35rem; padding: 0 .25rem .3rem; border-bottom: 2px solid $petroleo-escuro;
+        font-family: $serifa; font-size: 1.05rem; font-weight: 700; color: $petroleo-escuro;
+    }
+    li.academia-grupo:first-child { margin-top: .25rem; }
+    li.academia-q-mod {
+        margin-inline-start: 2.25rem;
+        .activity-item, .activityname, .activity-instance { min-height: 0; padding-block: .25rem; }
+        .instancename, .activityname a { font-size: .9rem; font-weight: 400; color: $petroleo; }
+        .activity-grid { padding-block: 0; min-height: 0; }
+        .activity-item { padding-block: .1rem !important; margin: 0 !important; }
+        .activity-instance { padding-block: 0 !important; }
+        .btn { padding-block: .15rem; font-size: .8rem; }
+    }
+    li.academia-aula-mod { .instancename, .activityname a { font-weight: 700; } }
+}

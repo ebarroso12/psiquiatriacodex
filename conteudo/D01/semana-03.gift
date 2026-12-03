@@ -1,0 +1,81 @@
+// D01, semana 3. Versão 0.1. Rascunho com IA. Revisão clínica PENDENTE.
+
+::D01-03-Q01:: Qual pergunta explora o modelo explicativo da pessoa? {
+=O que você acha que está causando isso?#Correta.
+~Você sabe que isso é uma doença, não é?#É sugestiva e impositiva.
+~Quantas horas você trabalha?#Não explora a explicação do problema.
+~Você toma o remédio?#Avalia adesão.
+####Formulação cultural.
+}
+
+::D01-03-Q02:: A pessoa fala pouco o idioma do profissional. Qual é a melhor opção? {
+=Recorrer a intérprete qualificado, com orientação sobre sigilo.#Correta.
+~Usar um filho pequeno como intérprete.#Expõe a criança e distorce o relato.
+~Falar mais alto.#Não resolve a barreira.
+~Encerrar sem avaliação.#Nega acesso ao cuidado.
+####Comunicação mediada.
+}
+
+::D01-03-Q03:: Durante a entrevista com intérprete, para quem o profissional deve dirigir a fala? {
+=Para a própria pessoa, em frases curtas.#Correta.
+~Somente para o intérprete.#Exclui o paciente da relação.
+~Para o acompanhante.#Desloca o foco.
+~Para o prontuário.#Prejudica o vínculo.
+####Técnica de entrevista com intérprete.
+}
+
+::D01-03-Q04:: Com um adolescente, como abordar o sigilo? {
+=Explicar, a ele e à família, o que é sigiloso e em que situações será preciso compartilhar.#Correta.
+~Prometer que os pais nunca saberão de nada.#Não pode ser garantido.
+~Informar que tudo será repassado aos pais.#Inviabiliza a confiança.
+~Não tocar no assunto.#Gera expectativas erradas.
+####Autonomia progressiva e proteção.
+}
+
+::D01-03-Q05:: Um idoso responde de modo desconexo e usa aparelho auditivo, que ficou em casa. Qual é o primeiro cuidado? {
+=Melhorar a comunicação auditiva e reavaliar, sem deixar de investigar alteração cognitiva ou delirium.#Correta.
+~Concluir que há demência.#Conclusão precipitada.
+~Entrevistar apenas o cuidador.#Exclui o idoso.
+~Atribuir tudo à surdez.#Pode ocultar condição aguda.
+####Barreiras sensoriais confundem a avaliação.
+}
+
+::D01-03-Q06:: Diante de uma pessoa com deficiência intelectual, qual atitude é adequada? {
+=Usar linguagem acessível, dar mais tempo e verificar a compreensão.#Correta.
+~Presumir que ela não pode informar nada.#Presunção indevida.
+~Fazer apenas perguntas de sim ou não.#Pode induzir concordância.
+~Dispensar o consentimento sempre.#A capacidade é avaliada para cada decisão.
+####Adaptação razoável.
+}
+
+::D01-03-Q07:: A pessoa informa um nome diferente do documento. Como proceder na conversa? {
+=Usar o nome e os pronomes informados, registrando os dados legais onde necessário.#Correta.
+~Usar apenas o nome do documento.#Fere o vínculo e o respeito.
+~Evitar chamar a pessoa pelo nome.#Cria constrangimento.
+~Perguntar detalhes corporais antes de tudo.#É irrelevante para essa decisão e invasivo.
+####Cuidado respeitoso.
+}
+
+::D01-03-Q08:: Uma experiência religiosa é relatada na consulta. O que ajuda a avaliar seu significado clínico? {
+=Considerar o contexto do grupo, o sofrimento, o prejuízo e a mudança em relação ao habitual.#Correta.
+~Classificar toda experiência religiosa como sintoma.#Erro de generalização.
+~Ignorar sempre experiências religiosas.#Pode deixar passar sofrimento ou risco.
+~Comparar com as crenças do profissional.#Referência inadequada.
+####Contexto cultural e funcionamento.
+}
+
+::D01-03-Q09:: Por que reconhecer o próprio viés é parte da entrevista? {
+=Porque suposições do profissional alteram perguntas, interpretação e decisões.#Correta.
+~Porque dispensa o exame clínico.#Não dispensa.
+~Porque garante o diagnóstico correto.#Reduz erro, sem garantir.
+~Porque só importa em pesquisa.#Importa na prática.
+####Humildade cultural.
+}
+
+::D01-03-Q10:: Em atendimento com suspeita de violência doméstica, qual conduta inicial é adequada? {
+=Conversar a sós, em local reservado, e avaliar segurança antes de qualquer confronto.#Correta.
+~Perguntar na presença do suspeito.#Pode aumentar o risco.
+~Confrontar o suspeito imediatamente.#Coloca a pessoa em perigo.
+~Não registrar o relato.#Compromete a proteção.
+####Conteúdo de segurança. Conferir fluxos de notificação vigentes.
+}

@@ -1,0 +1,243 @@
+// Lote 1 de questões inéditas com casos clínicos, no formato da prova objetiva (5 alternativas).
+// Autoria: IA. Revisão clínica humana PENDENTE. Não são questões oficiais da ABP.
+$CATEGORY: $course$/Psiquiatria/TEP-ineditas/Lote 01
+
+::T01-01:: Homem de 24 anos recebeu haloperidol intramuscular no pronto-socorro. Três horas depois apresenta desvio sustentado do olhar para cima e torcicolo, consciente e angustiado, sem febre. A conduta imediata mais adequada é {
+=administrar anticolinérgico, como biperideno, por via parenteral.#O quadro é distonia aguda.
+~iniciar bromocriptina.#É opção na síndrome neuroléptica maligna, sem febre nem rigidez generalizada aqui.
+~administrar nova dose de haloperidol.#Agravaria a reação.
+~iniciar propranolol.#É usado na acatisia.
+~solicitar eletroencefalograma antes de tratar.#Atrasa o alívio de um quadro reconhecível clinicamente.
+}
+
+::T01-02:: Mulher de 31 anos usando sertralina iniciou tramadol. Em poucas horas surgem agitação, diarreia, midríase, hiper-reflexia e clônus. O diagnóstico mais provável é {
+=síndrome serotoninérgica.#Início em horas, clônus e hiper-reflexia após associação serotoninérgica.
+~síndrome neuroléptica maligna.#Evolui em dias, com rigidez e bradicinesia, associada a antidopaminérgico.
+~síndrome anticolinérgica.#Cursa com pele seca e intestino hipoativo.
+~abstinência de sertralina.#Houve associação, não retirada.
+~crise hipertensiva por tiramina.#Relaciona-se a inibidor da monoaminoxidase.
+}
+
+::T01-03:: Homem de 60 anos, estável com lítio, iniciou hidroclorotiazida. Duas semanas depois apresenta tremor grosseiro, ataxia e sonolência. A primeira conduta é {
+=suspender o lítio, dosar litemia, função renal e eletrólitos e avaliar a gravidade.#Provável intoxicação por interação.
+~aumentar o lítio e reavaliar em um mês.#Perigoso.
+~acrescentar propranolol para o tremor.#Tremor grosseiro com ataxia sugere toxicidade.
+~trocar o tiazídico por anti-inflamatório.#Anti-inflamatórios também elevam a litemia.
+~administrar carvão ativado como medida principal.#O carvão não adsorve lítio.
+}
+
+::T01-04:: Paciente em uso de clozapina há dois meses queixa-se de cinco dias sem evacuar, com distensão e dor abdominal. A conduta correta é {
+=avaliar com urgência a possibilidade de íleo ou obstrução.#A hipomotilidade pela clozapina pode ser fatal.
+~orientar fibras e retorno em 30 dias.#Subestima uma complicação grave.
+~aumentar a dose da clozapina.#Agrava a hipomotilidade.
+~associar anticolinérgico para a sialorreia.#Piora a constipação.
+~atribuir à ansiedade.#Exclui causa orgânica sem avaliar.
+}
+
+::T01-05:: Mulher de 22 anos inicia lamotrigina e já usa ácido valproico. Em relação à titulação, o correto é {
+=reduzir as doses de titulação, porque o valproato eleva o nível de lamotrigina.#A inibição da glicuronidação aumenta o risco de exantema grave.
+~dobrar as doses de titulação.#É a lógica com indutores, como a carbamazepina.
+~titular como em monoterapia.#Ignora a interação.
+~iniciar direto com 200 mg por dia.#Aumenta muito o risco de Stevens-Johnson.
+~dispensar orientação sobre exantema.#A orientação é indispensável.
+}
+
+::T01-06:: Idosa de 80 anos, no pós-operatório, está sonolenta, desatenta, desorientada, com piora noturna desde ontem. A melhor hipótese é {
+=delirium.#Início agudo, flutuação e desatenção.
+~episódio depressivo maior.#Não explica a desatenção aguda flutuante.
+~doença de Alzheimer de início hoje.#O curso da demência é insidioso.
+~transtorno de adaptação.#Não cursa com alteração da consciência.
+~transtorno conversivo.#Exige excluir causa clínica evidente.
+}
+
+::T01-07:: No caso de delirium sem abstinência de álcool ou de sedativos, qual medida deve ser priorizada? {
+=Identificar e tratar a causa, com medidas não farmacológicas.#É a base do tratamento.
+~Benzodiazepínico de horário.#Tende a piorar o delirium.
+~Antipsicótico em dose alta para todos.#Não há indicação de rotina.
+~Contenção mecânica preventiva.#Piora a agitação e traz riscos.
+~Anticolinérgico para o sono.#Precipita delirium.
+}
+
+::T01-08:: Após tentativa de suicídio, uma jovem está clinicamente estável. Qual intervenção tem menor fundamento e deve ser evitada? {
+=Contrato verbal ou escrito de não suicídio.#Não há evidência de proteção.
+~Plano de segurança construído com a paciente.#Tem evidência.
+~Restrição de acesso a meios letais.#Medida central.
+~Consulta precoce após a alta.#O período pós-alta é de alto risco.
+~Envolvimento da família com consentimento.#Aumenta o suporte.
+}
+
+::T01-09:: Homem de 55 anos com depressão grave, delírio de ruína e recusa alimentar com perda de peso importante. O tratamento com resposta mais rápida e eficaz tende a ser {
+=eletroconvulsoterapia.#Indicação clássica em depressão psicótica com risco clínico.
+~psicoterapia isolada.#Insuficiente no quadro grave.
+~antidepressivo isolado em dose baixa.#Depressão psicótica não se trata assim.
+~estimulação transcraniana por corrente contínua.#Eficácia pequena a moderada.
+~fototerapia.#Indicada em padrão sazonal.
+}
+
+::T01-10:: Paciente com depressão bipolar tipo I pede para usar apenas um antidepressivo. A melhor orientação é {
+=evitar antidepressivo em monoterapia, pelo risco de virada e pela falta de eficácia demonstrada.#Orientação das diretrizes.
+~prescrever antidepressivo tricíclico isolado.#Maior risco de virada.
+~suspender todo tratamento.#Expõe a recaída.
+~iniciar estimulante.#Pode desencadear mania.
+~usar benzodiazepínico como tratamento principal.#Não trata a depressão bipolar.
+}
+
+::T01-11:: Mulher de 29 anos teve um episódio de quatro dias com menor necessidade de sono, fala acelerada e gastos, percebido por colegas, sem prejuízo marcado nem psicose, e já teve dois episódios depressivos maiores. O diagnóstico pelo DSM-5-TR é {
+=transtorno bipolar tipo II.#Hipomania e depressão maior, sem mania.
+~transtorno bipolar tipo I.#Exige episódio maníaco.
+~ciclotimia.#Não admite episódio depressivo maior.
+~transtorno depressivo maior.#A hipomania afasta quadro unipolar.
+~transtorno de personalidade borderline.#Não explica episódio sustentado com aumento de energia.
+}
+
+::T01-12:: Homem de 20 anos apresenta há três meses delírios persecutórios, vozes que comentam seus atos e discurso desorganizado, sem causa clínica ou substância. Pelo DSM-5-TR, o diagnóstico é {
+=transtorno esquizofreniforme.#Duração entre um e seis meses.
+~esquizofrenia.#No DSM-5-TR exige seis meses.
+~transtorno psicótico breve.#Dura menos de um mês.
+~transtorno delirante.#Não há desorganização e alucinações proeminentes.
+~transtorno esquizoafetivo.#Não há episódio de humor descrito.
+}
+
+::T01-13:: Uma paciente falhou a dois antipsicóticos diferentes, em doses e tempo adequados, com adesão confirmada. A conduta com melhor evidência é {
+=indicar clozapina, com a monitorização exigida.#Esquizofrenia resistente.
+~associar um terceiro antipsicótico de rotina.#Não é a estratégia preferencial.
+~aumentar indefinidamente a dose do último.#Sem benefício e com mais efeitos adversos.
+~suspender antipsicóticos.#Alto risco de recaída.
+~iniciar benzodiazepínico como tratamento principal.#Não trata a psicose.
+}
+
+::T01-14:: Jovem de 19 anos tem primeiro episódio psicótico com crises convulsivas, discinesias orofaciais e instabilidade autonômica. A hipótese que exige investigação imediata é {
+=encefalite por anticorpos contra o receptor NMDA.#Combinação típica de sinais.
+~transtorno psicótico breve.#Não explica sinais neurológicos.
+~esquizofrenia de início habitual.#É diagnóstico de exclusão.
+~transtorno factício.#Há sinais objetivos graves.
+~transtorno de personalidade esquizotípica.#Não é quadro agudo.
+}
+
+::T01-15:: Homem etilista é atendido com confusão, nistagmo e ataxia. A glicemia está baixa. A conduta correta é {
+=administrar tiamina parenteral antes ou junto com a glicose.#Suspeita de encefalopatia de Wernicke.
+~administrar glicose e programar tiamina oral em uma semana.#Pode agravar a lesão.
+~iniciar naltrexona imediatamente.#Não trata a emergência.
+~aguardar dosagem sérica de tiamina.#Atrasa o tratamento.
+~prescrever dissulfiram.#Sem indicação na fase aguda.
+}
+
+::T01-16:: Usuário de cocaína chega agitado, com taquicardia, hipertensão e hipertermia. A primeira escolha farmacológica é {
+=benzodiazepínico.#Reduz agitação e hiperatividade simpática.
+~antipsicótico de alta potência isolado.#Pode piorar a termorregulação.
+~betabloqueador isolado.#Deve ser evitado como medida única.
+~antidepressivo.#Sem papel agudo.
+~lítio.#Sem indicação.
+}
+
+::T01-17:: Mulher com cirrose descompensada apresenta abstinência alcoólica moderada. O benzodiazepínico mais apropriado é {
+=lorazepam.#Metabolizado por conjugação.
+~diazepam.#Metabólitos ativos se acumulam.
+~clordiazepóxido.#Também se acumula.
+~alprazolam.#Metabolismo oxidativo.
+~flurazepam.#Meia-vida longa com metabólitos.
+}
+
+::T01-18:: Homem de 40 anos tem pensamentos intrusivos de contaminação e lava as mãos por três horas ao dia. A psicoterapia de primeira linha é {
+=exposição com prevenção de resposta.#Maior evidência no transtorno obsessivo-compulsivo.
+~psicanálise de longa duração.#Não é primeira linha.
+~debriefing de sessão única.#Sem papel.
+~hipnose para recuperar memórias.#Sem indicação.
+~relaxamento isolado.#Insuficiente.
+}
+
+::T01-19:: Três meses após assalto, um homem tem revivências, evitação, hipervigilância e insônia. Recebeu clonazepam. A melhor conduta principal é {
+=psicoterapia focada no trauma, com retirada gradual do benzodiazepínico.#Primeira linha no estresse pós-traumático.
+~aumentar o clonazepam.#Não trata e pode piorar a evolução.
+~debriefing obrigatório.#Não recomendado.
+~aguardar um ano sem intervenção.#Já há prejuízo persistente.
+~eletroconvulsoterapia.#Sem indicação.
+}
+
+::T01-20:: Criança de sete anos preenche critérios para TDAH, com prejuízo em casa e na escola, sem doença cardíaca pessoal ou familiar. Antes de iniciar estimulante, é indicado {
+=história cardiovascular dirigida, ausculta e aferição de pressão e frequência cardíaca.#Eletrocardiograma conforme achados.
+~cateterismo cardíaco.#Sem indicação.
+~ressonância de crânio obrigatória.#Não é exame de rotina.
+~eletroencefalograma obrigatório.#Sem indicação de rotina.
+~nenhuma avaliação.#O rastreio clínico é necessário.
+}
+
+::T01-21:: Idoso com alucinações visuais bem formadas, flutuação cognitiva e parkinsonismo apresentou rigidez intensa com antipsicótico. A hipótese mais provável é {
+=demência com corpos de Lewy.#Há grande sensibilidade a antipsicóticos.
+~demência frontotemporal.#Predomina alteração de comportamento ou linguagem.
+~demência vascular.#O padrão não é típico.
+~doença de Alzheimer leve típica.#Início por memória, sem esse conjunto.
+~hidrocefalia de pressão normal.#Tríade de marcha, incontinência e cognição.
+}
+
+::T01-22:: Pela Lei 10.216/2001, a internação psiquiátrica involuntária deve ser comunicada ao Ministério Público Estadual no prazo de {
+=72 horas.#Prazo legal, também para a alta.
+~24 horas.#Não é o prazo da lei.
+~5 dias.#Excede o prazo.
+~15 dias.#Excede o prazo.
+~30 dias.#Excede o prazo.
+}
+
+::T01-23:: Sobre a contenção mecânica no Brasil, segundo a Resolução CFM 2.057/2013, é correto afirmar que {
+=exige prescrição médica, registro em prontuário e monitorização do paciente.#Procedimento excepcional e supervisionado.
+~pode ser mantida sem reavaliação.#Exige reavaliação.
+~é medida de primeira escolha na agitação.#É recurso último.
+~dispensa registro.#O registro é obrigatório.
+~pode ser usada como punição.#É vedado.
+}
+
+::T01-24:: Paciente adulto revela plano concreto, com meios, de matar uma pessoa identificada. Quanto ao sigilo, o psiquiatra {
+=pode revelar o estritamente necessário para proteger terceiro, com registro da justificativa.#Há justo motivo.
+~deve manter sigilo absoluto em qualquer hipótese.#O sigilo admite exceções.
+~deve publicar o prontuário.#Excede o necessário.
+~só pode agir após o ato.#A proteção é preventiva.
+~deve encerrar o atendimento sem medidas.#Abandono e omissão.
+}
+
+::T01-25:: Mulher de 26 anos, no décimo dia pós-parto, está insone, confusa, com delírio de que o bebê foi trocado. A conduta é {
+=tratar como emergência, investigar causas orgânicas e internar com proteção da díade.#Alto risco para a mãe e o bebê.
+~orientar que são sintomas leves e transitórios.#Não é disforia puerperal.
+~agendar psicoterapia em 30 dias.#Atraso perigoso.
+~prescrever apenas higiene do sono.#Insuficiente.
+~dispensar avaliação clínica.#É preciso excluir causas orgânicas.
+}
+
+::T01-26:: Gestante com transtorno bipolar usa valproato e descobre gravidez inicial. A melhor conduta é {
+=discutir com urgência a troca por alternativa de menor risco, em decisão compartilhada e com seguimento obstétrico.#Valproato tem alto risco teratogênico e de neurodesenvolvimento.
+~manter sem informar os riscos.#Fere a autonomia e a segurança.
+~aumentar a dose.#Risco dependente da dose.
+~suspender tudo sem plano.#Risco de recaída grave.
+~acrescentar carbamazepina.#Soma risco teratogênico.
+}
+
+::T01-27:: Homem em uso de escitalopram há quatro semanas, com boa adesão, não apresentou nenhuma melhora e tolera bem. A conduta mais adequada é {
+=otimizar a dose ou trocar o antidepressivo, reavaliando o diagnóstico e a adesão.#A ausência de melhora inicial prediz baixa resposta.
+~manter por um ano sem mudanças.#Prolonga o sofrimento.
+~associar três antidepressivos.#Sem fundamento.
+~suspender e dar alta.#A depressão persiste.
+~iniciar clozapina.#Sem indicação.
+}
+
+::T01-28:: Paciente em uso de olanzapina interrompe o tabagismo e passa a ficar muito sonolento. A explicação é {
+=redução da indução do CYP1A2, com aumento do nível do fármaco.#A fumaça induz a enzima.
+~aumento do metabolismo pela nicotina.#A nicotina não é o indutor.
+~inibição do CYP2D6 pela abstinência.#Não é o mecanismo.
+~redução da absorção.#Reduziria o efeito.
+~interação com a reposição de nicotina.#A reposição não explica o aumento.
+}
+
+::T01-29:: Mulher de 35 anos tem crises com olhos fechados, movimentos assíncronos e duração longa, sem resposta a anticonvulsivantes. O exame mais adequado para confirmar o diagnóstico é {
+=vídeo-eletroencefalograma com registro de um evento típico.#Padrão de referência.
+~tomografia de crânio isolada.#Não distingue as crises.
+~dosagem de lítio.#Sem relação.
+~polissonografia sem registro de crise.#Não é o exame de escolha.
+~teste de personalidade.#Não confirma o evento.
+}
+
+::T01-30:: Homem de 70 anos, sem história psiquiátrica, desenvolve mania três semanas após iniciar prednisona em dose alta. A conduta mais adequada é {
+=considerar causa secundária, investigar outras etiologias e discutir a redução do corticoide.#Mania de início tardio pede investigação.
+~diagnosticar transtorno bipolar tipo I e encerrar a investigação.#Prematuro.
+~aumentar o corticoide.#Agrava o quadro.
+~iniciar antidepressivo.#Pode piorar a mania.
+~aguardar seis meses.#Há risco imediato.
+}
