@@ -71,3 +71,9 @@ D01 e D02 foram liberadas, sem revisão clínica, somente para a conta de estudo
 - Clozapina (aula 18): conferida na bula brasileira do Leponex (Viatris/Mylan, versão AR.04.01.22_VPS): hemograma semanal por 6 meses, quinzenal depois e por 4 semanas após suspender; início só com leucócitos ≥ 3.500/mm³ e neutrófilos totais ≥ 2.000/mm³. O PCDT de 2013 (18 semanas semanais, depois mensal) foi confirmado só por resumos estaduais; o texto oficial não foi lido. Aviso europeu de 2025 sobre revisão do monitoramento não verificado para o Brasil: consultar o Bulário da Anvisa perto da prova.
 - Prova prática (aulas 2 e 12): tempos conferidos no Edital nº 2513 de 2026, item 9.4.3 (entrevista até 45 min, redação até 1 h, arguição por escrito até 45 min). Notas de revisão confusas substituídas.
 - Não verificado: celular nesta rodada, "Percurso de 100 semanas", "Meu desempenho" com dados reais. Sem revisão médica ou jurídica humana.
+
+## 03/12/2026
+
+- Plugin `local_academia` 1.2: anotações por aula (gravadas no servidor e no aparelho, com junção das versões se dois aparelhos editarem), botão Atualizar (substitui o Ctrl+F5), botão Instalar app e manifesto para instalar no Android. Nova tabela `local_academia_notas`; backup do banco feito antes do upgrade.
+- Botão "Explicar com IA" nas anotações (Gemini, OpenAI ou Claude): código pronto e testado só até a mensagem "não configurada"; falta a chave do proprietário (`configurar_ia.php`, lida da entrada padrão e gravada só no banco). Não testado com resposta real de IA.
+- Testado em Chromium (computador e celular emulado). Não testado em Android real.
