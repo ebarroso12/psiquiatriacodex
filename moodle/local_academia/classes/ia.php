@@ -8,12 +8,12 @@ namespace local_academia;
  * @package local_academia
  */
 class ia {
-    public const MODELOS = ['gemini' => 'gemini-2.5-flash', 'openai' => 'gpt-4o-mini', 'claude' => 'claude-haiku-5-5'];
+    public const MODELOS = ['gemini' => 'gemini-3.5-flash-lite', 'openai' => 'gpt-4o-mini', 'claude' => 'claude-haiku-5-5'];
     public const MAX_ENTRADA = 8000;
     public const MAX_POR_HORA = 15;
 
     private const INSTRUCAO = 'Você é um tutor de psiquiatria que ajuda um médico a se preparar para a prova de título '
-        . 'de especialista da ABP. Receberá as anotações brutas do aluno sobre uma aula. Reescreva-as como uma explicação '
+        . 'de especialista da ABP. Receberá as anotações brutas do aluno sobre uma aula. Comece direto, sem saudação. Reescreva-as como uma explicação '
         . 'clara e organizada, em português do Brasil, em nível técnico de residência médica: use a terminologia correta '
         . '(psicopatologia, psicofarmacologia, CID-11 e DSM-5-TR), estruture em tópicos curtos e explicite as relações '
         . 'lógicas que as anotações deixam implícitas. Ao final, inclua a seção "Pontos a conferir" com tudo o que nas '
@@ -60,6 +60,8 @@ class ia {
             $corpo = ['model' => $modelo, 'max_tokens' => $maximo, 'temperature' => 0.3, 'system' => $sistema,
                 'messages' => [['role' => 'user', 'content' => $usuario]]];
         }
+        global $CFG;
+        require_once($CFG->libdir . '/filelib.php');
         $curl = new \curl();
         $curl->setopt(['CURLOPT_TIMEOUT' => 90, 'CURLOPT_CONNECTTIMEOUT' => 10]);
         $curl->setHeader(array_merge(['Content-Type: application/json'], $cabecalhos));

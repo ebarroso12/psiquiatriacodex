@@ -75,5 +75,5 @@ D01 e D02 foram liberadas, sem revisão clínica, somente para a conta de estudo
 ## 03/12/2026
 
 - Plugin `local_academia` 1.2: anotações por aula (gravadas no servidor e no aparelho, com junção das versões se dois aparelhos editarem), botão Atualizar (substitui o Ctrl+F5), botão Instalar app e manifesto para instalar no Android. Nova tabela `local_academia_notas`; backup do banco feito antes do upgrade.
-- Botão "Explicar com IA" nas anotações (Gemini, OpenAI ou Claude): código pronto e testado só até a mensagem "não configurada"; falta a chave do proprietário (`configurar_ia.php`, lida da entrada padrão e gravada só no banco). Não testado com resposta real de IA.
+- Botão "Explicar com IA" nas anotações (Gemini, OpenAI ou Claude): ativado com Gemini (modelo gemini-3.5-flash-lite); a chave fica só no banco (`configurar_ia.php`, lida da entrada padrão). Testado de ponta a ponta com uma anotação fictícia.
 - Testado em Chromium (computador e celular emulado). Não testado em Android real.
